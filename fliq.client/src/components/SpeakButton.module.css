@@ -1,0 +1,30 @@
+/* Tło to półprzezroczysty kolor tekstu rodzica — pasuje do ciemnych, jasnych i pastelowych kart */
+.button {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  font: 800 16px var(--font);
+  cursor: pointer;
+  transition: transform .15s, background .2s;
+}
+
+.button:hover {
+  background: color-mix(in srgb, currentColor 26%, transparent);
+}
+
+.button:active {
+  transform: scale(.94);
+}
+
+.withLabel {
+  width: auto;
+  padding: 0 18px 0 14px;
+}

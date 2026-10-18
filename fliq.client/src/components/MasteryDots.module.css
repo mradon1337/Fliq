@@ -1,0 +1,19 @@
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 2px solid var(--br);
+  transition: background .3s, border-color .3s, transform .3s cubic-bezier(.3, 1.5, .5, 1);
+}
+
+.on {
+  background: var(--acc);
+  border-color: var(--acc);
+  transform: scale(1.15);
+}
+

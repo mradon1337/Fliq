@@ -18,6 +18,21 @@
   border-radius: var(--radius-3xl);
 }
 
+/* Nad obracaną kartą; translateZ, żeby w kontekście 3D nie chował się za tyłem fiszki */
+.corner {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 2;
+  transform: translateZ(1px);
+  color: var(--tx);
+}
+
+/* Tył fiszki jest liliowy z atramentowym tekstem */
+.cornerOnBack {
+  color: var(--ink);
+}
+
 .flipped {
   transform: rotateY(180deg);
 }

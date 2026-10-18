@@ -1,12 +1,14 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
+import { SpeakButton } from '@/components/SpeakButton';
 import { Button, Card, LetterTile } from '@/components/ui';
 import { typeConfig } from '@/data/mock';
+import { useDirection } from '@/direction/useDirection';
 import { useTypeAnswer, type AnswerTile } from '@/hooks/useTypeAnswer';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
-import { buildTypeTask, randomWord } from '@/lib/words';
-import type { TypeTask } from '@/types/models';
+import { buildTypeTask, learnableWords, randomWord } from '@/lib/words';
+import type { Direction, TypeTask } from '@/types/models';
 import anim from '@/styles/animations.module.css';
 import styles from './TypePage.module.css';
 
@@ -21,12 +23,17 @@ function groupByWord(tiles: readonly AnswerTile[]): AnswerTile[][] {
 }
 
 export function TypePage() {
+  const { direction } = useDirection();
+  return <TypeSession key={direction} direction={direction} />;
+}
+
+function TypeSession({ direction }: { direction: Direction }) {
   const words = useWords();
   const [round, setRound] = useState(0);
-  const [task, setTask] = useState(() => buildTypeTask(randomWord(words)));
+  const [task, setTask] = useState(() => buildTypeTask(randomWord(learnableWords(words)), words, direction));
 
   const next = () => {
-    setTask(buildTypeTask(randomWord(words)));
+    setTask(buildTypeTask(randomWord(learnableWords(words)), words, direction));
     setRound((r) => r + 1);
   };
 
@@ -66,8 +73,12 @@ function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
       <title>Wpisz sam · Fliq</title>
 
       <Card tone="p3" enter="cardIn" className={styles.prompt}>
+        {/* W kierunku PL → EN angielskie słowo jest odpowiedzią, więc wymowa dopiero po zgadnięciu */}
+        {(task.lang === 'en' || done) && (
+          <SpeakButton text={task.lang === 'en' ? task.word : task.answer} className={styles.speak} />
+        )}
         <span className={styles.label}>Przetłumacz · {task.level}</span>
-        <h1 className={styles.word} lang="en">
+        <h1 className={cx(styles.word, task.word.length > 14 && styles.long)} lang={task.lang}>
           {task.word}
         </h1>
         <span className={styles.meta}>{task.ipa ? `${task.ipa} · ${task.partOfSpeech}` : task.partOfSpeech}</span>
@@ -93,11 +104,11 @@ function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
             className={styles.input}
             value={value}
             onChange={(e) => setValue(e.target.value)}
-            placeholder="wpisz po polsku…"
+            placeholder={task.answerLang === 'pl' ? 'wpisz po polsku…' : 'wpisz po angielsku…'}
             autoComplete="off"
             autoCapitalize="none"
             spellCheck={false}
-            lang="pl"
+            lang={task.answerLang}
             autoFocus={autoFocus}
             readOnly={done}
             aria-invalid={wrongAttempts > 0 && !done ? true : undefined}
@@ -117,8 +128,13 @@ function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
           title={`Perfekcyjnie! +${typeConfig.xpPerAnswer} XP`}
           detail={
             <>
-              <span lang="en">{task.word}</span> = {task.answer}
-              {otherAnswers.length > 0 && <> · też: {otherAnswers.join(', ')}</>}
+              <span lang={task.lang}>{task.word}</span> = <span lang={task.answerLang}>{task.answer}</span>
+              {otherAnswers.length > 0 && (
+                <>
+                  {' '}
+                  · też: <span lang={task.answerLang}>{otherAnswers.join(', ')}</span>
+                </>
+              )}
               {task.example && (
                 <>
                   {' '}

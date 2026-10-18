@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-import { Outlet } from 'react-router';
+import { Outlet, ScrollRestoration } from 'react-router';
 import { cx } from '@/lib/cx';
 import anim from '@/styles/animations.module.css';
 import { Sidebar } from './Sidebar';
@@ -27,6 +27,8 @@ export function AppLayout() {
           </Suspense>
         </main>
       </div>
+      {/* Nowa strona od góry, „wstecz” wraca do poprzedniej pozycji; klucz po ścieżce, żeby pisanie w wyszukiwarce (?q=…) nie przewijało */}
+      <ScrollRestoration getKey={(location) => location.pathname} />
     </div>
   );
 }

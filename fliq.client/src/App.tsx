@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
+import { DirectionProvider } from '@/direction/DirectionProvider';
 import { AppLayout } from '@/layout/AppLayout';
 import { DecksPage } from '@/pages/DecksPage';
 import { FlashcardsPage } from '@/pages/FlashcardsPage';
@@ -8,6 +9,9 @@ import { LeaguePage } from '@/pages/LeaguePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { QuizPage } from '@/pages/QuizPage';
 import { TypePage } from '@/pages/TypePage';
+import { WordPage } from '@/pages/WordPage';
+import { WordsPage } from '@/pages/WordsPage';
+import { AccentProvider } from '@/speech/AccentProvider';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 
 const router = createBrowserRouter([
@@ -19,6 +23,8 @@ const router = createBrowserRouter([
       { path: 'quiz', element: <QuizPage /> },
       { path: 'wpisz', element: <TypePage /> },
       { path: 'fiszki', element: <FlashcardsPage /> },
+      { path: 'slowka', element: <WordsPage /> },
+      { path: 'slowka/:id', element: <WordPage /> },
       { path: 'talie', element: <DecksPage /> },
       { path: 'liga', element: <LeaguePage /> },
       { path: '*', element: <NotFoundPage /> },
@@ -29,7 +35,11 @@ const router = createBrowserRouter([
 export function App() {
   return (
     <ThemeProvider>
-      <RouterProvider router={router} />
+      <DirectionProvider>
+        <AccentProvider>
+          <RouterProvider router={router} />
+        </AccentProvider>
+      </DirectionProvider>
     </ThemeProvider>
   );
 }

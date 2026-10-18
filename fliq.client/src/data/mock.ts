@@ -1,16 +1,12 @@
 import type { Deck, LeagueEntry, UserStats } from '@/types/models';
 
 /* Dane przykładowe z design/project/Web.dc.html — w kolejnym etapie zastąpi je API.
-   Słówka do quizu, trybu „Wpisz sam” i fiszek pochodzą już ze słownika (data/words.ts). */
+   Słówka do quizu, trybu „Wpisz sam” i fiszek pochodzą już ze słownika (data/words.ts),
+   a zaliczone słowa z localStorage (hooks/useWordProgress.ts). */
 
 export const userStats: UserStats = {
   streakDays: 13,
-  learnedWords: 1248,
-  totalWords: 10000,
-  level: 'B1',
-  mastered: 0.64,
-  wordsToGoal: 12,
-  dailyGoal: { done: 18, target: 30 },
+  dailyGoalTarget: 10,
   reviewsDue: 24,
   league: {
     name: 'Liga Ametystowa',

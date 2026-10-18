@@ -10,6 +10,8 @@ interface OptionButtonProps {
   shortcut: string;
   state?: OptionState;
   disabled?: boolean;
+  /** Język etykiety, dla czytników ekranu. */
+  lang?: string;
   onSelect: () => void;
 }
 
@@ -19,7 +21,7 @@ const stateLabel: Record<OptionState, string> = {
   wrong: ' — błędna odpowiedź',
 };
 
-export function OptionButton({ label, shortcut, state = 'idle', disabled, onSelect }: OptionButtonProps) {
+export function OptionButton({ label, shortcut, state = 'idle', disabled, lang, onSelect }: OptionButtonProps) {
   return (
     <button
       type="button"
@@ -35,7 +37,7 @@ export function OptionButton({ label, shortcut, state = 'idle', disabled, onSele
       <span className={styles.key} aria-hidden="true">
         {shortcut}
       </span>
-      {label}
+      <span lang={lang}>{label}</span>
       {state !== 'idle' && <span className="sr-only">{stateLabel[state]}</span>}
     </button>
   );

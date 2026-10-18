@@ -13,6 +13,7 @@ export const navItems: readonly NavItem[] = [
   { to: '/quiz', label: 'Quiz', icon: 'quiz', tone: 'butter' },
   { to: '/wpisz', label: 'Wpisz sam', icon: 'type', tone: 'pink' },
   { to: '/fiszki', label: 'Fiszki', icon: 'flip', tone: 'sky' },
+  { to: '/slowka', label: 'Słówka', icon: 'search', tone: 'lilac' },
   { to: '/talie', label: 'Talie', icon: 'decks', tone: 'mint' },
   { to: '/liga', label: 'Liga', icon: 'league', tone: 'peach' },
 ];

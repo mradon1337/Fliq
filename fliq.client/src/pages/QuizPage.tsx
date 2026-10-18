@@ -1,11 +1,17 @@
 import { useCallback, useEffect, useRef } from 'react';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
+import { MasteryDots } from '@/components/MasteryDots';
+import { SpeakButton } from '@/components/SpeakButton';
 import { Button, Card, OptionButton, ProgressBar } from '@/components/ui';
 import { quizConfig } from '@/data/mock';
+import { useDirection } from '@/direction/useDirection';
 import { useQuizRound } from '@/hooks/useQuizRound';
+import { useWordProgress } from '@/hooks/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
-import { buildQuizQuestion, randomWord } from '@/lib/words';
+import { MASTERY_TARGET, pickNextWord, wordStreak } from '@/lib/mastery';
+import { buildQuizQuestion, findWord, learnableWords } from '@/lib/words';
+import type { Direction, QuizQuestion } from '@/types/models';
 import anim from '@/styles/animations.module.css';
 import styles from './QuizPage.module.css';
 
@@ -14,15 +20,42 @@ function isTypingTarget(target: EventTarget | null): boolean {
 }
 
 export function QuizPage() {
+  const { direction } = useDirection();
+  // Zmiana kierunku zaczyna nową rundę z pytaniami w drugą stronę
+  return <QuizSession key={direction} direction={direction} />;
+}
+
+function QuizSession({ direction }: { direction: Direction }) {
   const words = useWords();
-  const nextQuestion = useCallback(() => buildQuizQuestion(randomWord(words), words), [words]);
-  const { question, index, answered, isCorrect, combo, progress, pick, next, optionState } = useQuizRound(nextQuestion, quizConfig);
+  const { progress: wordProgress, record } = useWordProgress();
+
+  const nextQuestion = useCallback(
+    (previous: QuizQuestion | null) =>
+      buildQuizQuestion(
+        pickNextWord(learnableWords(words), wordProgress, previous?.id, (id) => findWord(words, id)),
+        words,
+        direction,
+      ),
+    [words, wordProgress, direction],
+  );
+  const onAnswer = useCallback((q: QuizQuestion, correct: boolean) => record(q.id, correct), [record]);
+
+  const { question, index, answered, isCorrect, combo, progress, pick, next, optionState } = useQuizRound(nextQuestion, {
+    ...quizConfig,
+    onAnswer,
+  });
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const wordRef = useRef<HTMLHeadingElement>(null);
   const focusWordOnNext = useRef(false);
 
   const correctLabel = question.options[question.correctIndex] ?? '';
-  const verdict = isCorrect ? 'Brawo! Seria rośnie' : `Prawie! To: ${correctLabel}`;
+  const streak = wordStreak(wordProgress, question.id);
+  const justMastered = answered && isCorrect && streak === MASTERY_TARGET;
+  const verdict = !answered ? '' : justMastered ? 'Zaliczone! Słowo opanowane' : isCorrect ? 'Brawo! Seria rośnie' : `Prawie! To: ${correctLabel}`;
+  const streakStatus = justMastered ? '' : isCorrect ? `, słowo ${streak} z ${MASTERY_TARGET}` : ', licznik słowa od zera';
+  // W kierunku PL → EN angielskie słowo jest odpowiedzią, więc wymowa pojawia się dopiero po wyborze
+  const englishWord = question.lang === 'en' ? question.word : correctLabel;
+  const showSpeak = question.lang === 'en' || answered;
 
   // Skróty 1–4 jak na kwadracikach przy odpowiedziach
   useEffect(() => {
@@ -64,11 +97,13 @@ export function QuizPage() {
       </div>
 
       <Card key={question.id + index} enter="cardIn" className={styles.question}>
+        {showSpeak && <SpeakButton text={englishWord} className={styles.speak} />}
         <span className={styles.label}>{question.level} · co to znaczy?</span>
-        <h1 ref={wordRef} tabIndex={-1} className={styles.word} lang="en">
+        <h1 ref={wordRef} tabIndex={-1} className={cx(styles.word, question.word.length > 14 && styles.long)} lang={question.lang}>
           {question.word}
         </h1>
         {question.ipa && <span className={styles.ipa}>{question.ipa}</span>}
+        <MasteryDots value={streak} max={MASTERY_TARGET} className={styles.mastery} />
         {answered && isCorrect && (
           <span className={cx(styles.xp, anim.xp)} aria-hidden="true">
             +{quizConfig.xpPerAnswer} XP
@@ -84,6 +119,7 @@ export function QuizPage() {
             shortcut={String(k + 1)}
             state={optionState(k)}
             disabled={answered}
+            lang={question.answerLang}
             onSelect={() => pick(k)}
           />
         ))}
@@ -102,7 +138,7 @@ export function QuizPage() {
       )}
 
       <p className="sr-only" aria-live="polite">
-        {answered ? `${verdict}${isCorrect ? `, +${quizConfig.xpPerAnswer} XP` : ''}` : ''}
+        {answered ? `${verdict}${streakStatus}${isCorrect ? `, +${quizConfig.xpPerAnswer} XP` : ''}` : ''}
       </p>
     </div>
   );

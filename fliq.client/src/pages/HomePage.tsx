@@ -2,8 +2,12 @@ import { LeagueRow } from '@/components/LeagueRow';
 import { ModeCard } from '@/components/ModeCard';
 import { Button, Card, ProgressBar, ProgressRing, type IconName } from '@/components/ui';
 import { league, userStats } from '@/data/mock';
+import { useWordProgress } from '@/hooks/useWordProgress';
+import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
-import { formatNumber, formatPercent } from '@/lib/format';
+import { formatNumber, formatPercent, plural } from '@/lib/format';
+import { isMastered, masteredOn, nextToLearn, todayKey } from '@/lib/mastery';
+import { cefrLevel, learnableWords } from '@/lib/words';
 import type { ThemedTone } from '@/types/models';
 import anim from '@/styles/animations.module.css';
 import styles from './HomePage.module.css';
@@ -23,8 +27,23 @@ const modes: readonly Mode[] = [
 ];
 
 export function HomePage() {
-  const { learnedWords, totalWords, level, mastered, wordsToGoal, dailyGoal } = userStats;
+  const words = useWords();
+  const { progress } = useWordProgress();
   const miniLeague = league.slice(3, 6);
+
+  const learnable = learnableWords(words);
+  const totalWords = learnable.length;
+  // Tylko słowa z kolekcji — zaliczone słowa funkcyjne dodane z wyszukiwarki nie zawyżają licznika
+  const learnedWords = learnable.filter((word) => isMastered(progress, word.id)).length;
+  const mastered = totalWords > 0 ? learnedWords / totalWords : 0;
+  // Poziom = poziom słowa, na którym użytkownik teraz jest na liście częstości
+  const current = nextToLearn(learnable, progress);
+  const level = current ? cefrLevel(current) : 'C1';
+
+  const goalTarget = userStats.dailyGoalTarget;
+  const doneToday = masteredOn(progress, todayKey());
+  const wordsToGoal = Math.max(goalTarget - doneToday, 0);
+  const wordsLeft = totalWords - learnedWords;
 
   return (
     <div className={styles.page}>
@@ -33,7 +52,11 @@ export function HomePage() {
       <div className={cx(styles.header, anim.rise)}>
         <div className={styles.greeting}>
           <span className={styles.hello}>Hej, gotowy na rundę?</span>
-          <h1 className={styles.title}>Dziś {wordsToGoal} słówek do celu</h1>
+          <h1 className={styles.title}>
+            {wordsToGoal > 0
+              ? `Dziś ${wordsToGoal} ${plural(wordsToGoal, 'słówko', 'słówka', 'słówek')} do celu`
+              : 'Cel dnia zrobiony!'}
+          </h1>
         </div>
         <Button to="/quiz">Szybka runda</Button>
       </div>
@@ -47,7 +70,9 @@ export function HomePage() {
           />
           <div className={styles.collectionText}>
             <span className={styles.eyebrow}>Kolekcja</span>
-            <span className={styles.lead}>{formatNumber(totalWords - learnedWords)} słówek przed Tobą</span>
+            <span className={styles.lead}>
+              {formatNumber(wordsLeft)} {plural(wordsLeft, 'słówko', 'słówka', 'słówek')} przed Tobą
+            </span>
             <span className={styles.muted}>
               Poziom {level} · {formatPercent(mastered)} opanowane
             </span>
@@ -59,11 +84,11 @@ export function HomePage() {
             Cel dnia
           </h2>
           <span className={styles.goalValue}>
-            {dailyGoal.done}
-            <span className={styles.goalTarget}> / {dailyGoal.target}</span>
+            {doneToday}
+            <span className={styles.goalTarget}> / {goalTarget}</span>
           </span>
           <ProgressBar
-            value={dailyGoal.done / dailyGoal.target}
+            value={Math.min(doneToday / goalTarget, 1)}
             height={14}
             trackColor="var(--ink-15)"
             fillColor="var(--on-p)"

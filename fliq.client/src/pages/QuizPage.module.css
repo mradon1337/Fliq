@@ -49,6 +49,12 @@
   overflow-wrap: anywhere;
 }
 
+.long {
+  font-size: clamp(32px, 5vw, 48px);
+  letter-spacing: -1px;
+  overflow-wrap: break-word;
+}
+
 .word:focus {
   outline: none;
 }
@@ -56,6 +62,17 @@
 .ipa {
   font-size: 17px;
   color: var(--mu);
+}
+
+/* Narożnik naprzeciw „+XP”, żeby pojawienie się przycisku nie przesuwało słowa */
+.speak {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+}
+
+.mastery {
+  margin-top: 8px;
 }
 
 .xp {
