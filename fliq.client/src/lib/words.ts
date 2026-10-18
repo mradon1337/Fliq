@@ -10,29 +10,21 @@ const posLabels: Record<PartOfSpeech, string> = {
   verb: 'czasownik',
   adj: 'przymiotnik',
   adv: 'przysłówek',
-  prep: 'przyimek',
-  pron: 'zaimek',
-  conj: 'spójnik',
-  num: 'liczebnik',
-  intj: 'wykrzyknik',
 };
 
-/** Słowa funkcyjne tłumaczą się niejednoznacznie („to” → do/na/…) i są zbyt podstawowe, żeby je ćwiczyć. */
-const functionWordPos: ReadonlySet<PartOfSpeech> = new Set<PartOfSpeech>(['prep', 'conj', 'pron', 'intj', 'num']);
-
-/** Tyle najczęstszych słów pomijamy w nauce — „be”, „have”, „not”, „do” zna każdy. */
-const SKIP_MOST_FREQUENT = 100;
+/** Tyle najczęstszych słów idzie na koniec nauki — „be”, „have”, „not”, „do” zna każdy, więc nie zaczynamy od nich. */
+const BASICS_LAST = 100;
 
 const learnableCache = new WeakMap<readonly Word[], readonly Word[]>();
 
 /**
- * Słowa, których się uczy: bez słów funkcyjnych i bez samej czołówki listy częstości.
- * Pełny słownik zostaje do dobierania błędnych odpowiedzi i tłumaczeń PL → EN.
+ * Wszystkie słowa w kolejności nauki: wg listy częstości, ale z samą czołówką na końcu.
+ * Słów funkcyjnych (spójniki, przyimki…) słownik już nie ma — zastąpiły je hasła 10001+.
  */
 export function learnableWords(words: readonly Word[]): readonly Word[] {
   let learnable = learnableCache.get(words);
   if (!learnable) {
-    learnable = words.filter((word) => word.rank > SKIP_MOST_FREQUENT && !functionWordPos.has(word.pos));
+    learnable = [...words.filter((word) => word.rank > BASICS_LAST), ...words.filter((word) => word.rank <= BASICS_LAST)];
     learnableCache.set(words, learnable);
   }
   return learnable;

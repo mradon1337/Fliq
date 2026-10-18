@@ -1,101 +1,50 @@
 id,rank,level,en,pos,pl_main,pl_all
 1,1,1,be,verb,być,być
-2,2,1,to,prep,do,do|na
-3,3,1,and,conj,i,i|a
-4,4,1,of,prep,z,z|od
-5,5,1,in,prep,w,w|we|do
-6,6,1,I,pron,ja,ja
-7,7,1,for,prep,dla,dla|za|na
-8,8,1,that,pron,tamten,tamten|to|że
 9,9,1,have,verb,mieć,mieć
-10,10,1,you,pron,ty,ty|wy
-11,11,1,it,pron,to,to|ono
-12,12,1,on,prep,na,na|o
-13,13,1,with,prep,z,z
-14,14,1,this,pron,ten,ten|ta|to
-15,15,1,as,conj,jak,jak|jako|ponieważ
-16,16,1,at,prep,w,w|na|przy
-17,17,1,he,pron,on,on
 18,18,1,not,adv,nie,nie
 19,19,1,will,verb,będzie,będzie|wola
-20,20,1,by,prep,przez,przez|obok|przy|do
-21,21,1,but,conj,ale,ale|jednak
-22,22,1,from,prep,z,z|od
 23,23,1,do,verb,robić,robić|zrobić
 24,24,1,can,verb,móc,móc|umieć|potrafić
-25,25,1,my,pron,mój,mój
-26,26,1,or,conj,czy,czy|lub|albo
-27,27,1,we,pron,my,my
-28,28,1,your,pron,twój,twój|wasz
-29,29,1,all,pron,wszystko,wszystko|wszyscy|cały
 30,30,1,so,adv,więc,więc|tak|tak bardzo
 31,31,1,get,verb,dostać,dostać|dostawać|otrzymać|zdobyć
-32,32,1,his,pron,jego,jego
-33,33,1,they,pron,oni,oni|one
-34,34,1,one,num,jeden,jeden|jedna
-35,35,1,me,pron,mnie,mnie|mi|ja
-36,36,1,if,conj,jeśli,jeśli|jeżeli|gdyby
 37,37,1,like,verb,lubić,lubić|podobać się
 38,38,1,just,adv,tylko,tylko|właśnie|po prostu
 39,39,1,make,verb,robić,robić|zrobić|tworzyć
 40,40,1,good,adj,dobry,dobry
-41,41,1,about,prep,o,o|około
 42,42,1,up,adv,w górę,w górę|do góry
 43,43,1,out,adv,na zewnątrz,na zewnątrz|poza
-44,44,1,what,pron,co,co
-45,45,1,when,conj,kiedy,kiedy|gdy
 46,46,1,say,verb,mówić,mówić|powiedzieć
 47,47,1,time,noun,czas,czas|raz|pora
 48,48,1,more,adv,więcej,więcej|bardziej
 49,49,1,no,adv,nie,nie|żaden
-50,50,1,who,pron,kto,kto|który
-51,51,1,their,pron,ich,ich
 52,52,1,there,adv,tam,tam
-53,53,1,her,pron,jej,jej|ją
-54,54,1,which,pron,który,który|która|które
 55,55,1,see,verb,widzieć,widzieć|zobaczyć
 56,56,1,know,verb,wiedzieć,wiedzieć|znać
 57,57,1,year,noun,rok,rok
 58,58,1,think,verb,myśleć,myśleć|sądzić
-59,59,1,she,pron,ona,ona
 60,60,1,new,adj,nowy,nowy
 61,61,1,people,noun,ludzie,ludzie
 62,62,1,take,verb,brać,brać|wziąć|zabrać
-63,63,1,how,pron,jak,jak
 64,64,1,other,adj,inny,inny|drugi
 65,65,1,go,verb,iść,iść|jechać|chodzić|pójść
-66,66,1,some,pron,trochę,trochę|kilka|niektóre
 67,67,1,also,adv,także,także|również
-68,68,1,them,pron,ich,ich|im|nimi
 69,69,1,work,noun,praca,praca|dzieło
 70,70,1,now,adv,teraz,teraz
 71,71,1,may,verb,móc,móc|może
 72,72,1,come,verb,przychodzić,przychodzić|przyjść|przyjeżdżać
-73,73,1,its,pron,jego,jego|jej
-74,74,1,our,pron,nasz,nasz
 75,75,1,look,verb,patrzeć,patrzeć|spojrzeć|wyglądać
-76,76,1,than,conj,niż,niż
 77,77,1,need,verb,potrzebować,potrzebować
 78,78,1,only,adv,tylko,tylko|jedynie
 79,79,1,day,noun,dzień,dzień|doba
 80,80,1,first,adj,pierwszy,pierwszy|najpierw
-81,81,1,after,prep,po,po|za
-82,82,1,him,pron,go,go|jego|mu
-83,83,1,into,prep,do,do|w
 84,84,1,want,verb,chcieć,chcieć
-85,85,1,two,num,dwa,dwa
-86,86,1,over,prep,nad,nad|ponad|przez
-87,87,1,any,pron,jakiś,jakiś|jakikolwiek|każdy
 88,88,1,then,adv,wtedy,wtedy|potem|więc
 89,89,1,find,verb,znajdować,znajdować|znaleźć
 90,90,1,back,adv,z powrotem,z powrotem|do tyłu
 91,91,1,way,noun,droga,droga|sposób
-92,92,1,these,pron,ci,ci|te
-93,93,1,us,pron,nas,nas|nam
 94,94,1,well,adv,dobrze,dobrze
 95,95,1,shall,verb,będzie,będzie|czy mam
 96,96,1,thing,noun,rzecz,rzecz
-97,97,1,because,conj,bo,bo|ponieważ
 98,98,1,right,adj,prawy,prawy|właściwy|słuszny
 99,99,1,even,adv,nawet,nawet
 100,100,1,use,verb,używać,używać|użyć|wykorzystywać
@@ -115,17 +64,14 @@ id,rank,level,en,pos,pl_main,pl_all
 114,114,1,call,verb,dzwonić,dzwonić|zadzwonić|wołać|nazywać
 115,115,1,play,verb,grać,grać|bawić się
 116,116,1,show,noun,pokaz,pokaz|przedstawienie|program
-117,117,1,before,prep,przed,przed|wcześniej
 118,118,1,off,adv,z dala,z dala|precz|wyłączony
 119,119,1,why,adv,dlaczego,dlaczego|czemu
 120,120,1,still,adv,wciąż,wciąż|nadal|jeszcze
 121,121,1,tell,verb,powiedzieć,powiedzieć|mówić|opowiadać
 122,122,1,game,noun,gra,gra|mecz
-123,123,1,many,pron,wiele,wiele|dużo
 124,124,1,never,adv,nigdy,nigdy
 125,125,1,long,adj,długi,długi
 126,126,1,love,noun,miłość,miłość
-127,127,1,those,pron,tamci,tamci|tamte|ci
 128,128,1,world,noun,świat,świat
 129,129,1,start,verb,zaczynać,zaczynać|zacząć|rozpoczynać
 130,130,1,high,adj,wysoki,wysoki
@@ -133,17 +79,13 @@ id,rank,level,en,pos,pl_main,pl_all
 132,132,1,down,adv,w dół,w dół|na dół
 133,133,1,help,verb,pomagać,pomagać|pomóc
 134,134,1,last,adj,ostatni,ostatni|zeszły
-135,135,1,through,prep,przez,przez|poprzez
 136,136,1,part,noun,część,część|rola
-137,137,1,while,conj,podczas gdy,podczas gdy|chociaż
 138,138,1,home,noun,dom,dom
-139,139,1,such,pron,taki,taki
 140,140,1,feel,verb,czuć,czuć|czuć się
 141,141,1,keep,verb,trzymać,trzymać|zatrzymać|zachować
 142,142,1,old,adj,stary,stary|dawny
 143,143,1,end,noun,koniec,koniec|zakończenie
 144,144,1,change,noun,zmiana,zmiana|reszta
-145,145,1,something,pron,coś,coś
 146,146,1,try,verb,próbować,próbować|spróbować
 147,147,1,place,noun,miejsce,miejsce
 148,148,1,school,noun,szkoła,szkoła
@@ -152,14 +94,9 @@ id,rank,level,en,pos,pl_main,pl_all
 151,151,1,own,adj,własny,własny
 152,152,1,house,noun,dom,dom
 153,153,1,run,verb,biec,biec|biegać|prowadzić
-154,154,1,both,pron,obaj,obaj|oba|obie
-155,155,1,every,pron,każdy,każdy
 156,156,1,big,adj,duży,duży|wielki
-157,157,1,three,num,trzy,trzy
 158,158,1,follow,verb,iść za,iść za|śledzić|podążać
 159,159,1,woman,noun,kobieta,kobieta
-160,160,1,around,prep,wokół,wokół|dookoła|około
-161,161,1,between,prep,między,między|pomiędzy
 162,162,1,name,noun,imię,imię|nazwa|nazwisko
 163,163,1,include,verb,zawierać,zawierać|obejmować|uwzględniać
 164,164,1,less,adv,mniej,mniej
@@ -168,16 +105,12 @@ id,rank,level,en,pos,pl_main,pl_all
 167,167,1,team,noun,zespół,zespół|drużyna
 168,168,1,put,verb,kłaść,kłaść|położyć|umieścić|postawić
 169,169,1,little,adj,mały,mały|niewielki
-170,170,1,since,prep,od,od|odkąd|ponieważ
-171,171,1,another,pron,inny,inny|kolejny|jeszcze jeden
 172,172,1,company,noun,firma,firma|spółka|towarzystwo
 173,173,1,win,verb,wygrywać,wygrywać|wygrać|zwyciężyć
 174,174,1,family,noun,rodzina,rodzina
 175,175,1,talk,verb,rozmawiać,rozmawiać|mówić
 176,176,1,ask,verb,pytać,pytać|prosić
-177,177,1,under,prep,pod,pod
 178,178,1,point,noun,punkt,punkt|sens|czubek
-179,179,1,during,prep,w czasie,w czasie|podczas
 180,180,1,week,noun,tydzień,tydzień
 181,181,1,service,noun,usługa,usługa|obsługa|służba
 182,182,1,group,noun,grupa,grupa
@@ -189,12 +122,9 @@ id,rank,level,en,pos,pl_main,pl_all
 188,188,1,second,adj,drugi,drugi|sekunda
 189,189,1,set,verb,ustawiać,ustawiać|kłaść|nastawiać
 190,190,1,child,noun,dziecko,dziecko
-191,191,1,each,pron,każdy,każdy
-192,192,1,without,prep,bez,bez
 193,193,1,lot,noun,mnóstwo,mnóstwo|dużo|parcela
 194,194,1,system,noun,system,system|układ
 195,195,1,write,verb,pisać,pisać|napisać
-196,196,1,against,prep,przeciw,przeciw|przeciwko
 197,197,1,must,verb,musieć,musieć
 198,198,1,city,noun,miasto,miasto
 199,199,1,meet,verb,spotykać,spotykać|poznawać|spotkać
@@ -222,7 +152,6 @@ id,rank,level,en,pos,pl_main,pl_all
 221,221,1,area,noun,obszar,obszar|okolica|dziedzina
 222,222,1,book,noun,książka,książka
 223,223,1,hear,verb,słyszeć,słyszeć|usłyszeć
-224,224,1,someone,pron,ktoś,ktoś
 225,225,1,plan,noun,plan,plan
 226,226,1,report,noun,raport,raport|sprawozdanie|reportaż
 227,227,1,bring,verb,przynosić,przynosić|przynieść|przywieźć
@@ -236,7 +165,6 @@ id,rank,level,en,pos,pl_main,pl_all
 235,235,1,care,noun,opieka,opieka|troska|ostrożność
 236,236,1,job,noun,praca,praca|posada|zadanie
 237,237,1,business,noun,biznes,biznes|interes|firma
-238,238,1,until,prep,do,do|aż do
 239,239,1,problem,noun,problem,problem
 240,240,1,hour,noun,godzina,godzina
 241,241,1,month,noun,miesiąc,miesiąc
@@ -283,10 +211,8 @@ id,rank,level,en,pos,pl_main,pl_all
 282,282,1,today,adv,dzisiaj,dzisiaj|obecnie
 283,283,1,full,adj,pełny,pełny|najedzony
 284,284,1,level,noun,poziom,poziom
-285,285,1,nothing,pron,nic,nic
 286,286,1,buy,verb,kupować,kupować|kupić
 287,287,1,already,adv,już,już
-288,288,1,anything,pron,cokolwiek,cokolwiek|coś|nic
 289,289,1,player,noun,gracz,gracz|zawodnik
 290,290,1,understand,verb,rozumieć,rozumieć|pojmować
 291,291,1,begin,verb,zaczynać,zaczynać|zacząć|rozpoczynać
@@ -295,7 +221,6 @@ id,rank,level,en,pos,pl_main,pl_all
 294,294,1,everything,noun,wszystko,wszystko
 295,295,1,yet,adv,jeszcze,jeszcze|już|jednak
 296,296,1,season,noun,pora roku,pora roku|sezon
-297,297,1,four,num,cztery,cztery
 298,298,1,once,adv,raz,raz|kiedyś|gdy tylko
 299,299,1,add,verb,dodawać,dodawać|dodać
 300,300,1,white,adj,biały,biały
@@ -311,7 +236,6 @@ id,rank,level,en,pos,pl_main,pl_all
 310,310,1,face,noun,twarz,twarz
 311,311,1,record,noun,zapis,zapis|rekord|płyta
 312,312,1,kind,noun,rodzaj,rodzaj
-313,313,1,though,conj,chociaż,chociaż|jednak
 314,314,1,yes,adv,tak,tak
 315,315,1,learn,verb,uczyć się,uczyć się|dowiadywać się
 316,316,1,fact,noun,fakt,fakt
@@ -341,7 +265,6 @@ id,rank,level,en,pos,pl_main,pl_all
 340,340,1,idea,noun,pomysł,pomysł|idea
 341,341,1,allow,verb,pozwalać,pozwalać|umożliwiać
 342,342,1,matter,verb,mieć znaczenie,mieć znaczenie
-343,343,1,everyone,pron,każdy,każdy|wszyscy
 344,344,1,united,adj,zjednoczony,zjednoczony
 345,345,1,president,noun,prezydent,prezydent|prezes
 346,346,1,return,verb,wracać,wracać|oddawać|zwracać
@@ -357,9 +280,7 @@ id,rank,level,en,pos,pl_main,pl_all
 356,356,1,death,noun,śmierć,śmierć
 357,357,1,speak,verb,mówić,mówić|przemawiać
 358,358,1,student,noun,student,student|uczeń
-359,359,1,five,num,pięć,pięć
 360,360,1,maybe,adv,może,może|być może
-361,361,1,per,prep,na,na|za
 362,362,1,room,noun,pokój,pokój|miejsce
 363,363,1,office,noun,biuro,biuro|urząd
 364,364,1,offer,noun,oferta,oferta|propozycja
@@ -374,7 +295,6 @@ id,rank,level,en,pos,pl_main,pl_all
 373,373,1,health,noun,zdrowie,zdrowie
 374,374,1,important,adj,ważny,ważny|znaczący
 375,375,1,news,noun,wiadomości,wiadomości
-376,376,1,within,prep,w ciągu,w ciągu|w obrębie|wewnątrz
 377,377,1,form,noun,postać,postać|forma|kształt
 378,378,1,event,noun,wydarzenie,wydarzenie
 379,379,1,cost,noun,koszt,koszt
@@ -384,7 +304,6 @@ id,rank,level,en,pos,pl_main,pl_all
 383,383,1,bite,verb,gryźć,gryźć|ugryźć
 384,384,1,information,noun,informacja,informacja|informacje
 385,385,1,able,adj,zdolny,zdolny|w stanie
-386,386,1,oh,intj,och,och|ach|o
 387,387,1,university,noun,uniwersytet,uniwersytet
 388,388,1,sign,noun,znak,znak|oznaka|szyld
 389,389,1,price,noun,cena,cena
@@ -401,7 +320,6 @@ id,rank,level,en,pos,pl_main,pl_all
 400,400,1,walk,verb,chodzić,chodzić|iść pieszo|spacerować
 401,401,1,half,noun,połowa,połowa|pół
 402,402,1,spend,verb,wydawać,wydawać|spędzać
-403,403,1,million,num,milion,milion
 404,404,1,given,adj,dany,dany|określony
 405,405,1,often,adv,często,często
 406,406,1,vote,noun,głos,głos|głosowanie
@@ -422,7 +340,6 @@ id,rank,level,en,pos,pl_main,pl_all
 421,421,1,short,adj,krótki,krótki|niski
 422,422,1,art,noun,sztuka,sztuka
 423,423,1,almost,adv,prawie,prawie
-424,424,1,several,num,kilka,kilka
 425,425,1,present,noun,prezent,prezent|teraźniejszość
 426,426,1,star,noun,gwiazda,gwiazda
 427,427,1,project,noun,projekt,projekt
@@ -435,8 +352,6 @@ id,rank,level,en,pos,pl_main,pl_all
 434,434,1,rule,noun,zasada,zasada|reguła|przepis
 435,435,1,cut,verb,ciąć,ciąć|kroić|obciąć
 436,436,1,miss,verb,tęsknić,tęsknić|przegapić|chybić
-437,437,1,along,prep,wzdłuż,wzdłuż
-438,438,1,anyone,pron,ktokolwiek,ktokolwiek|ktoś
 439,439,1,else,adv,jeszcze,jeszcze|inny|inaczej
 440,440,1,happy,adj,szczęśliwy,szczęśliwy|zadowolony
 441,441,1,street,noun,ulica,ulica
@@ -478,7 +393,6 @@ id,rank,level,en,pos,pl_main,pl_all
 477,477,1,red,adj,czerwony,czerwony|rudy
 478,478,1,bank,noun,bank,bank|brzeg
 479,479,1,pick,verb,wybierać,wybierać|zbierać|podnosić
-480,480,1,third,num,trzeci,trzeci
 481,481,1,position,noun,pozycja,pozycja|stanowisko
 482,482,1,stand,verb,stać,stać|znosić
 483,483,1,moment,noun,moment,moment|chwila
@@ -487,15 +401,12 @@ id,rank,level,en,pos,pl_main,pl_all
 486,486,1,clear,adj,jasny,jasny|wyraźny|czysty
 487,487,1,strong,adj,silny,silny|mocny
 488,488,1,chance,noun,szansa,szansa|przypadek|okazja
-489,489,1,near,prep,blisko,blisko|obok
 490,490,1,step,noun,krok,krok|stopień
-491,491,1,either,pron,jeden z dwóch,jeden z dwóch|którykolwiek|też nie
 492,492,1,decide,verb,decydować,decydować|postanawiać
 493,493,1,sit,verb,siedzieć,siedzieć|usiąść
 494,494,1,baby,noun,dziecko,dziecko|niemowlę
 495,495,1,road,noun,droga,droga|szosa
 496,496,1,rather,adv,raczej,raczej|dość|całkiem
-497,497,1,whether,conj,czy,czy
 498,498,1,feature,noun,cecha,cecha|funkcja
 499,499,1,shot,noun,strzał,strzał|ujęcie|zdjęcie
 500,500,1,model,noun,model,model|wzór|modelka
@@ -506,9 +417,6 @@ id,rank,level,en,pos,pl_main,pl_all
 505,505,1,character,noun,postać,postać|charakter
 506,506,1,goal,noun,cel,cel|bramka|gol
 507,507,1,park,noun,park,park
-508,508,1,among,prep,pomiędzy,pomiędzy
-509,509,1,myself,pron,się,się|ja sam|sobie
-510,510,1,yourself,pron,się,się|sobie|siebie
 511,511,1,college,noun,szkoła wyższa,szkoła wyższa|uczelnia
 512,512,1,wear,verb,nosić,nosić|nosić się|ubierać się
 513,513,1,sale,noun,sprzedaż,sprzedaż|wyprzedaż
@@ -517,7 +425,6 @@ id,rank,level,en,pos,pl_main,pl_all
 516,516,1,fast,adj,szybki,szybki|szybko
 517,517,1,living,noun,utrzymanie,utrzymanie|życie
 518,518,1,figure,noun,liczba,liczba|postać|figura
-519,519,1,although,conj,chociaż,chociaż
 520,520,1,fun,noun,zabawa,zabawa|przyjemność
 521,521,1,accord,noun,porozumienie,porozumienie|zgoda
 522,522,1,trade,noun,handel,handel
@@ -534,11 +441,9 @@ id,rank,level,en,pos,pl_main,pl_all
 533,533,1,finish,verb,kończyć,kończyć|skończyć
 534,534,1,review,noun,recenzja,recenzja|przegląd
 535,535,1,mother,noun,matka,matka
-536,536,1,behind,prep,za,za|z tyłu
 537,537,1,father,noun,ojciec,ojciec
 538,538,1,political,adj,polityczny,polityczny|upolityczniony
 539,539,1,quite,adv,dość,dość|całkiem|zupełnie
-540,540,1,six,num,sześć,sześć
 541,541,1,west,noun,zachód,zachód
 542,542,1,space,noun,przestrzeń,przestrzeń|miejsce|kosmos
 543,543,1,carry,verb,nieść,nieść|nosić
@@ -587,8 +492,6 @@ id,rank,level,en,pos,pl_main,pl_all
 586,586,1,describe,verb,opisywać,opisywać
 587,587,1,outside,adv,na zewnątrz,na zewnątrz|poza
 588,588,1,produce,verb,produkować,produkować|wytwarzać
-589,589,1,across,prep,przez,przez|w poprzek|po drugiej stronie
-590,590,1,himself,pron,się,się|sobie|siebie
 591,591,1,brother,noun,brat,brat
 592,592,1,catch,verb,łapać,łapać|złapać
 593,593,1,drive,verb,prowadzić,prowadzić|jechać
@@ -611,7 +514,6 @@ id,rank,level,en,pos,pl_main,pl_all
 610,610,1,total,adj,całkowity,całkowity|łączny
 611,611,1,cool,adj,fajny,fajny|chłodny
 612,612,1,size,noun,rozmiar,rozmiar|wielkość
-613,613,1,re,prep,w sprawie,w sprawie|odnośnie
 614,614,1,sense,noun,zmysł,zmysł|poczucie|sens
 615,615,1,sex,noun,seks,seks|płeć
 616,616,1,director,noun,dyrektor,dyrektor|reżyser
@@ -634,7 +536,6 @@ id,rank,level,en,pos,pl_main,pl_all
 633,633,1,ship,noun,statek,statek|okręt
 634,634,1,range,noun,zakres,zakres|zasięg|asortyment
 635,635,1,stage,noun,etap,etap|scena|stadium
-636,636,1,mine,pron,mój,mój
 637,637,1,church,noun,kościół,kościół
 638,638,1,guess,verb,zgadywać,zgadywać|przypuszczać
 639,639,1,piece,noun,kawałek,kawałek|część
@@ -656,7 +557,6 @@ id,rank,level,en,pos,pl_main,pl_all
 655,655,1,throw,verb,rzucać,rzucać
 656,656,1,military,adj,wojskowy,wojskowy
 657,657,1,personal,adj,osobisty,osobisty|osobowy
-658,658,1,above,prep,nad,nad|ponad
 659,659,1,likely,adj,prawdopodobny,prawdopodobny
 660,660,1,Tv,noun,telewizja,telewizja|telewizor
 661,661,1,paper,noun,papier,papier|gazeta|praca naukowa
@@ -713,7 +613,6 @@ id,rank,level,en,pos,pl_main,pl_all
 712,712,1,certain,adj,pewny,pewny|pewien|określony
 713,713,1,east,noun,wschód,wschód
 714,714,1,medical,adj,medyczny,medyczny|lekarski
-715,715,1,themselves,pron,się,się|sobie|siebie
 716,716,1,worth,noun,wartość,wartość
 717,717,1,fail,verb,zawodzić,zawodzić|nie udać się|oblać
 718,718,1,green,adj,zielony,zielony
@@ -747,7 +646,6 @@ id,rank,level,en,pos,pl_main,pl_all
 746,746,1,clean,adj,czysty,czysty
 747,747,1,hospital,noun,szpital,szpital
 748,748,1,ok,adv,w porządku,w porządku|dobrze|okej
-749,749,1,whatever,pron,cokolwiek,cokolwiek|jakikolwiek
 750,750,1,lord,noun,pan,pan|lord|Pan Bóg
 751,751,1,deep,adj,głęboki,głęboki
 752,752,1,challenge,noun,wyzwanie,wyzwanie
@@ -778,8 +676,6 @@ id,rank,level,en,pos,pl_main,pl_all
 777,777,1,approach,noun,podejście,podejście
 778,778,1,central,adj,centralny,centralny|środkowy
 779,779,1,England,noun,Anglia,Anglia
-780,780,1,hey,intj,hej,hej
-781,781,1,upon,prep,na,na|po
 782,782,1,various,adj,różnorodny,różnorodny|rozmaity
 783,783,1,prove,verb,udowodnić,udowodnić|okazać się
 784,784,1,respect,noun,szacunek,szacunek|poszanowanie
@@ -819,7 +715,6 @@ id,rank,level,en,pos,pl_main,pl_all
 818,818,1,august,noun,sierpień,sierpień
 819,819,1,china,noun,porcelana,porcelana
 820,820,1,economic,adj,gospodarczy,gospodarczy|ekonomiczny
-821,821,1,itself,pron,się,się|siebie|samo
 822,822,1,November,noun,listopad,listopad
 823,823,1,related,adj,związany,związany|spokrewniony
 824,824,1,serious,adj,poważny,poważny
@@ -874,7 +769,6 @@ id,rank,level,en,pos,pl_main,pl_all
 873,873,1,financial,adj,finansowy,finansowy
 874,874,1,foreign,adj,zagraniczny,zagraniczny|obcy
 875,875,1,legal,adj,prawny,prawny|legalny
-876,876,1,seven,num,siedem,siedem
 877,877,1,simply,adv,po prostu,po prostu
 878,878,1,Washington,noun,Waszyngton,Waszyngton
 879,879,1,hurt,verb,zranić,zranić|boleć
@@ -893,7 +787,6 @@ id,rank,level,en,pos,pl_main,pl_all
 892,892,1,December,noun,grudzień,grudzień
 893,893,1,difficult,adj,trudny,trudny
 894,894,1,popular,adj,popularny,popularny|powszechny
-895,895,1,whose,pron,którego,którego|której|których
 896,896,1,truth,noun,prawda,prawda
 897,897,1,fear,noun,strach,strach|obawa
 898,898,1,count,verb,liczyć,liczyć|policzyć
@@ -913,7 +806,6 @@ id,rank,level,en,pos,pl_main,pl_all
 912,912,1,Australia,noun,Australia,Australia
 913,913,1,huge,adj,ogromny,ogromny
 914,914,1,okay,adv,w porządku,w porządku|dobrze
-915,915,1,towards,prep,w kierunku,w kierunku|ku|wobec
 916,916,1,pain,noun,ból,ból
 917,917,1,option,noun,możliwość,możliwość|opcja
 918,918,1,computer,noun,komputer,komputer
@@ -934,9 +826,7 @@ id,rank,level,en,pos,pl_main,pl_all
 933,933,1,owner,noun,właściciel,właściciel
 934,934,1,target,noun,cel,cel
 935,935,1,user,noun,użytkownik,użytkownik
-936,936,1,below,prep,poniżej,poniżej|niżej
 937,937,1,missing,adj,zaginiony,zaginiony|brakujący
-938,938,1,ten,num,dziesięć,dziesięć
 939,939,1,surprise,noun,niespodzianka,niespodzianka|zaskoczenie|zdziwienie
 940,940,1,funny,adj,śmieszny,śmieszny|zabawny|dziwny
 941,941,1,partner,noun,partner,partner|wspólnik
@@ -985,7 +875,6 @@ id,rank,level,en,pos,pl_main,pl_all
 984,984,1,grant,verb,przyznawać,przyznawać|udzielać
 985,985,1,ice,noun,lód,lód
 986,986,1,resource,noun,zasób,zasób|źródło
-987,987,1,except,prep,z wyjątkiem,z wyjątkiem
 988,988,1,draw,verb,rysować,rysować|narysować|ciągnąć
 989,989,1,capital,noun,stolica,stolica|kapitał|wielka litera
 990,990,1,husband,noun,mąż,mąż
@@ -993,12 +882,10 @@ id,rank,level,en,pos,pl_main,pl_all
 992,992,1,spring,noun,wiosna,wiosna|sprężyna|źródło
 993,993,1,tomorrow,adv,jutro,jutro
 994,994,1,purchase,noun,zakup,zakup
-995,995,1,eight,num,osiem,osiem
 996,996,1,limited,adj,ograniczony,ograniczony
 997,997,1,moving,adj,wzruszający,wzruszający|ruchomy
 998,998,1,peace,noun,pokój,pokój|spokój
 999,999,1,recently,adv,niedawno,niedawno
-1000,1000,1,via,prep,przez,przez
 1001,1001,2,regard,verb,uważać,uważać|traktować|postrzegać
 1002,1002,2,concern,noun,troska,troska|obawa|niepokój
 1003,1003,2,radio,noun,radio,radio
@@ -1016,7 +903,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1015,1015,2,perform,verb,wykonywać,wykonywać|występować
 1016,1016,2,kick,verb,kopać,kopać|kopnąć
 1017,1017,2,western,adj,zachodni,zachodni
-1018,1018,2,thousand,num,tysiąc,tysiąc
 1019,1019,2,trip,noun,wyjazd,wyjazd|wycieczka|wyprawa
 1020,1020,2,normal,adj,normalny,normalny|zwyczajny
 1021,1021,2,heat,noun,ciepło,ciepło|upał
@@ -1046,8 +932,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1045,1045,2,agent,noun,agent,agent|przedstawiciel
 1046,1046,2,certainly,adv,na pewno,na pewno|oczywiście
 1047,1047,2,completely,adv,całkowicie,całkowicie|zupełnie
-1048,1048,2,despite,prep,mimo,mimo|pomimo
-1049,1049,2,hi,intj,cześć,cześć|hej
 1050,1050,2,interesting,adj,interesujący,interesujący
 1051,1051,2,nearly,adv,prawie,prawie
 1052,1052,2,previous,adj,poprzedni,poprzedni
@@ -1066,7 +950,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1065,1065,2,occur,verb,występować,występować|zdarzać się
 1066,1066,2,justice,noun,sprawiedliwość,sprawiedliwość|sędzia|wymiar sprawiedliwości
 1067,1067,2,income,noun,dochód,dochód|dochody
-1068,1068,2,throughout,prep,przez cały,przez cały|w całym
 1069,1069,2,ring,noun,pierścionek,pierścionek|pierścień|dzwonek
 1070,1070,2,channel,noun,kanał,kanał
 1071,1071,2,item,noun,przedmiot,przedmiot|pozycja|rzecz
@@ -1087,10 +970,8 @@ id,rank,level,en,pos,pl_main,pl_all
 1086,1086,2,maintain,verb,utrzymywać,utrzymywać|dbać|konserwować
 1087,1087,2,absolutely,adv,absolutnie,absolutnie|całkowicie
 1088,1088,2,additional,adj,dodatkowy,dodatkowy
-1089,1089,2,beyond,prep,poza,poza|za|ponad
 1090,1090,2,immediately,adv,natychmiast,natychmiast|od razu
 1091,1091,2,significant,adj,znaczący,znaczący
-1092,1092,2,unless,conj,chyba że,chyba że|jeśli nie
 1093,1093,2,identify,verb,identyfikować,identyfikować|rozpoznawać
 1094,1094,2,construction,noun,budowa,budowa|konstrukcja
 1095,1095,2,waste,noun,odpady,odpady|strata|marnotrawstwo
@@ -1118,8 +999,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1117,1117,2,factor,noun,czynnik,czynnik
 1118,1118,2,secretary,noun,sekretarka,sekretarka|sekretarz
 1119,1119,2,opening,noun,otwarcie,otwarcie|początek
-1120,1120,2,hundred,num,sto,sto
-1121,1121,2,wow,intj,wow,wow|o rany
 1122,1122,2,replace,verb,zastępować,zastępować|wymieniać
 1123,1123,2,engine,noun,silnik,silnik
 1124,1124,2,shape,noun,kształt,kształt|forma
@@ -1152,8 +1031,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1151,1151,2,commercial,adj,handlowy,handlowy|komercyjny
 1152,1152,2,strike,noun,strajk,strajk|uderzenie
 1153,1153,2,fly,verb,latać,latać|lecieć
-1154,1154,2,nobody,pron,nikt,nikt
-1155,1155,2,plus,prep,plus,plus|oraz
 1156,1156,2,marriage,noun,małżeństwo,małżeństwo
 1157,1157,2,generally,adv,ogólnie,ogólnie|zazwyczaj|generalnie
 1158,1158,2,German,adj,niemiecki,niemiecki|Niemiec
@@ -1208,7 +1085,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1207,1207,2,grade,noun,poziom,poziom|stopień|klasa
 1208,1208,2,Australian,adj,australijski,australijski
 1209,1209,2,civil,adj,społeczny,społeczny|cywilny|obywatelski
-1210,1210,2,none,pron,ani jeden,ani jeden|żaden
 1211,1211,2,Russia,noun,Rosja,Rosja
 1212,1212,2,spread,verb,rozprzestrzeniać,rozprzestrzeniać|rozkładać|smarować
 1213,1213,2,load,noun,ładunek,ładunek|obciążenie
@@ -1349,7 +1225,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1348,1348,2,stream,noun,strumień,strumień|transmisja
 1349,1349,2,wave,noun,fala,fala|machnięcie|pomachanie
 1350,1350,2,aim,noun,cel,cel
-1351,1351,2,nine,num,dziewięć,dziewięć
 1352,1352,2,politics,noun,polityka,polityka|zasady polityczne|nauki polityczne
 1353,1353,2,Saturday,noun,sobota,sobota
 1354,1354,2,therefore,adv,dlatego,dlatego
@@ -1398,7 +1273,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1397,1397,2,powerful,adj,potężny,potężny|silny
 1398,1398,2,religious,adj,religijny,religijny
 1399,1399,2,species,noun,gatunek,gatunek
-1400,1400,2,whom,pron,kogo,kogo|komu
 1401,1401,2,wonderful,adj,cudowny,cudowny
 1402,1402,2,propose,verb,proponować,proponować|oświadczyć się
 1403,1403,2,flower,noun,kwiat,kwiat
@@ -1431,7 +1305,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1430,1430,2,pair,noun,para,para
 1431,1431,2,hole,noun,dziura,dziura|nora
 1432,1432,2,fresh,adj,świeży,świeży
-1433,1433,2,everybody,pron,każdy,każdy|wszyscy
 1434,1434,2,famous,adj,sławny,sławny|słynny
 1435,1435,2,southern,adj,południowy,południowy
 1436,1436,2,traditional,adj,tradycyjny,tradycyjny
@@ -1442,7 +1315,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1441,1441,2,manage,verb,zarządzać,zarządzać|poradzić sobie
 1442,1442,2,wild,adj,dziki,dziki
 1443,1443,2,survive,verb,przetrwać,przetrwać|przeżywać
-1444,1444,2,fourth,num,czwarty,czwarty
 1445,1445,2,attend,verb,uczęszczać,uczęszczać|brać udział
 1446,1446,2,balance,noun,równowaga,równowaga|saldo
 1447,1447,2,sentence,noun,zdanie,zdanie|wyrok
@@ -1487,7 +1359,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1486,1486,2,fuel,noun,paliwo,paliwo
 1487,1487,2,task,noun,zadanie,zadanie|zajęcie
 1488,1488,2,obtain,verb,osiągać,osiągać|uzyskiwać
-1489,1489,2,billion,num,miliard,miliard|bilion
 1490,1490,2,rain,noun,deszcz,deszcz
 1491,1491,2,silver,noun,srebro,srebro|srebrny medal|wyroby ze srebra
 1492,1492,2,suck,verb,ssać,ssać|wciągać|wysysać
@@ -1529,7 +1400,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1528,1528,2,Monday,noun,poniedziałek,poniedziałek
 1529,1529,2,obviously,adv,oczywiście,oczywiście
 1530,1530,2,senate,noun,senat,senat
-1531,1531,2,somebody,pron,ktoś,ktoś
 1532,1532,2,deny,verb,zaprzeczać,zaprzeczać|odmawiać
 1533,1533,2,client,noun,klient,klient
 1534,1534,2,television,noun,telewizja,telewizja
@@ -1537,7 +1407,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1536,1536,2,belong,verb,należeć,należeć
 1537,1537,2,chair,noun,krzesło,krzesło
 1538,1538,2,holiday,noun,święto,święto|wakacje|urlop
-1539,1539,2,till,prep,do,do|aż do
 1540,1540,2,alternative,noun,alternatywa,alternatywa
 1541,1541,2,platform,noun,platforma,platforma|deklaracja programowa|podwyższenie
 1542,1542,2,bond,noun,więź,więź|obligacja
@@ -1565,7 +1434,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1564,1564,2,proud,adj,dumny,dumny
 1565,1565,2,prepare,verb,przygotowywać,przygotowywać
 1566,1566,2,lift,verb,podnosić,podnosić
-1567,1567,2,fifth,num,piąty,piąty
 1568,1568,2,transport,noun,transport,transport
 1569,1569,2,wine,noun,wino,wino
 1570,1570,2,appearance,noun,wygląd,wygląd|pojawienie się|pozory
@@ -1587,9 +1455,7 @@ id,rank,level,en,pos,pl_main,pl_all
 1586,1586,2,apart,adv,osobno,osobno|z dala
 1587,1587,2,aware,adj,świadomy,świadomy
 1588,1588,2,eastern,adj,wschodni,wschodni
-1589,1589,2,herself,pron,się,się|sobie|siebie
 1590,1590,2,impossible,adj,niemożliwy,niemożliwy|beznadziejny
-1591,1591,2,nor,conj,ani,ani
 1592,1592,2,pound,noun,funt,funt
 1593,1593,2,youth,noun,młodzież,młodzież|młodość
 1594,1594,2,flat,adj,płaski,płaski
@@ -1615,7 +1481,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1614,1614,2,Israel,noun,Izrael,Izrael
 1615,1615,2,leadership,noun,przywództwo,przywództwo|kierownictwo
 1616,1616,2,neither,adv,też nie,też nie
-1617,1617,2,onto,prep,na,na|do
 1618,1618,2,possibly,adv,możliwie,możliwie|może
 1619,1619,2,software,noun,oprogramowanie,oprogramowanie
 1620,1620,2,threat,noun,zagrożenie,zagrożenie|groźba|pogróżka
@@ -1669,7 +1534,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1668,1668,2,thought,noun,myśl,myśl|myślenie|pogląd
 1669,1669,2,unique,adj,wyjątkowy,wyjątkowy|ograniczony|unikalny
 1670,1670,2,violence,noun,przemoc,przemoc|gwałtowność
-1671,1671,2,yours,pron,twój,twój|wasz
 1672,1672,2,label,noun,etykieta,etykieta|wytwórnia
 1673,1673,2,emergency,noun,nagły wypadek,nagły wypadek
 1674,1674,2,suspect,verb,podejrzewać,podejrzewać
@@ -1737,11 +1601,9 @@ id,rank,level,en,pos,pl_main,pl_all
 1736,1736,2,Britain,noun,Wielka Brytania,Wielka Brytania|Brytania
 1737,1737,2,electric,adj,elektryczny,elektryczny|naelektryzowany
 1738,1738,2,entirely,adv,całkowicie,całkowicie|zupełnie
-1739,1739,2,hello,intj,cześć,cześć|dzień dobry|halo
 1740,1740,2,massive,adj,wielki,wielki|masywny|rozległy
 1741,1741,2,plenty,noun,mnóstwo,mnóstwo|dużo
 1742,1742,2,proper,adj,właściwy,właściwy|odpowiedni
-1743,1743,2,toward,prep,w kierunku,w kierunku|wobec
 1744,1744,2,useful,adj,użyteczny,użyteczny
 1745,1745,2,willing,adj,chętny,chętny
 1746,1746,2,organize,verb,organizować,organizować|organizować się|porządkować
@@ -1942,7 +1804,6 @@ id,rank,level,en,pos,pl_main,pl_all
 1941,1941,2,Korea,noun,Korea,Korea
 1942,1942,2,numerous,adj,liczny,liczny|liczebny
 1943,1943,2,specifically,adv,szczególnie,szczególnie|specjalnie|specyficznie
-1944,1944,2,twenty,num,dwadzieścia,dwadzieścia
 1945,1945,2,urban,adj,miejski,miejski
 1946,1946,2,submit,verb,składać,składać|przedkładać|poddawać się
 1947,1947,2,definition,noun,definicja,definicja|wyrazistość|określoność
@@ -2007,7 +1868,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2006,2006,2,cable,noun,lina,lina|kabel|przewód
 2007,2007,2,extreme,adj,skrajny,skrajny|ekstremalny
 2008,2008,2,motion,noun,ruch,ruch|wniosek
-2009,2009,2,ah,intj,ach,ach|aha
 2010,2010,2,basically,adv,zasadniczo,zasadniczo
 2011,2011,2,besides,adv,poza tym,poza tym|oprócz
 2012,2012,2,collected,adj,zebrany,zebrany|opanowany
@@ -2019,7 +1879,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2018,2018,2,passing,adj,chwilowy,chwilowy|przelotny
 2019,2019,2,slowly,adv,powoli,powoli|wolno
 2020,2020,2,Tuesday,noun,wtorek,wtorek
-2021,2021,2,whenever,conj,kiedykolwiek,kiedykolwiek
 2022,2022,2,worried,adj,zmartwiony,zmartwiony|zaniepokojony
 2023,2023,2,reject,verb,odrzucać,odrzucać
 2024,2024,2,extend,verb,przedłużać,przedłużać|rozszerzać
@@ -2047,7 +1906,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2046,2046,2,recall,verb,przypominać sobie,przypominać sobie|odwoływać
 2047,2047,2,boyfriend,noun,chłopak,chłopak|facet
 2048,2048,2,Iran,noun,Iran,Iran
-2049,2049,2,ourselves,pron,się,się|sobie|siebie
 2050,2050,2,Thursday,noun,czwartek,czwartek
 2051,2051,2,typically,adv,zazwyczaj,zazwyczaj|typowo
 2052,2052,2,unfortunately,adv,niestety,niestety
@@ -2183,7 +2041,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2182,2182,2,veteran,noun,weteran,weteran
 2183,2183,2,turkey,noun,indyk,indyk
 2184,2184,2,dedicated,adj,oddany,oddany|poświęcony|dedykowany
-2185,2185,2,ha,intj,ha,ha
 2186,2186,2,independence,noun,niepodległość,niepodległość|niezależność
 2187,2187,2,random,adj,przypadkowy,przypadkowy|losowy
 2188,2188,2,cheat,verb,oszukiwać,oszukiwać|zdradzać
@@ -2219,7 +2076,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2218,2218,2,personally,adv,osobiście,osobiście
 2219,2219,2,transportation,noun,transport,transport
 2220,2220,2,ultimately,adv,ostatecznie,ostatecznie
-2221,2221,2,unlike,prep,w przeciwieństwie do,w przeciwieństwie do|w odróżnieniu od
 2222,2222,2,priority,noun,rzecz priorytetowa,rzecz priorytetowa|pierwszeństwo
 2223,2223,2,instruction,noun,instrukcja,instrukcja|polecenie
 2224,2224,2,wet,adj,mokry,mokry|wilgotny
@@ -2251,7 +2107,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2250,2250,2,sink,noun,zlew,zlew|umywalka|zlewozmywak
 2251,2251,2,operator,noun,operator,operator
 2252,2252,2,slave,noun,niewolnik,niewolnik
-2253,2253,2,anybody,pron,ktokolwiek,ktokolwiek|ktoś
 2254,2254,2,employment,noun,praca,praca|zatrudnienie
 2255,2255,2,frequently,adv,często,często
 2256,2256,2,hopefully,adv,miejmy nadzieję,miejmy nadzieję|z nadzieją
@@ -2696,7 +2551,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2695,2695,2,relax,verb,odpoczywać,odpoczywać|relaksować się
 2696,2696,2,collapse,verb,zawalić się,zawalić się|upaść
 2697,2697,2,administrative,adj,administracyjny,administracyjny
-2698,2698,2,alongside,prep,obok,obok|wzdłuż|razem z
 2699,2699,2,curious,adj,ciekawy,ciekawy|ciekawski
 2700,2700,2,Egypt,noun,Egipt,Egipt
 2701,2701,2,enforcement,noun,egzekwowanie,egzekwowanie|przestrzeganie
@@ -2830,7 +2684,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2829,2829,2,newly,adv,nowo,nowo
 2830,2830,2,ordinary,adj,zwykły,zwykły
 2831,2831,2,rarely,adv,rzadko,rzadko
-2832,2832,2,whoever,pron,kto by nie,kto by nie|ktokolwiek|któż
 2833,2833,2,illustrate,verb,ilustrować,ilustrować|obrazować|unaoczniać
 2834,2834,2,duck,noun,kaczka,kaczka
 2835,2835,2,innovation,noun,innowacja,innowacja
@@ -2874,7 +2727,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2873,2873,2,Dutch,adj,holenderski,holenderski
 2874,2874,2,lately,adv,ostatnio,ostatnio
 2875,2875,2,Mexican,adj,meksykański,meksykański
-2876,2876,2,whereas,conj,gdy,gdy
 2877,2877,2,dealer,noun,kupiec,kupiec|makler
 2878,2878,2,boom,noun,boom,boom|koniunktura|huk
 2879,2879,2,residence,noun,miejsce zamieszkania,miejsce zamieszkania|rezydencja
@@ -2957,7 +2809,6 @@ id,rank,level,en,pos,pl_main,pl_all
 2956,2956,2,abroad,adv,za granicą,za granicą|za granicę
 2957,2957,2,Arab,noun,Arab,Arab
 2958,2958,2,Atlantic,adj,atlantycki,atlantycki
-2959,2959,2,bye,intj,cześć,cześć|pa|do widzenia
 2960,2960,2,equally,adv,tak samo,tak samo|równie
 2961,2961,2,fallen,adj,upadły,upadły|poległy
 2962,2962,2,fitness,noun,sprawność fizyczna,sprawność fizyczna|kondycja
@@ -2997,12 +2848,9 @@ id,rank,level,en,pos,pl_main,pl_all
 2996,2996,2,hence,adv,od dzisiaj,od dzisiaj|dlatego|stąd
 2997,2997,2,increasingly,adv,coraz bardziej,coraz bardziej
 2998,2998,2,incredibly,adv,niesamowicie,niesamowicie|niewiarygodnie
-2999,2999,2,sixth,num,szósty,szósty
 3000,3000,2,suitable,adj,odpowiedni,odpowiedni
-3001,3001,3,thirty,num,trzydzieści,trzydzieści
 3002,3002,3,valid,adj,ważny,ważny|uzasadniony
 3003,3003,3,vital,adj,niezbędny,niezbędny|zasadniczy|żywotny
-3004,3004,3,whilst,conj,podczas gdy,podczas gdy
 3005,3005,3,observation,noun,obserwacja,obserwacja|spostrzeżenie|spostrzegawczość
 3006,3006,3,delight,noun,przyjemność,przyjemność|radość|zachwyt
 3007,3007,3,tribe,noun,plemię,plemię|szczep
@@ -3129,7 +2977,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3128,3128,3,rep,noun,przedstawiciel,przedstawiciel|powtórzenie
 3129,3129,3,Singapore,noun,Singapur,Singapur
 3130,3130,3,tennis,noun,tenis,tenis
-3131,3131,3,twelve,num,dwanaście,dwanaście
 3132,3132,3,measurement,noun,wymiar,wymiar|rozmiar|kroki
 3133,3133,3,clinic,noun,klinika,klinika
 3134,3134,3,throat,noun,gardło,gardło
@@ -3241,7 +3088,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3240,3240,3,strain,noun,stres,stres|napięcie|obciążenie
 3241,3241,3,steady,adj,stały,stały|równy|rzetelny
 3242,3242,3,cape,noun,przylądek,przylądek|peleryna krótka|peleryna
-3243,3243,3,goodbye,intj,do widzenia,do widzenia|żegnaj
 3244,3244,3,menu,noun,lista opcji,lista opcji|menu
 3245,3245,3,pat,noun,kawałek,kawałek|odrobina|klepnięcie
 3246,3246,3,grain,noun,ziarno,ziarno|zboże|szczypta
@@ -3260,7 +3106,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3259,3259,3,sufficient,adj,wystarczający,wystarczający
 3260,3260,3,suspended,adj,zawieszony,zawieszony
 3261,3261,3,underground,adj,w podziemiu,w podziemiu|metro|podziemny
-3262,3262,3,versus,prep,wobec,wobec|przeciw
 3263,3263,3,virtual,adj,właściwy,właściwy|faktyczny
 3264,3264,3,invent,verb,wymyślać,wymyślać|wynaleźć|wynajdować
 3265,3265,3,lens,noun,obiektyw,obiektyw|soczewka
@@ -3294,7 +3139,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3293,3293,3,slot,noun,miejsce,miejsce|otwór|szpara
 3294,3294,3,noble,adj,wspaniały,wspaniały|szlachetny|imponujący
 3295,3295,3,leaf,noun,liść,liść
-3296,3296,3,amongst,prep,pośród,pośród|wśród
 3297,3297,3,biological,adj,biologiczny,biologiczny
 3298,3298,3,blocked,adj,zablokowany,zablokowany|zatkany
 3299,3299,3,discrimination,noun,dobry smak,dobry smak|dyskryminacja|smak
@@ -3380,7 +3224,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3379,3379,3,distinct,adj,wyraźny,wyraźny|odrębny
 3380,3380,3,educated,adj,wykształcony,wykształcony
 3381,3381,3,eligible,adj,kwalifikujący się,kwalifikujący się
-3382,3382,3,fifty,num,pięćdziesiąt,pięćdziesiąt
 3383,3383,3,furniture,noun,meble,meble|wyposażenie|umeblowanie
 3384,3384,3,integrated,adj,zintegrowany,zintegrowany
 3385,3385,3,intelligent,adj,inteligentny,inteligentny
@@ -3492,7 +3335,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3491,3491,3,psychological,adj,psychologiczny,psychologiczny
 3492,3492,3,stunning,adj,oszałamiający,oszałamiający|zachwycający
 3493,3493,3,Tokyo,noun,Tokio,Tokio
-3494,3494,3,wherever,conj,gdziekolwiek,gdziekolwiek
 3495,3495,3,interpret,verb,rozumieć,rozumieć|tłumaczyć|interpretować
 3496,3496,3,bump,verb,wpadać,wpadać|wpadać na|trząść się
 3497,3497,3,sack,noun,worek,worek|wór
@@ -3525,7 +3367,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3524,3524,3,doll,noun,lalka,lalka
 3525,3525,3,autumn,noun,jesień,jesień
 3526,3526,3,classical,adj,klasyczny,klasyczny|poważny|tradycyjny
-3527,3527,3,eh,pron,nie?,nie?|co?|jak?
 3528,3528,3,fiscal,adj,podatkowy,podatkowy|fiskalny
 3529,3529,3,homeless,adj,bezdomny,bezdomny
 3530,3530,3,mutual,adj,wspólny,wspólny|wzajemny|odwzajemniony
@@ -3573,7 +3414,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3572,3572,3,oxygen,noun,tlen,tlen
 3573,3573,3,racism,noun,rasizm,rasizm
 3574,3574,3,rating,noun,klasa,klasa|ocena|klasyfikacja
-3575,3575,3,seventh,num,siódmy,siódmy
 3576,3576,3,cowboy,noun,kowboj,kowboj
 3577,3577,3,slap,adv,wprost,wprost
 3578,3578,3,pledge,verb,składać deklaracje,składać deklaracje|deklarować|zobowiązywać
@@ -3611,7 +3451,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3610,3610,3,enhance,verb,zwiększać,zwiększać|polepszać
 3611,3611,3,accuracy,noun,dokładność,dokładność|staranność|skrupulatność
 3612,3612,3,artificial,adj,sztuczny,sztuczny
-3613,3613,3,beneath,prep,pod,pod
 3614,3614,3,consistently,adv,konsekwentnie,konsekwentnie|stale
 3615,3615,3,dirt,noun,ziemia,ziemia|brud|kurz
 3616,3616,3,diverse,adj,odmienny,odmienny|różnoraki
@@ -3835,8 +3674,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3834,3834,3,additionally,adv,dodatkowo,dodatkowo|ponadto
 3835,3835,3,chronic,adj,chroniczny,chroniczny
 3836,3836,3,distinguished,adj,wybitny,wybitny|znakomity
-3837,3837,3,eighth,num,ósmy,ósmy
-3838,3838,3,forty,num,czterdzieści,czterdzieści
 3839,3839,3,generous,adj,hojny,hojny|przychylny|szczodry
 3840,3840,3,incorporated,adj,o osobowości prawnej,o osobowości prawnej
 3841,3841,3,loyal,adj,lojalny,lojalny
@@ -3888,7 +3725,6 @@ id,rank,level,en,pos,pl_main,pl_all
 3887,3887,3,infant,noun,dziecko małe,dziecko małe|dziecko|niemowlę
 3888,3888,3,thumb,noun,kciuk,kciuk
 3889,3889,3,anytime,adv,kiedykolwiek,kiedykolwiek|w każdej chwili
-3890,3890,3,beside,prep,obok,obok|przy
 3891,3891,3,Christianity,noun,chrześcijaństwo,chrześcijaństwo
 3892,3892,3,coastal,adj,przybrzeżny,przybrzeżny
 3893,3893,3,colored,adj,kolorowy,kolorowy|barwny
@@ -4071,7 +3907,6 @@ id,rank,level,en,pos,pl_main,pl_all
 4070,4070,3,infinite,adj,nieskończony,nieskończony
 4071,4071,3,Iranian,adj,irański,irański
 4072,4072,3,moreover,adv,co więcej,co więcej
-4073,4073,3,ours,pron,nasz,nasz
 4074,4074,3,paradise,noun,raj,raj
 4075,4075,3,realistic,adj,realistyczny,realistyczny
 4076,4076,3,rocky,adj,kamienisty,kamienisty
@@ -4178,7 +4013,6 @@ id,rank,level,en,pos,pl_main,pl_all
 4177,4177,3,aboard,adv,na pokładzie,na pokładzie|wewnątrz
 4178,4178,3,depressed,adj,przygnębiony,przygnębiony|podupadły
 4179,4179,3,deserved,adj,zasłużony,zasłużony
-4180,4180,3,fifteen,num,piętnaście,piętnaście
 4181,4181,3,immune,adj,odporny,odporny
 4182,4182,3,inflation,noun,inflacja,inflacja
 4183,4183,3,judicial,adj,prawny,prawny|krytyczny|sądowniczy
@@ -4307,7 +4141,6 @@ id,rank,level,en,pos,pl_main,pl_all
 4306,4306,3,Caribbean,adj,karaibski,karaibski
 4307,4307,3,Easter,noun,Wielkanoc,Wielkanoc
 4308,4308,3,electoral,adj,wyborczy,wyborczy
-4309,4309,3,eleven,num,jedenaście,jedenaście
 4310,4310,3,excessive,adj,nadmierny,nadmierny
 4311,4311,3,jewelry,noun,biżuteria,biżuteria
 4312,4312,3,journalism,noun,dziennikarstwo,dziennikarstwo
@@ -4574,7 +4407,6 @@ id,rank,level,en,pos,pl_main,pl_all
 4573,4573,3,separately,adv,osobno,osobno|oddzielnie
 4574,4574,3,tragic,adj,tragiczny,tragiczny
 4575,4575,3,unbelievable,adj,niewiarygodny,niewiarygodny
-4576,4576,3,underneath,prep,pod,pod
 4577,4577,3,viral,adj,wirusowy,wirusowy
 4578,4578,3,blonde,noun,blondynka,blondynka
 4579,4579,3,portal,noun,portal,portal
@@ -4638,7 +4470,6 @@ id,rank,level,en,pos,pl_main,pl_all
 4637,4637,3,momentum,noun,rozpęd,rozpęd
 4638,4638,3,nationwide,adv,w całym kraju,w całym kraju
 4639,4639,3,nicely,adv,dobrze,dobrze
-4640,4640,3,ninth,num,dziewiąty,dziewiąty
 4641,4641,3,optical,adj,optyczny,optyczny|wzrokowy
 4642,4642,3,petty,adj,drobny,drobny|nieważny|małostkowy
 4643,4643,3,tremendous,adj,ogromny,ogromny|niebywały
@@ -4831,7 +4662,6 @@ id,rank,level,en,pos,pl_main,pl_all
 4830,4830,3,metric,adj,metryczny,metryczny
 4831,4831,3,feast,noun,przyjęcie,przyjęcie|uczta
 4832,4832,3,marble,noun,gra w kulki,gra w kulki|kulki|kulka
-4833,4833,3,sixty,num,sześćdziesiąt,sześćdziesiąt
 4834,4834,3,frustrate,verb,frustrować,frustrować|niweczyć|przygnębiać
 4835,4835,3,interval,noun,przerwa,przerwa|interwał
 4836,4836,3,objection,noun,zarzut,zarzut|wątpliwość
@@ -4920,7 +4750,6 @@ id,rank,level,en,pos,pl_main,pl_all
 4919,4919,3,machinery,noun,urządzenia mechaniczne,urządzenia mechaniczne|maszyny|mechanizm
 4920,4920,3,mercury,noun,rtęć,rtęć
 4921,4921,3,namely,adv,to jest,to jest|mianowicie
-4922,4922,3,pending,prep,aż do,aż do
 4923,4923,3,platinum,noun,platyna,platyna
 4924,4924,3,utterly,adv,całkowicie,całkowicie|kompletnie
 4925,4925,3,strive,verb,walczyć,walczyć|usiłować
@@ -4983,7 +4812,6 @@ id,rank,level,en,pos,pl_main,pl_all
 4982,4982,3,dale,noun,dolina,dolina
 4983,4983,3,uncover,verb,odkrywać,odkrywać
 4984,4984,3,aluminum,noun,aluminium,aluminium
-4985,4985,3,congrats,intj,gratulacje,gratulacje
 4986,4986,3,creativity,noun,kreatywność,kreatywność
 4987,4987,3,delicate,adj,delikatny,delikatny|czuły
 4988,4988,3,formally,adv,formalnie,formalnie|oficjalnie
@@ -5240,7 +5068,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5239,5239,3,geographic,adj,geograficzny,geograficzny
 5240,5240,3,handy,adj,pod ręką,pod ręką|przydatny|zręczny
 5241,5241,3,harmful,adj,szkodliwy,szkodliwy
-5242,5242,3,hers,pron,jej,jej
 5243,5243,3,hispanic,adj,latynoski,latynoski
 5244,5244,3,inclusive,adv,włącznie,włącznie
 5245,5245,3,madness,noun,szaleństwo,szaleństwo|obłęd
@@ -5318,7 +5145,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5317,5317,3,superb,adj,znakomity,znakomity|rewelacyjny
 5318,5318,3,supposedly,adv,rzekomo,rzekomo|podobno
 5319,5319,3,tab,noun,nalepka,nalepka|etykietka
-5320,5320,3,theirs,pron,ich,ich
 5321,5321,3,underwear,noun,bielizna,bielizna
 5322,5322,3,viable,adj,możliwy do wykonania,możliwy do wykonania
 5323,5323,3,incline,noun,stok,stok|pochyłość
@@ -5374,7 +5200,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5373,5373,3,absurd,adj,absurdalny,absurdalny|groteskowy
 5374,5374,3,accessory,noun,dodatek,dodatek|akcesorium
 5375,5375,3,ambitious,adj,ambitny,ambitny|przebojowy
-5376,5376,3,amid,prep,pośród,pośród
 5377,5377,3,appealing,adj,atrakcyjny,atrakcyjny
 5378,5378,3,compassion,noun,współczucie,współczucie|litość
 5379,5379,3,czech,adj,czeski,czeski
@@ -5391,7 +5216,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5390,5390,3,rhetoric,noun,retoryka,retoryka
 5391,5391,3,salvation,noun,zbawienie,zbawienie|odkupienie|wybawienie
 5392,5392,3,secular,adj,świecki,świecki
-5393,5393,3,sixteen,num,szesnaście,szesnaście
 5394,5394,3,wilderness,noun,pustynia,pustynia|pustkowie|zdziczały teren
 5395,5395,3,roommate,noun,współlokator,współlokator
 5396,5396,3,corpse,noun,zwłoki,zwłoki|trup
@@ -5571,7 +5395,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5570,5570,3,polite,adj,wyższy,wyższy|uprzejmy
 5571,5571,3,randy,adj,podniecony,podniecony
 5572,5572,3,reliability,noun,niezawodność,niezawodność
-5573,5573,3,tenth,num,dziesiąty,dziesiąty
 5574,5574,3,theology,noun,teologia,teologia
 5575,5575,3,underwater,adj,podwodny,podwodny|podmorski
 5576,5576,3,fond,adj,głęboki,głęboki|czuły|kochający
@@ -5703,7 +5526,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5702,5702,3,confidential,adj,poufny,poufny
 5703,5703,3,coordination,noun,organizacja,organizacja|koordynacja
 5704,5704,3,discretion,noun,dyskrecja,dyskrecja|rozwaga
-5705,5705,3,gosh,intj,ojej,ojej|rany
 5706,5706,3,horizontal,adj,poziomy,poziomy|horyzontalny
 5707,5707,3,hospitality,noun,gościnność,gościnność
 5708,5708,3,individually,adv,indywidualnie,indywidualnie|pojedynczo
@@ -5734,7 +5556,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5733,5733,3,stun,verb,ogłuszać,ogłuszać|oszołamiać
 5734,5734,3,aspire,verb,dążyć,dążyć
 5735,5735,3,drip,verb,kapać,kapać|skapywać
-5736,5736,3,seventy,num,siedemdziesiąt,siedemdziesiąt
 5737,5737,3,sweater,noun,sweter,sweter
 5738,5738,3,snatch,verb,łapać,łapać|wyrywać
 5739,5739,3,breakthrough,noun,przełom,przełom
@@ -5793,7 +5614,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5792,5792,3,sincerely,adv,szczerze,szczerze
 5793,5793,3,solidarity,noun,solidarność,solidarność
 5794,5794,3,supernatural,noun,rzeczy nadnaturalne,rzeczy nadnaturalne
-5795,5795,3,thirteen,num,trzynaście,trzynaście
 5796,5796,3,pyramid,noun,piramida,piramida|ostrosłup
 5797,5797,3,manipulation,noun,manipulacja,manipulacja
 5798,5798,3,partisan,adj,stronniczy,stronniczy
@@ -5838,7 +5658,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5837,5837,3,credibility,noun,wiarygodność,wiarygodność
 5838,5838,3,critically,adv,krytycznie,krytycznie
 5839,5839,3,distracted,adj,rozproszony,rozproszony
-5840,5840,3,fourteen,num,czternaście,czternaście
 5841,5841,3,immense,adj,ogromny,ogromny|gigantyczny
 5842,5842,3,karma,noun,karma,karma
 5843,5843,3,manila,noun,papier pakowy,papier pakowy
@@ -5915,7 +5734,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5914,5914,3,psychiatric,adj,psychiatryczny,psychiatryczny
 5915,5915,3,renaissance,noun,renesans,renesans
 5916,5916,3,rubbish,noun,bzdura,bzdura|śmiecie|odpadki
-5917,5917,3,seventeen,num,siedemnaście,siedemnaście
 5918,5918,3,sodium,noun,sód,sód
 5919,5919,3,systematic,adj,systematyczny,systematyczny
 5920,5920,3,unacceptable,adj,nie do przyjęcia,nie do przyjęcia
@@ -5964,7 +5782,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5963,5963,3,homosexual,adj,homoseksualny,homoseksualny
 5964,5964,3,nationality,noun,narodowość,narodowość
 5965,5965,3,broadcaster,noun,dziennikarz,dziennikarz|dziennikarz radiowy|dziennikarz telewizyjny
-5966,5966,3,eighty,num,osiemdziesiąt,osiemdziesiąt
 5967,5967,3,flop,verb,robić klapę,robić klapę|padać|opadać ciężko
 5968,5968,3,bulletin,noun,wiadomości,wiadomości|biuletyn
 5969,5969,3,trillion,noun,bilion,bilion
@@ -5998,7 +5815,6 @@ id,rank,level,en,pos,pl_main,pl_all
 5997,5997,3,sunlight,noun,słońce,słońce|światło słońca
 5998,5998,3,symbolic,adj,symboliczny,symboliczny
 5999,5999,3,trilogy,noun,trylogia,trylogia
-6000,6000,3,yourselves,pron,się,się|sami|wy sami
 6001,6001,4,despair,verb,tracić nadzieję,tracić nadzieję|rozpaczać
 6002,6002,4,newborn,adj,nowonarodzony,nowonarodzony
 6003,6003,4,picnic,noun,piknik,piknik
@@ -6346,7 +6162,6 @@ id,rank,level,en,pos,pl_main,pl_all
 6345,6345,4,alternatively,adv,alternatywnie,alternatywnie|ewentualnie
 6346,6346,4,Bulgarian,adj,bułgarski,bułgarski
 6347,6347,4,dioxide,noun,dwutlenek,dwutlenek
-6348,6348,4,eighteen,num,osiemnaście,osiemnaście
 6349,6349,4,enjoyment,noun,radość,radość|przyjemność
 6350,6350,4,forwards,adv,naprzód,naprzód|do przodu
 6351,6351,4,fundraising,noun,zbiórka pieniędzy,zbiórka pieniędzy
@@ -6437,7 +6252,6 @@ id,rank,level,en,pos,pl_main,pl_all
 6436,6436,4,sticky,adj,paskudny,paskudny|lepki|kleisty
 6437,6437,4,sufficiently,adv,wystarczająco,wystarczająco|dostatecznie
 6438,6438,4,thankfully,adv,na szczęście,na szczęście
-6439,6439,4,twentieth,num,dwudziesty,dwudziesty
 6440,6440,4,unpleasant,adj,nieprzyjemny,nieprzyjemny
 6441,6441,4,unrelated,adj,nie związany,nie związany
 6442,6442,4,vacant,adj,nie zajęty,nie zajęty|wolny|rozproszony
@@ -6591,7 +6405,6 @@ id,rank,level,en,pos,pl_main,pl_all
 6590,6590,4,unwanted,adj,niechciany,niechciany|niepożądany
 6591,6591,4,visibility,noun,widoczność,widoczność
 6592,6592,4,warning,noun,znak ostrzegawczy,znak ostrzegawczy|ostrzeżenie
-6593,6593,4,wherein,pron,w którym,w którym|w czym
 6594,6594,4,sewer,noun,kanał,kanał|ściek
 6595,6595,4,robe,noun,szaty,szaty|płaszcz kąpielowy|szlafrok
 6596,6596,4,pertain,verb,odnosić się,odnosić się
@@ -6735,7 +6548,6 @@ id,rank,level,en,pos,pl_main,pl_all
 6734,6734,4,heavenly,adj,niebiański,niebiański
 6735,6735,4,horrific,adj,przerażający,przerażający|straszliwy
 6736,6736,4,neural,adj,nerwowy,nerwowy|neuronowy
-6737,6737,4,nineteenth,num,dziewiętnasty,dziewiętnasty
 6738,6738,4,nitrogen,noun,azot,azot
 6739,6739,4,phenomenal,adj,fenomenalny,fenomenalny
 6740,6740,4,Philippine,adj,filipiński,filipiński
@@ -6975,7 +6787,6 @@ id,rank,level,en,pos,pl_main,pl_all
 6974,6974,4,inflammation,noun,zapalenie,zapalenie
 6975,6975,4,longtime,adj,długoletni,długoletni|wieloletni
 6976,6976,4,null,adj,bez znaczenia,bez znaczenia|zero|pusty
-6977,6977,4,oops,intj,ups,ups|ojej
 6978,6978,4,paramount,adj,najważniejszy,najważniejszy
 6979,6979,4,paranoid,adj,paranoidalny,paranoidalny
 6980,6980,4,popcorn,noun,prażona kukurydza,prażona kukurydza
@@ -7139,7 +6950,6 @@ id,rank,level,en,pos,pl_main,pl_all
 7138,7138,4,linguistic,adj,językoznawczy,językoznawczy
 7139,7139,4,marginal,adj,marginesowy,marginesowy
 7140,7140,4,masculine,adj,męski,męski|zmaskulinizowany
-7141,7141,4,ninety,num,dziewięćdziesiąt,dziewięćdziesiąt
 7142,7142,4,outdoors,adv,na dworze,na dworze|na dwór
 7143,7143,4,preferably,adv,najlepiej,najlepiej|raczej
 7144,7144,4,proudly,adv,dumnie,dumnie
@@ -7237,7 +7047,6 @@ id,rank,level,en,pos,pl_main,pl_all
 7236,7236,4,Uruguay,noun,Urugwaj,Urugwaj
 7237,7237,4,validity,noun,ważność,ważność
 7238,7238,4,verification,noun,potwierdzenie,potwierdzenie|sprawdzenie
-7239,7239,4,whichever,pron,którykolwiek,którykolwiek|jakikolwiek
 7240,7240,4,wrath,noun,gniew,gniew
 7241,7241,4,pandemic,noun,pandemia,pandemia
 7242,7242,4,collide,verb,zderzać się,zderzać się
@@ -7450,7 +7259,6 @@ id,rank,level,en,pos,pl_main,pl_all
 7449,7449,4,activism,noun,aktywizm,aktywizm
 7450,7450,4,advent,noun,nadejście,nadejście|adwent
 7451,7451,4,airborne,adv,w powietrzu,w powietrzu
-7452,7452,4,alas,intj,niestety,niestety
 7453,7453,4,astonishing,adj,zdumiewający,zdumiewający
 7454,7454,4,caffeine,noun,kofeina,kofeina
 7455,7455,4,chaotic,adj,chaotyczny,chaotyczny
@@ -7706,7 +7514,6 @@ id,rank,level,en,pos,pl_main,pl_all
 7705,7705,4,inhale,verb,wdychać,wdychać
 7706,7706,4,commend,verb,chwalić,chwalić|udzielać pochwały|polecać
 7707,7707,4,cringe,verb,wzdrygać się,wzdrygać się|czuć zażenowanie
-7708,7708,4,multitude,num,wielość,wielość
 7709,7709,4,typhoon,noun,tajfun,tajfun
 7710,7710,4,outing,noun,wycieczka,wycieczka|wyprawa
 7711,7711,4,moonlight,noun,światło księżyca,światło księżyca
@@ -7799,7 +7606,6 @@ id,rank,level,en,pos,pl_main,pl_all
 7798,7798,4,aggressively,adv,agresywnie,agresywnie
 7799,7799,4,amnesty,noun,amnestia,amnestia
 7800,7800,4,astronomy,noun,astronomia,astronomia
-7801,7801,4,atop,prep,na szczycie,na szczycie|na
 7802,7802,4,Buddhism,noun,buddyzm,buddyzm
 7803,7803,4,coherent,adj,spójny,spójny|koherentny
 7804,7804,4,comfy,adj,wygodny,wygodny
@@ -8171,7 +7977,6 @@ id,rank,level,en,pos,pl_main,pl_all
 8170,8170,4,kurdish,adj,kurdyjski,kurdyjski
 8171,8171,4,madam,noun,pani,pani
 8172,8172,4,marital,adj,małżeński,małżeński
-8173,8173,4,nineteen,num,dziewiętnaście,dziewiętnaście
 8174,8174,4,outgoing,noun,wydatki,wydatki
 8175,8175,4,patriotism,noun,patriotyzm,patriotyzm
 8176,8176,4,periodically,adv,okresowo,okresowo
@@ -8202,7 +8007,6 @@ id,rank,level,en,pos,pl_main,pl_all
 8201,8201,4,disposable,adj,do wyrzucenia,do wyrzucenia|jednorazowego użytku
 8202,8202,4,grievance,noun,żal,żal|zażalenie|uraza
 8203,8203,4,crusader,noun,krzyżowiec,krzyżowiec|bojownik
-8204,8204,4,alias,prep,czyli,czyli
 8205,8205,4,prioritize,verb,ustalać priorytety,ustalać priorytety|priorytetyzować
 8206,8206,4,oasis,noun,oaza,oaza
 8207,8207,4,mobilize,verb,mobilizować,mobilizować
@@ -8324,7 +8128,6 @@ id,rank,level,en,pos,pl_main,pl_all
 8323,8323,4,Baltic,adj,bałtycki,bałtycki
 8324,8324,4,brightness,noun,jasność,jasność
 8325,8325,4,calculating,adj,wyrachowany,wyrachowany
-8326,8326,4,circa,prep,około,około
 8327,8327,4,cologne,noun,woda kolońska,woda kolońska
 8328,8328,4,colombian,adj,kolumbijski,kolumbijski
 8329,8329,4,combustion,noun,spalanie,spalanie|zapłon
@@ -8434,7 +8237,6 @@ id,rank,level,en,pos,pl_main,pl_all
 8433,8433,4,hurl,verb,rzucać,rzucać|miotać
 8434,8434,4,abdomen,noun,brzuch,brzuch
 8435,8435,4,abruptly,adv,nagle,nagle|ostro|raptownie
-8436,8436,4,amidst,prep,pośród,pośród|wśród
 8437,8437,4,antarctic,adj,antarktyczny,antarktyczny
 8438,8438,4,Armenia,noun,Armenia,Armenia
 8439,8439,4,bedtime,noun,pora snu,pora snu
@@ -8461,7 +8263,6 @@ id,rank,level,en,pos,pl_main,pl_all
 8460,8460,4,mri,noun,rezonans magnetyczny,rezonans magnetyczny
 8461,8461,4,multimedia,noun,multimedia,multimedia
 8462,8462,4,oddly,adv,dziwnie,dziwnie|osobliwie
-8463,8463,4,ouch,intj,au,au|ała
 8464,8464,4,outskirts,noun,przedmieścia,przedmieścia
 8465,8465,4,planetary,adj,planetarny,planetarny
 8466,8466,4,playboy,noun,playboy,playboy
@@ -8552,7 +8353,6 @@ id,rank,level,en,pos,pl_main,pl_all
 8551,8551,4,mystical,adj,mistyczny,mistyczny
 8552,8552,4,odyssey,noun,odyseja,odyseja
 8553,8553,4,onboard,adj,pokładowy,pokładowy|na pokładzie
-8554,8554,4,oneself,pron,się,się|siebie|sam
 8555,8555,4,prevailing,adj,panujący,panujący|przeważający
 8556,8556,4,rampant,adj,szerzący się,szerzący się
 8557,8557,4,retaliation,noun,odwet,odwet
@@ -8650,7 +8450,6 @@ id,rank,level,en,pos,pl_main,pl_all
 8649,8649,4,icy,adj,lodowaty,lodowaty|oblodzony
 8650,8650,4,invaluable,adj,nieoceniony,nieoceniony
 8651,8651,4,lax,adj,luźny,luźny|nieścisły
-8652,8652,4,lest,conj,aby nie,aby nie
 8653,8653,4,marking,noun,oznaczenie,oznaczenie|ocenianie
 8654,8654,4,methane,noun,metan,metan
 8655,8655,4,nausea,noun,nudności,nudności
@@ -8975,7 +8774,6 @@ id,rank,level,en,pos,pl_main,pl_all
 8974,8974,4,speculative,adj,niepewny,niepewny|spekulacyjny|spekulatywny
 8975,8975,4,tibetan,adj,tybetański,tybetański
 8976,8976,4,trustworthy,adj,godny zaufania,godny zaufania
-8977,8977,4,twelfth,num,dwunasty,dwunasty
 8978,8978,4,vascular,adj,naczyniowy,naczyniowy
 8979,8979,4,wholesome,adj,zdrowy,zdrowy
 8980,8980,4,craftsman,noun,rzemieślnik,rzemieślnik
@@ -9253,8 +9051,6 @@ id,rank,level,en,pos,pl_main,pl_all
 9252,9252,4,dearly,adv,z całego serca,z całego serca
 9253,9253,4,defiance,noun,wyzwanie,wyzwanie
 9254,9254,4,ecstasy,noun,zachwyt,zachwyt|ekstaza
-9255,9255,4,eighteenth,num,osiemnasty,osiemnasty
-9256,9256,4,eleventh,num,jedenasty,jedenasty
 9257,9257,4,Estonia,noun,Estonia,Estonia
 9258,9258,4,expiration,noun,utrata ważności,utrata ważności
 9259,9259,4,expressly,adv,wyraźnie,wyraźnie|wyłącznie
@@ -9952,7 +9748,6 @@ id,rank,level,en,pos,pl_main,pl_all
 9951,9951,4,immortality,noun,nieśmiertelność,nieśmiertelność
 9952,9952,4,indefinite,adj,nieokreślony,nieokreślony
 9953,9953,4,insightful,adj,wnikliwy,wnikliwy|odkrywczy
-9954,9954,4,irrespective,prep,niezależnie,niezależnie
 9955,9955,4,mindfulness,noun,uważność,uważność
 9956,9956,4,monstrous,adj,potworny,potworny|monstrualny
 9957,9957,4,morphology,noun,morfologia,morfologia
@@ -9999,3 +9794,208 @@ id,rank,level,en,pos,pl_main,pl_all
 9998,9998,4,gall,noun,odwaga,odwaga|czelność|żółć
 9999,9999,4,genealogy,noun,genealogia,genealogia
 10000,10000,4,heresy,noun,herezja,herezja
+10001,10001,4,drizzle,noun,mżawka,mżawka
+10002,10002,4,hailstorm,noun,burza gradowa,burza gradowa|gradobicie
+10003,10003,4,icicle,noun,sopel,sopel
+10004,10004,4,acorn,noun,żołądź,żołądź
+10005,10005,4,antler,noun,poroże,poroże|róg
+10006,10006,4,hedgehog,noun,jeż,jeż
+10007,10007,4,ostrich,noun,struś,struś
+10008,10008,4,flamingo,noun,flaming,flaming
+10009,10009,4,seagull,noun,mewa,mewa
+10010,10010,4,woodpecker,noun,dzięcioł,dzięcioł
+10011,10011,4,tortoise,noun,żółw lądowy,żółw lądowy|żółw
+10012,10012,4,ladybird,noun,biedronka,biedronka
+10013,10013,4,grasshopper,noun,konik polny,konik polny|pasikonik
+10014,10014,4,jellyfish,noun,meduza,meduza
+10015,10015,4,walrus,noun,mors,mors
+10016,10016,4,foal,noun,źrebię,źrebię|źrebak
+10017,10017,4,piglet,noun,prosiak,prosiak|prosię
+10018,10018,4,raincoat,noun,płaszcz przeciwdeszczowy,płaszcz przeciwdeszczowy|peleryna
+10019,10019,4,pyjamas,noun,piżama,piżama
+10020,10020,4,waistcoat,noun,kamizelka,kamizelka
+10021,10021,4,overalls,noun,kombinezon,kombinezon|ogrodniczki
+10022,10022,4,toaster,noun,toster,toster
+10023,10023,4,saucepan,noun,rondel,rondel|garnek
+10024,10024,4,ladle,noun,chochla,chochla|łyżka wazowa
+10025,10025,4,spatula,noun,łopatka,łopatka|szpatułka
+10026,10026,4,whisk,noun,trzepaczka,trzepaczka|rózga kuchenna
+10027,10027,4,colander,noun,durszlak,durszlak
+10028,10028,4,grater,noun,tarka,tarka
+10029,10029,4,sieve,noun,sito,sito|sitko
+10030,10030,4,teapot,noun,dzbanek do herbaty,dzbanek do herbaty|czajniczek
+10031,10031,4,saucer,noun,spodek,spodek|spodeczek
+10032,10032,4,cutlery,noun,sztućce,sztućce
+10033,10033,4,chopsticks,noun,pałeczki,pałeczki
+10034,10034,4,tablecloth,noun,obrus,obrus
+10035,10035,4,detergent,noun,detergent,detergent|środek czyszczący|proszek do prania
+10036,10036,4,duvet,noun,kołdra,kołdra
+10037,10037,4,doormat,noun,wycieraczka,wycieraczka
+10038,10038,4,chandelier,noun,żyrandol,żyrandol
+10039,10039,4,screwdriver,noun,śrubokręt,śrubokręt|wkrętak
+10040,10040,4,pliers,noun,szczypce,szczypce|kombinerki
+10041,10041,4,wheelbarrow,noun,taczka,taczka|taczki
+10042,10042,4,padlock,noun,kłódka,kłódka
+10043,10043,4,toothpaste,noun,pasta do zębów,pasta do zębów
+10044,10044,4,hairbrush,noun,szczotka do włosów,szczotka do włosów
+10045,10045,4,deodorant,noun,dezodorant,dezodorant
+10046,10046,4,mascara,noun,tusz do rzęs,tusz do rzęs
+10047,10047,4,zucchini,noun,cukinia,cukinia
+10048,10048,4,eggplant,noun,bakłażan,bakłażan|oberżyna
+10049,10049,4,aubergine,noun,bakłażan,bakłażan|oberżyna
+10050,10050,4,cauliflower,noun,kalafior,kalafior
+10051,10051,4,radish,noun,rzodkiewka,rzodkiewka
+10052,10052,4,turnip,noun,rzepa,rzepa
+10053,10053,4,beetroot,noun,burak,burak|burak ćwikłowy
+10054,10054,4,celery,noun,seler,seler|seler naciowy
+10055,10055,4,leek,noun,por,por
+10056,10056,4,asparagus,noun,szparagi,szparagi|szparag
+10057,10057,4,artichoke,noun,karczoch,karczoch
+10058,10058,4,parsley,noun,pietruszka,pietruszka|natka pietruszki
+10059,10059,4,dill,noun,koperek,koperek|koper
+10060,10060,4,apricot,noun,morela,morela
+10061,10061,4,cranberry,noun,żurawina,żurawina
+10062,10062,4,grapefruit,noun,grejpfrut,grejpfrut
+10063,10063,4,tangerine,noun,mandarynka,mandarynka
+10064,10064,4,hazelnut,noun,orzech laskowy,orzech laskowy
+10065,10065,4,croissant,noun,rogalik,rogalik|croissant
+10066,10066,4,porridge,noun,owsianka,owsianka
+10067,10067,4,omelette,noun,omlet,omlet
+10068,10068,4,salami,noun,salami,salami
+10069,10069,4,broth,noun,rosół,rosół|bulion
+10070,10070,4,mayonnaise,noun,majonez,majonez
+10071,10071,4,marmalade,noun,marmolada,marmolada|dżem pomarańczowy
+10072,10072,4,electrician,noun,elektryk,elektryk
+10073,10073,4,locksmith,noun,ślusarz,ślusarz
+10074,10074,4,hairdresser,noun,fryzjer,fryzjer|fryzjerka
+10075,10075,4,lifeguard,noun,ratownik,ratownik|ratowniczka
+10076,10076,4,veterinarian,noun,weterynarz,weterynarz
+10077,10077,4,hiccup,noun,czkawka,czkawka
+10078,10078,4,sprain,noun,skręcenie,skręcenie|zwichnięcie
+10079,10079,4,blister,noun,pęcherz,pęcherz|bąbel
+10080,10080,4,toothache,noun,ból zęba,ból zęba
+10081,10081,4,stomachache,noun,ból brzucha,ból brzucha
+10082,10082,4,sunburn,noun,oparzenie słoneczne,oparzenie słoneczne
+10083,10083,4,crutch,noun,kula,kula|kula ortopedyczna
+10084,10084,4,spelling,noun,pisownia,pisownia|ortografia
+10085,10085,4,consonant,noun,spółgłoska,spółgłoska
+10086,10086,4,hyphen,noun,łącznik,łącznik|dywiz
+10087,10087,4,headmaster,noun,dyrektor szkoły,dyrektor szkoły|dyrektor
+10088,10088,4,blackboard,noun,tablica,tablica
+10089,10089,4,eraser,noun,gumka,gumka|gumka do mazania
+10090,10090,4,stapler,noun,zszywacz,zszywacz
+10091,10091,4,paperclip,noun,spinacz,spinacz
+10092,10092,4,highlighter,noun,zakreślacz,zakreślacz
+10093,10093,4,doorbell,noun,dzwonek do drzwi,dzwonek do drzwi
+10094,10094,4,roundabout,noun,rondo,rondo
+10095,10095,4,lorry,noun,ciężarówka,ciężarówka
+10096,10096,4,jigsaw,noun,układanka,układanka|puzzle
+10097,10097,4,crossword,noun,krzyżówka,krzyżówka
+10098,10098,4,seesaw,noun,huśtawka wagowa,huśtawka wagowa|huśtawka
+10099,10099,4,bookworm,noun,mól książkowy,mól książkowy
+10100,10100,4,daydream,noun,marzenie,marzenie|sen na jawie
+10101,10101,4,lullaby,noun,kołysanka,kołysanka
+10102,10102,4,wobble,verb,chwiać się,chwiać się|kiwać się|trząść się
+10103,10103,4,tiptoe,verb,chodzić na palcach,chodzić na palcach|skradać się
+10104,10104,4,cosy,adj,przytulny,przytulny|wygodny
+10105,10105,4,nosy,adj,wścibski,wścibski
+10106,10106,4,bossy,adj,apodyktyczny,apodyktyczny|władczy
+10107,10107,4,crispy,adj,chrupiący,chrupiący|chrupki
+10108,10108,4,crunchy,adj,chrupiący,chrupiący|chrupki
+10109,10109,4,soggy,adj,rozmoknięty,rozmoknięty|rozmiękły
+10110,10110,4,mouldy,adj,spleśniały,spleśniały|zapleśniały
+10111,10111,4,bumpy,adj,wyboisty,wyboisty|nierówny
+10112,10112,4,scribble,verb,bazgrać,bazgrać|gryzmolić
+10113,10113,4,embroider,verb,haftować,haftować
+10114,10114,4,dice,noun,kostka do gry,kostka do gry|kości
+10115,10115,4,knead,verb,ugniatać,ugniatać|wyrabiać
+10116,10116,4,untidy,adj,nieporządny,nieporządny|nieposprzątany|niechlujny
+10117,10117,4,spotless,adj,nieskazitelny,nieskazitelny|lśniący czystością
+10118,10118,4,mumble,verb,mamrotać,mamrotać|bełkotać
+10119,10119,4,hailstone,noun,ziarno gradu,ziarno gradu|grad
+10120,10120,4,downpour,noun,ulewa,ulewa
+10121,10121,4,heatwave,noun,fala upałów,fala upałów|upał
+10122,10122,4,sleet,noun,deszcz ze śniegiem,deszcz ze śniegiem|plucha
+10123,10123,4,cobweb,noun,pajęczyna,pajęczyna
+10124,10124,4,anthill,noun,mrowisko,mrowisko
+10125,10125,4,beehive,noun,ul,ul
+10126,10126,4,kennel,noun,buda,buda|psia buda|hotel dla psów
+10127,10127,4,scarecrow,noun,strach na wróble,strach na wróble
+10128,10128,4,dandelion,noun,mniszek,mniszek|dmuchawiec|mlecz
+10129,10129,4,tulip,noun,tulipan,tulipan
+10130,10130,4,pinecone,noun,szyszka,szyszka
+10131,10131,4,lollipop,noun,lizak,lizak
+10132,10132,4,marshmallow,noun,pianka,pianka
+10133,10133,4,pretzel,noun,precel,precel
+10134,10134,4,toffee,noun,toffi,toffi|krówka
+10135,10135,4,fudge,noun,krówka,krówka|kajmak
+10136,10136,4,custard,noun,budyń,budyń|krem waniliowy
+10137,10137,4,sunscreen,noun,krem z filtrem,krem z filtrem|filtr przeciwsłoneczny
+10138,10138,4,swimsuit,noun,kostium kąpielowy,kostium kąpielowy|strój kąpielowy
+10139,10139,4,snorkel,noun,fajka do nurkowania,fajka do nurkowania|rurka do nurkowania
+10140,10140,4,flippers,noun,płetwy,płetwy
+10141,10141,4,backpacker,noun,turysta z plecakiem,turysta z plecakiem|backpacker
+10142,10142,4,sightseeing,noun,zwiedzanie,zwiedzanie
+10143,10143,4,itinerary,noun,plan podróży,plan podróży|trasa
+10144,10144,4,bookshelf,noun,półka na książki,półka na książki|regał
+10145,10145,4,bookmark,noun,zakładka,zakładka
+10146,10146,4,notepad,noun,notes,notes|notatnik
+10147,10147,4,earphones,noun,słuchawki douszne,słuchawki douszne|słuchawki
+10148,10148,4,touchscreen,noun,ekran dotykowy,ekran dotykowy
+10149,10149,4,printout,noun,wydruk,wydruk
+10150,10150,4,stepmother,noun,macocha,macocha
+10151,10151,4,stepfather,noun,ojczym,ojczym
+10152,10152,4,godmother,noun,matka chrzestna,matka chrzestna|chrzestna
+10153,10153,4,freckle,noun,pieg,pieg
+10154,10154,4,dimple,noun,dołeczek,dołeczek|dołek
+10155,10155,4,eyelash,noun,rzęsa,rzęsa
+10156,10156,4,eyelid,noun,powieka,powieka
+10157,10157,4,nostril,noun,nozdrze,nozdrze|dziurka w nosie
+10158,10158,4,earlobe,noun,płatek ucha,płatek ucha
+10159,10159,4,toenail,noun,paznokieć u stopy,paznokieć u stopy
+10160,10160,4,fingernail,noun,paznokieć,paznokieć
+10161,10161,4,earache,noun,ból ucha,ból ucha
+10162,10162,4,backache,noun,ból pleców,ból pleców
+10163,10163,4,heartburn,noun,zgaga,zgaga
+10164,10164,4,bathrobe,noun,szlafrok,szlafrok
+10165,10165,4,nightgown,noun,koszula nocna,koszula nocna
+10166,10166,4,dressing,noun,sos sałatkowy,sos sałatkowy|opatrunek|dressing
+10167,10167,4,tracksuit,noun,dres,dres
+10168,10168,4,hoodie,noun,bluza z kapturem,bluza z kapturem
+10169,10169,4,cardigan,noun,sweter rozpinany,sweter rozpinany|kardigan
+10170,10170,4,beanie,noun,czapka,czapka|czapka zimowa
+10171,10171,4,hairdryer,noun,suszarka do włosów,suszarka do włosów|suszarka
+10172,10172,4,ironing,noun,prasowanie,prasowanie
+10173,10173,4,dishwasher,noun,zmywarka,zmywarka
+10174,10174,4,yolk,noun,żółtko,żółtko
+10175,10175,4,tadpole,noun,kijanka,kijanka
+10176,10176,4,duckling,noun,kaczątko,kaczątko|kaczuszka
+10177,10177,4,corkscrew,noun,korkociąg,korkociąg
+10178,10178,4,fireworks,noun,fajerwerki,fajerwerki|sztuczne ognie
+10179,10179,4,snowman,noun,bałwan,bałwan
+10180,10180,4,sledge,noun,sanki,sanki|sanie
+10181,10181,4,sleigh,noun,sanie,sanie|sanki
+10182,10182,4,ponytail,noun,kucyk,kucyk|koński ogon
+10183,10183,4,plait,noun,warkocz,warkocz
+10184,10184,4,toolbox,noun,skrzynka z narzędziami,skrzynka z narzędziami
+10185,10185,4,doorknob,noun,klamka,klamka|gałka u drzwi
+10186,10186,4,keyhole,noun,dziurka od klucza,dziurka od klucza
+10187,10187,4,windowsill,noun,parapet,parapet
+10188,10188,4,matchbox,noun,pudełko zapałek,pudełko zapałek
+10189,10189,4,lighter,noun,zapalniczka,zapalniczka
+10190,10190,4,snooze,verb,drzemać,drzemać|zdrzemnąć się
+10191,10191,4,oversleep,verb,zaspać,zaspać
+10192,10192,4,overeat,verb,przejadać się,przejadać się|objadać się
+10193,10193,4,sunbathe,verb,opalać się,opalać się
+10194,10194,4,hitchhike,verb,jechać autostopem,jechać autostopem|podróżować autostopem
+10195,10195,4,babysit,verb,opiekować się dzieckiem,opiekować się dzieckiem|niańczyć
+10196,10196,4,pickpocket,noun,kieszonkowiec,kieszonkowiec
+10197,10197,4,shoplifter,noun,złodziej sklepowy,złodziej sklepowy
+10198,10198,4,riverbank,noun,brzeg rzeki,brzeg rzeki
+10199,10199,4,seashore,noun,brzeg morza,brzeg morza|wybrzeże
+10200,10200,4,shoreline,noun,linia brzegowa,linia brzegowa|wybrzeże
+10201,10201,4,crayon,noun,kredka,kredka
+10202,10202,4,paintbrush,noun,pędzel,pędzel
+10203,10203,4,easel,noun,sztaluga,sztaluga|sztalugi
+10204,10204,4,rollercoaster,noun,kolejka górska,kolejka górska|rollercoaster
+10205,10205,4,stepladder,noun,drabina rozkładana,drabina rozkładana|drabinka

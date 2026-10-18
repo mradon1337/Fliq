@@ -3,7 +3,7 @@ import type { PartOfSpeech, Word, WordLevel } from '@/types/models';
 /* Słownik 10 000 słów z words.csv (kolumny: id,rank,level,en,pos,pl_main,pl_all).
    Plik ładuje się leniwie jako osobny chunk, żeby nie powiększać głównego bundla. */
 
-const partsOfSpeech: ReadonlySet<string> = new Set<PartOfSpeech>(['noun', 'verb', 'adj', 'adv', 'prep', 'pron', 'conj', 'num', 'intj']);
+const partsOfSpeech: ReadonlySet<string> = new Set<PartOfSpeech>(['noun', 'verb', 'adj', 'adv']);
 
 function isLevel(value: number): value is WordLevel {
   return value === 1 || value === 2 || value === 3 || value === 4;

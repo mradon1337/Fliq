@@ -6,7 +6,7 @@ export type Tone = 'lilac' | 'butter' | 'pink' | 'sky' | 'mint' | 'peach';
 /** Pastele zależne od motywu (--p1…--p4). */
 export type ThemedTone = 'p1' | 'p2' | 'p3' | 'p4';
 
-/** Pasmo częstości ze słownika: 1 = 1–1000, 2 = 1001–3000, 3 = 3001–6000, 4 = 6001–10000. */
+/** Pasmo częstości ze słownika: 1 = 1–1000, 2 = 1001–3000, 3 = 3001–6000, 4 = 6001+ (z uzupełnieniami 10001–10205). */
 export type WordLevel = 1 | 2 | 3 | 4;
 
 export type Lang = 'en' | 'pl';
@@ -14,7 +14,8 @@ export type Lang = 'en' | 'pl';
 /** Kierunek nauki: z jakiego języka pytamy, na jaki odpowiadamy. */
 export type Direction = 'en-pl' | 'pl-en';
 
-export type PartOfSpeech = 'noun' | 'verb' | 'adj' | 'adv' | 'prep' | 'pron' | 'conj' | 'num' | 'intj';
+/** Tylko słowa treściowe — słowa funkcyjne (spójniki, przyimki, zaimki…) usunięto ze słownika. */
+export type PartOfSpeech = 'noun' | 'verb' | 'adj' | 'adv';
 
 /** Hasło ze słownika 10 000 słów (src/data/words.csv). */
 export interface Word {

@@ -70,10 +70,10 @@ export function nextToLearn(words: readonly Word[], progress: WordProgress): Wor
 }
 
 /**
- * Wybiera kolejne słowo do quizu z `words` (uporządkowanych wg częstości). W obiegu jest kilka
- * niezaliczonych słów: najpierw dodane ręcznie, potem najczęstsze z listy; zaliczone wypada,
+ * Wybiera kolejne słowo do quizu z `words` (w kolejności nauki). W obiegu jest kilka
+ * niezaliczonych słów: najpierw dodane ręcznie, potem kolejne z listy; zaliczone wypada,
  * a na jego miejsce wchodzi następne. Unika powtórzenia słowa z poprzedniego pytania, jeśli jest z czego wybierać.
- * `findWord` odnajduje słowa z kolejki — mogą spoza `words` (np. słowa funkcyjne dodane z wyszukiwarki).
+ * `findWord` zamienia id z kolejki na słowa — id słów, których nie ma już w słowniku, są pomijane.
  */
 export function pickNextWord(
   words: readonly Word[],

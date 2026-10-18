@@ -33,7 +33,7 @@ export function HomePage() {
 
   const learnable = learnableWords(words);
   const totalWords = learnable.length;
-  // Tylko słowa z kolekcji — zaliczone słowa funkcyjne dodane z wyszukiwarki nie zawyżają licznika
+  // Tylko słowa obecne w słowniku — zaliczenia usuniętych słów funkcyjnych (np. „and”) się nie liczą
   const learnedWords = learnable.filter((word) => isMastered(progress, word.id)).length;
   const mastered = totalWords > 0 ? learnedWords / totalWords : 0;
   // Poziom = poziom słowa, na którym użytkownik teraz jest na liście częstości
