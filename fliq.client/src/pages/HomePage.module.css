@@ -1,0 +1,110 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.greeting {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hello {
+  font-size: 16px;
+  color: var(--mu);
+}
+
+.title {
+  font-weight: 900;
+  font-size: clamp(30px, 4vw, 44px);
+  letter-spacing: -1px;
+  line-height: 1.05;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.collection {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.collectionText {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--acc);
+  font-weight: 900;
+}
+
+.lead {
+  font-weight: 900;
+  font-size: 20px;
+  line-height: 1.15;
+}
+
+.muted {
+  font-size: 14px;
+  color: var(--mu);
+}
+
+.goal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.cardTitle {
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.goalValue {
+  font-weight: 900;
+  font-size: 44px;
+  letter-spacing: -1px;
+  line-height: 1;
+}
+
+.goalTarget {
+  font-size: 22px;
+  opacity: .6;
+}
+
+.league,
+.leagueList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sectionTitle {
+  font-weight: 900;
+  font-size: 24px;
+}
+
+.modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+}

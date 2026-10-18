@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Fliq — ratunek serii</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B9A4FF}a:hover{color:#EFEBFF}
+@keyframes sad{0%,100%{transform:scale(.92) rotate(-2deg)}50%{transform:scale(.88) rotate(2deg)}}
+@keyframes freeze{0%{opacity:0;transform:scale(.3) rotate(-90deg)}70%{transform:scale(1.1) rotate(8deg)}100%{opacity:1;transform:none}}
+@keyframes snow{0%{transform:translateY(-40px)}100%{transform:translateY(880px)}}
+@keyframes rise{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
+.sad{animation:sad 2.4s ease-in-out infinite;transform-origin:50% 90%}
+.freeze{animation:freeze .8s cubic-bezier(.2,.9,.3,1.3) both}
+.flake{position:absolute;top:0;animation:snow linear infinite}
+.rise{animation:rise .5s ease-out both}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:{{bg}};font-family:'Nunito',sans-serif;color:#EFEBFF;transition:background .6s">
+<sc-if value="{{frozen}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{flakes}}" as="f" hint-placeholder-count="0"><svg class="flake" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="left:{{f.x}};animation-duration:{{f.dur}};animation-delay:{{f.d}}"><path d="M12 2v20M3 7l18 10M21 7L3 17" stroke="#221C3D" stroke-width="2.4" stroke-linecap="round"/></svg></sc-for>
+</sc-if>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:120px 24px 0 24px">
+<sc-if value="{{notFrozen}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+<svg class="sad" width="140" height="170" viewBox="0 0 24 28" role="img" aria-label="Gasnący płomień"><path d="M12 1c1.5 5 8 7.5 8 15a8 8 0 0 1-16 0c0-4 2.6-6.5 4-8 0 2.6 1.3 4 2.6 4C10.6 7 10 4.5 12 1z" fill="#4A4466"/><circle cx="9.5" cy="17" r="1" fill="#EFEBFF"/><circle cx="14.5" cy="17" r="1" fill="#EFEBFF"/><path d="M10 21c1.2-1 2.8-1 4 0" stroke="#EFEBFF" stroke-width="1" fill="none" stroke-linecap="round"/></svg>
+<span style="font-weight:900;font-size:30px;text-align:center;line-height:1.1">Ups! Wczoraj<br>zabrakło lekcji</span>
+<span style="font-size:16px;color:#ADA5D3;text-align:center">Twoja 13-dniowa seria może przepaść. Masz 2 zamrożenia — użyj jednego i nic nie tracisz.</span>
+</div>
+</sc-if>
+<sc-if value="{{frozen}}" hint-placeholder-val="{{ false }}">
+<div class="freeze" style="display:flex;flex-direction:column;align-items:center;gap:16px">
+<div style="width:150px;height:150px;border-radius:44px;background:#221C3D;display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(30,90,140,.25)"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="#3A9FD0" stroke-width="2" stroke-linecap="round" role="img" aria-label="Seria zamrożona"><path d="M12 2v20M3 7l18 10M21 7L3 17M12 2l-2 2M12 2l2 2M12 22l-2-2M12 22l2-2"/></svg></div>
+<span style="font-weight:900;font-size:30px;text-align:center;line-height:1.1">Seria uratowana!<br>Nadal 13 dni</span>
+<span style="font-size:16px;color:#A9E2F5;text-align:center">Zostało Ci 1 zamrożenie. Zrób dziś lekcję, żeby seria rosła dalej.</span>
+</div>
+</sc-if>
+</div>
+<div style="position:absolute;left:24px;right:24px;bottom:36px;display:flex;flex-direction:column;gap:8px">
+<sc-if value="{{notFrozen}}" hint-placeholder-val="{{ true }}">
+<button onClick="{{freeze}}" style="width:100%;min-height:60px;border-radius:20px;border:0;background:#1D6A85;color:#EFEBFF;font:900 18px 'Nunito',sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFEBFF" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3 7l18 10M21 7L3 17"/></svg>Zamroź serię (2)</button>
+</sc-if>
+<a href="Quiz-dark.dc.html" style="min-height:56px;border-radius:20px;background:#B9A4FF;color:#15112A;font:900 17px 'Nunito',sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none">{{cta}}</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { frozen: false }; }
+renderVals() {
+const f = this.state.frozen;
+return {
+frozen: f, notFrozen: !f,
+bg: f ? '#10243A' : '#15112A',
+cta: f ? 'Zrób dzisiejszą lekcję' : 'Zacznij od nowa',
+freeze: () => this.setState({ frozen: true }),
+flakes: Array.from({ length: 18 }, (_, k) => ({ x: ((k * 53) % 100) + '%', dur: (5 + (k % 4)) + 's', d: (-(k * 0.7)) + 's' }))
+};
+}
+}
+</script>
+</body>
+</html>

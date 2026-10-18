@@ -1,0 +1,26 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 760px;
+}
+
+.title {
+  font-weight: 900;
+  font-size: 36px;
+  letter-spacing: -1px;
+}
+
+.info {
+  color: var(--mu);
+}
+
+.board {
+  background: var(--s1);
+  border: 1px solid var(--br);
+  border-radius: 26px;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

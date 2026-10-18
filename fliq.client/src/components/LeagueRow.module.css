@@ -1,0 +1,56 @@
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.me {
+  background: var(--s2);
+}
+
+.pos {
+  font-weight: 900;
+  color: var(--mu);
+}
+
+.name {
+  flex: 1;
+  font-weight: 800;
+}
+
+.xp {
+  font-weight: 900;
+}
+
+.avatar {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+/* Wariant pełny (ekran Ligi) */
+.full {
+  gap: 14px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+}
+
+.full .pos {
+  width: 24px;
+}
+
+/* Wariant kompaktowy (karta na ekranie Start) */
+.mini {
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.mini .pos {
+  width: 20px;
+}

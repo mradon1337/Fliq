@@ -1,0 +1,82 @@
+/* Animacje z Web.dc.html. Klasy łączone w TSX: cx(styles.x, anim.rise). */
+
+@keyframes rise {
+  0% { opacity: 0; transform: translateY(22px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(24px, -20px); }
+}
+
+@keyframes bounce {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.05); }
+  60% { transform: scale(.98); }
+  100% { transform: scale(1); }
+}
+
+/* Dwie identyczne klatki: zmiana nazwy animacji restartuje ją przy każdym kolejnym błędzie */
+@keyframes shakeA {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@keyframes shakeB {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-8px); }
+  40%, 80% { transform: translateX(8px); }
+}
+
+@keyframes flipIn {
+  0% { opacity: 0; transform: perspective(1000px) rotateX(-40deg) translateY(20px); }
+  100% { opacity: 1; transform: none; }
+}
+
+@keyframes xp {
+  0% { opacity: 0; transform: translateY(10px) scale(.6); }
+  30% { opacity: 1; transform: translateY(-8px) scale(1.15); }
+  100% { opacity: 0; transform: translateY(-50px); }
+}
+
+/*
+ * fill-mode `backwards` zamiast `both`: stan końcowy (transform:none) jest identyczny jak bazowy,
+ * a dzięki temu :hover z .lift nie jest blokowany przez zamrożoną animację.
+ */
+.rise {
+  animation: rise .55s cubic-bezier(.2, .9, .3, 1.25) backwards;
+}
+
+.cardIn {
+  animation: flipIn .55s cubic-bezier(.2, .9, .3, 1.2) backwards;
+}
+
+.ok {
+  animation: bounce .5s ease both;
+}
+
+.bad {
+  animation: shakeA .45s ease both;
+}
+
+.badAgain {
+  animation: shakeB .45s ease both;
+}
+
+.xp {
+  animation: xp 1.1s ease-out both;
+}
+
+.float {
+  animation: float 12s ease-in-out infinite;
+}
+
+.lift {
+  transition: transform .25s cubic-bezier(.2, .9, .3, 1.4), box-shadow .25s;
+}
+
+.lift:hover {
+  transform: translateY(-4px);
+}

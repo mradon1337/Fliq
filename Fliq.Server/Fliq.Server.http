@@ -1,0 +1,6 @@
+@Fliq.Server_HostAddress = http://localhost:5197
+
+GET {{Fliq.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

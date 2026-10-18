@@ -1,0 +1,40 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 640px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.title {
+  font-weight: 900;
+  font-size: 28px;
+}
+
+.left {
+  color: var(--mu);
+  font-size: 18px;
+}
+
+.ratings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.done {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.doneTitle {
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.doneText {
+  color: var(--mu);
+}

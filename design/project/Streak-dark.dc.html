@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Fliq — rekord serii</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B9A4FF}a:hover{color:#EFEBFF}
+@keyframes flame{0%,100%{transform:scale(1) rotate(-3deg)}50%{transform:scale(1.08,1.14) rotate(3deg)}}
+@keyframes grow{0%{transform:scale(0)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes count{0%{opacity:0;transform:translateY(40px)}100%{opacity:1;transform:none}}
+@keyframes dot{0%{transform:scale(0)}70%{transform:scale(1.3)}100%{transform:scale(1)}}
+@keyframes rise{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:none}}
+@keyframes glow{0%,100%{opacity:.5;transform:scale(1)}50%{opacity:.85;transform:scale(1.12)}}
+.fl{animation:flame 1.2s ease-in-out infinite;transform-origin:50% 90%}
+.grow{animation:grow .8s cubic-bezier(.2,.9,.3,1.3) both}
+.count{animation:count .7s cubic-bezier(.2,.9,.3,1.3) .5s both}
+.dot{animation:dot .4s cubic-bezier(.2,.9,.3,1.5) both}
+.rise{animation:rise .5s ease-out both}
+.glow{animation:glow 2s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#1E1726;font-family:'Nunito',sans-serif;color:#EFEBFF">
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px;padding:110px 24px 0 24px">
+<div class="grow" style="position:relative;width:200px;height:220px;display:flex;align-items:center;justify-content:center">
+<span class="glow" style="position:absolute;width:200px;height:200px;border-radius:50%;background:#FFD27A;filter:blur(30px)"></span>
+<svg class="fl" width="160" height="190" viewBox="0 0 24 28" role="img" aria-label="Płomień serii"><path d="M12 1c1.5 5 8 7.5 8 15a8 8 0 0 1-16 0c0-4 2.6-6.5 4-8 0 2.6 1.3 4 2.6 4C10.6 7 10 4.5 12 1z" fill="#FF9F5A"/><path d="M12 14c1.4 2 4 3.3 4 6.6a4 4 0 0 1-8 0c0-2 1.3-3.3 4-6.6z" fill="#7A5A14"/></svg>
+</div>
+<span class="count" style="font-weight:900;font-size:84px;line-height:1;letter-spacing:-3px">13</span>
+<span class="rise" style="animation-delay:.8s;font-weight:900;font-size:28px;text-align:center;line-height:1.1">dni z rzędu.<br>Nowy rekord!</span>
+<div class="rise" style="animation-delay:1s;width:100%;box-sizing:border-box;background:#221C3D;border-radius:24px;padding:16px;display:flex;justify-content:space-between">
+<sc-for list="{{week}}" as="d" hint-placeholder-count="7">
+<span style="display:flex;flex-direction:column;align-items:center;gap:6px"><span style="font-size:12px;font-weight:800;color:#ADA5D3">{{d.l}}</span><span class="dot" style="animation-delay:{{d.delay}};width:34px;height:34px;border-radius:50%;background:{{d.bg}};display:flex;align-items:center;justify-content:center"><sc-if value="{{d.done}}" hint-placeholder-val="{{ true }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#EFEBFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></sc-if></span></span>
+</sc-for>
+</div>
+<span class="rise" style="animation-delay:1.2s;font-size:15px;color:#ADA5D3;text-align:center">Pobiłeś swój poprzedni rekord o 1 dzień.</span>
+</div>
+<div style="position:absolute;left:24px;right:24px;bottom:36px;display:flex;flex-direction:column;gap:8px">
+<a href="Main-dark.dc.html" style="min-height:60px;border-radius:20px;background:#B9A4FF;color:#15112A;font:900 18px 'Nunito',sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none">Lecimy dalej</a>
+<button style="min-height:48px;border:0;background:transparent;color:#EFEBFF;font:800 16px 'Nunito',sans-serif;cursor:pointer">Pochwal się znajomym</button>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const L = ['Pn', 'Wt', 'Śr', 'Cz', 'Pt', 'So', 'Nd'];
+return { week: L.map((l, k) => ({ l, done: k < 4, bg: k < 3 ? '#7A5A14' : (k === 3 ? '#FF9F5A' : '#15112A'), delay: (1.1 + k * 0.08) + 's' })) };
+}
+}
+</script>
+</body>
+</html>

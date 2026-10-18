@@ -1,0 +1,27 @@
+.tile {
+  width: 52px;
+  height: 60px;
+  border-radius: 14px;
+  background: var(--s1);
+  border: 2px solid var(--br);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 26px;
+  transition: all .25s;
+}
+
+.revealed {
+  background: var(--butter);
+  border-color: var(--butter);
+}
+
+@media (max-width: 420px) {
+  .tile {
+    width: 42px;
+    height: 52px;
+    font-size: 22px;
+  }
+}

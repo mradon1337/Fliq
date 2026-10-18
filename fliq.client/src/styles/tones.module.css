@@ -1,0 +1,13 @@
+/* Stałe pastelowe tła (talie, awatary, kropki nawigacji) — tekst zawsze atramentowy */
+.lilac { background: var(--lilac); color: var(--ink); }
+.butter { background: var(--butter); color: var(--ink); }
+.pink { background: var(--pink); color: var(--ink); }
+.sky { background: var(--sky); color: var(--ink); }
+.mint { background: var(--mint); color: var(--ink); }
+.peach { background: var(--peach); color: var(--ink); }
+
+/* Pastele zależne od motywu (karty trybów, cel dnia, karta „Wpisz sam”) */
+.p1 { background: var(--p1); color: var(--on-p); }
+.p2 { background: var(--p2); color: var(--on-p); }
+.p3 { background: var(--p3); color: var(--on-p); }
+.p4 { background: var(--p4); color: var(--on-p); }

@@ -1,0 +1,15 @@
+.track {
+  display: block;
+  height: var(--bar-height, 12px);
+  border-radius: var(--radius-pill);
+  background: var(--bar-track, var(--s2));
+  overflow: hidden;
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--bar-fill, var(--lilac));
+  transition: width .5s;
+}

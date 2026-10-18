@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Fliq — fiszki</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B9A4FF}a:hover{color:#EFEBFF}
+@keyframes enter{0%{opacity:0;transform:translateY(40px) scale(.9) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes outL{to{opacity:0;transform:translateX(-420px) rotate(-24deg)}}
+@keyframes outR{to{opacity:0;transform:translateX(420px) rotate(24deg)}}
+@keyframes outU{to{opacity:0;transform:translateY(-500px) scale(.8)}}
+@keyframes hint{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.enter{animation:enter .5s cubic-bezier(.2,.9,.3,1.25) both}
+.outL{animation:outL .38s ease-in both}.outR{animation:outR .38s ease-in both}.outU{animation:outU .38s ease-in both}
+.face{position:absolute;inset:0;border-radius:34px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:28px;box-sizing:border-box}
+.hint{animation:hint 1.6s ease-in-out infinite}
+.rate{transition:transform .15s}.rate:active{transform:scale(.94)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#15112A;font-family:'Nunito',sans-serif;color:#EFEBFF">
+<div style="display:flex;flex-direction:column;gap:18px;padding:60px 22px 0 22px">
+<div style="display:flex;align-items:center;gap:12px">
+<a href="Decks-dark.dc.html" aria-label="Wróć do talii" style="width:44px;height:44px;border-radius:50%;background:#221C3D;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#EFEBFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+<div style="flex:1;display:flex;flex-direction:column"><span style="font-weight:900;font-size:18px">Powtórki na dziś</span><span style="font-size:13px;color:#ADA5D3">{{left}} z 24 do końca</span></div>
+</div>
+<div style="display:flex;gap:4px">
+<sc-for list="{{dots}}" as="d" hint-placeholder-count="8"><span style="flex:1;height:6px;border-radius:999px;background:{{d.c}};transition:background .3s"></span></sc-for>
+</div>
+
+<div style="position:relative;height:440px;margin-top:6px">
+<div style="position:absolute;left:24px;right:24px;top:22px;height:420px;border-radius:34px;background:#2C2550;transform:rotate(-4deg)"></div>
+<div style="position:absolute;left:12px;right:12px;top:12px;height:420px;border-radius:34px;background:#3A3166;transform:rotate(3deg)"></div>
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="1">
+<div class="{{c.cls}}" style="position:absolute;inset:0;perspective:1200px">
+<button onClick="{{c.flip}}" aria-label="Odwróć fiszkę" style="position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.4,1);transform:rotateY({{c.rot}});font-family:'Nunito',sans-serif;color:#EFEBFF">
+<div class="face" style="background:#221C3D;box-shadow:0 24px 60px rgba(0,0,0,.16)">
+<span style="font-size:13px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#B9A4FF;background:#2C2550;padding:6px 12px;border-radius:999px">{{c.level}} · {{c.pos}}</span>
+<span style="font-weight:900;font-size:50px;letter-spacing:-1px">{{c.word}}</span>
+<span style="font-size:16px;color:#ADA5D3">{{c.ipa}}</span>
+<span class="hint" style="position:absolute;bottom:26px;font-size:14px;font-weight:700;color:#8A82AE;display:flex;align-items:center;gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#8A82AE" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5"/></svg>dotknij, by odwrócić</span>
+</div>
+<div class="face" style="background:#6A4FD6;transform:rotateY(180deg);box-shadow:0 24px 60px rgba(0,0,0,.2)">
+<span style="font-size:14px;font-weight:800;opacity:.7">{{c.word}}</span>
+<span style="font-weight:900;font-size:44px;letter-spacing:-.5px">{{c.pl}}</span>
+<span style="margin-top:14px;background:rgba(255,255,255,.1);border-radius:20px;padding:14px 16px;font-size:16px;line-height:1.35;text-align:center"><b>{{c.ex}}</b><br><span style="color:#D6CFFA">{{c.exPl}}</span></span>
+</div>
+</button>
+</div>
+</sc-for>
+</div>
+
+<sc-if value="{{flipped}}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px;animation:enter .35s cubic-bezier(.2,.9,.3,1.3) both">
+<button class="rate" onClick="{{again}}" style="min-height:66px;border:0;border-radius:20px;background:#9A3866;color:#EFEBFF;font:900 16px 'Nunito',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer">Nie wiem<span style="font:700 12px 'Nunito',sans-serif;opacity:.7">za 1 min</span></button>
+<button class="rate" onClick="{{hard}}" style="min-height:66px;border:0;border-radius:20px;background:#7A5A14;color:#EFEBFF;font:900 16px 'Nunito',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer">Prawie<span style="font:700 12px 'Nunito',sans-serif;opacity:.7">jutro</span></button>
+<button class="rate" onClick="{{good}}" style="min-height:66px;border:0;border-radius:20px;background:#1D6A85;color:#EFEBFF;font:900 16px 'Nunito',sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer">Umiem<span style="font:700 12px 'Nunito',sans-serif;opacity:.7">za 4 dni</span></button>
+</div>
+</sc-if>
+<sc-if value="{{notFlipped}}" hint-placeholder-val="{{ true }}">
+<span style="text-align:center;font-size:15px;color:#ADA5D3">Najpierw spróbuj sobie przypomnieć, potem odwróć.</span>
+</sc-if>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { i: 0, flipped: false, out: '' }; }
+renderVals() {
+const deck = [
+{ word: 'curious', ipa: '/ˈkjʊəriəs/', pos: 'przymiotnik', level: 'B1', pl: 'ciekawski', ex: 'Cats are curious animals.', exPl: 'Koty to ciekawskie zwierzęta.' },
+{ word: 'borrow', ipa: '/ˈbɒrəʊ/', pos: 'czasownik', level: 'A2', pl: 'pożyczać', ex: 'Can I borrow your charger?', exPl: 'Mogę pożyczyć twoją ładowarkę?' },
+{ word: 'awkward', ipa: '/ˈɔːkwəd/', pos: 'przymiotnik', level: 'B2', pl: 'niezręczny', ex: 'That was an awkward silence.', exPl: 'To była niezręczna cisza.' },
+{ word: 'achieve', ipa: '/əˈtʃiːv/', pos: 'czasownik', level: 'B1', pl: 'osiągnąć', ex: 'You can achieve anything.', exPl: 'Możesz osiągnąć wszystko.' }
+];
+const s = this.state, c = deck[s.i % deck.length];
+const rate = (dir) => () => { this.setState({ out: dir }); setTimeout(() => this.setState({ i: this.state.i + 1, flipped: false, out: '' }), 380); };
+const done = s.i % 8;
+return {
+cards: [{ ...c, rot: s.flipped ? '180deg' : '0deg', cls: s.out || 'enter', flip: () => { if (!this.state.out) this.setState({ flipped: !this.state.flipped }); } }],
+flipped: s.flipped && !s.out, notFlipped: !s.flipped,
+left: 24 - s.i,
+dots: Array.from({ length: 8 }, (_, k) => ({ c: k < done ? '#B9A4FF' : (k === done ? '#6A4FD6' : '#3A3166') })),
+again: rate('outL'), hard: rate('outU'), good: rate('outR')
+};
+}
+}
+</script>
+</body>
+</html>

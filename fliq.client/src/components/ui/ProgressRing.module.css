@@ -1,0 +1,31 @@
+@keyframes draw {
+  /* Pełny obwód okręgu r=86 (2π·86 ≈ 540) — pierścień „rysuje się” od zera do wartości */
+  from { stroke-dashoffset: 540.35; }
+}
+
+.ring {
+  flex: none;
+}
+
+.track {
+  stroke: var(--s2);
+}
+
+.value {
+  stroke: var(--lilac);
+  stroke-dasharray: 540.35;
+  animation: draw 1.6s cubic-bezier(.3, .8, .3, 1) .3s both;
+}
+
+.number {
+  fill: var(--tx);
+  font-family: var(--font);
+  font-weight: 900;
+  font-size: 40px;
+}
+
+.caption {
+  fill: var(--mu);
+  font-family: var(--font);
+  font-size: 18px;
+}

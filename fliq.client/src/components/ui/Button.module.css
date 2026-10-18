@@ -1,0 +1,98 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .2s, border-color .2s, transform .15s;
+}
+
+.button:active {
+  transform: scale(.97);
+}
+
+.button:disabled {
+  cursor: default;
+}
+
+/* Rozmiary */
+.md {
+  min-height: 52px;
+  padding: 0 24px;
+}
+
+.lg {
+  min-height: 60px;
+  padding: 0 28px;
+}
+
+.xl {
+  min-height: 64px;
+  padding: 0 20px;
+}
+
+/* Warianty */
+.cta {
+  border-radius: 18px;
+  background: var(--cta);
+  color: var(--cta-fg);
+  font-weight: 900;
+  font-size: 17px;
+}
+
+.cta:hover {
+  color: var(--cta-fg);
+}
+
+.outline {
+  border-radius: 18px;
+  border: 2px solid var(--br);
+  background: transparent;
+  color: var(--tx);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.outline.lg {
+  padding: 0 20px;
+}
+
+.outline:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+
+.ink {
+  border-radius: 16px;
+  background: var(--ink);
+  color: var(--white);
+  font-weight: 900;
+  font-size: 17px;
+}
+
+.ink.md {
+  padding: 0 28px;
+}
+
+.ink:hover {
+  color: var(--white);
+}
+
+.pastel {
+  border-radius: 18px;
+  color: var(--ink);
+  font-weight: 900;
+  font-size: 16px;
+}
+
+.pastel:hover {
+  color: var(--ink);
+}
+
+.block {
+  width: 100%;
+}

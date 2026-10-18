@@ -1,0 +1,71 @@
+import { useEffect, useRef, useState } from 'react';
+import { Button, Card, Flashcard } from '@/components/ui';
+import { userStats } from '@/data/mock';
+import { useFlashcardSession } from '@/hooks/useFlashcardSession';
+import { useWords } from '@/hooks/useWords';
+import { cx } from '@/lib/cx';
+import { sample } from '@/lib/random';
+import { buildFlashcard } from '@/lib/words';
+import type { FlashcardGrade, Tone } from '@/types/models';
+import anim from '@/styles/animations.module.css';
+import styles from './FlashcardsPage.module.css';
+
+const grades: ReadonlyArray<{ grade: FlashcardGrade; label: string; tone: Tone }> = [
+  { grade: 'again', label: 'Nie wiem', tone: 'pink' },
+  { grade: 'hard', label: 'Prawie', tone: 'butter' },
+  { grade: 'good', label: 'Umiem', tone: 'sky' },
+];
+
+export function FlashcardsPage() {
+  const words = useWords();
+  // Do czasu powtórek z API: losowa porcja słów ze słownika na sesję
+  const [cards] = useState(() => sample(words, userStats.reviewsDue).map(buildFlashcard));
+  const { card, index, left, flipped, flip, rate } = useFlashcardSession(cards, userStats.reviewsDue);
+  const cardRef = useRef<HTMLButtonElement>(null);
+  const focusCardOnNext = useRef(false);
+
+  // Przycisk oceny znika po kliknięciu — przenieś fokus na kolejną fiszkę
+  useEffect(() => {
+    if (focusCardOnNext.current) {
+      focusCardOnNext.current = false;
+      cardRef.current?.focus();
+    }
+  }, [index]);
+
+  const handleRate = (grade: FlashcardGrade) => {
+    focusCardOnNext.current = true;
+    rate(grade);
+  };
+
+  return (
+    <div className={styles.page}>
+      <title>Fiszki · Fliq</title>
+
+      <h1 className={styles.title}>
+        Powtórki na dziś <span className={styles.left}>· {left} zostało</span>
+      </h1>
+
+      {left > 0 ? (
+        <>
+          <Flashcard key={card.id + index} card={card} flipped={flipped} onFlip={flip} buttonRef={cardRef} />
+
+          {flipped && (
+            <div role="group" aria-label="Jak dobrze znasz to słowo?" className={cx(styles.ratings, anim.rise)}>
+              {grades.map(({ grade, label, tone }) => (
+                <Button key={grade} variant="pastel" tone={tone} size="xl" onClick={() => handleRate(grade)}>
+                  {label}
+                </Button>
+              ))}
+            </div>
+          )}
+        </>
+      ) : (
+        <Card enter="cardIn" className={styles.done}>
+          <h2 className={styles.doneTitle}>Wszystkie powtórki zrobione!</h2>
+          <p className={styles.doneText}>Wróć jutro po kolejną porcję albo zagraj szybką rundę.</p>
+          <Button to="/quiz">Szybka runda</Button>
+        </Card>
+      )}
+    </div>
+  );
+}

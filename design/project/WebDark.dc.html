@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Fliq — wersja WWW, ciemna</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6E55D8}a:hover{color:#241B4B}
+@keyframes rise{0%{opacity:0;transform:translateY(22px)}100%{opacity:1;transform:none}}
+@keyframes draw{from{stroke-dashoffset:540}to{stroke-dashoffset:473}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(24px,-20px)}}
+@keyframes bounce{0%{transform:scale(1)}35%{transform:scale(1.05)}60%{transform:scale(.98)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes flipIn{0%{opacity:0;transform:perspective(1000px) rotateX(-40deg) translateY(20px)}100%{opacity:1;transform:none}}
+@keyframes xp{0%{opacity:0;transform:translateY(10px) scale(.6)}30%{opacity:1;transform:translateY(-8px) scale(1.15)}100%{opacity:0;transform:translateY(-50px)}}
+.rise{animation:rise .55s cubic-bezier(.2,.9,.3,1.25) both}
+.ring{stroke-dasharray:540;animation:draw 1.6s cubic-bezier(.3,.8,.3,1) .3s both}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);animation:float 12s ease-in-out infinite;pointer-events:none}
+.ok{animation:bounce .5s ease both}.bad{animation:shake .45s ease both}
+.card{animation:flipIn .55s cubic-bezier(.2,.9,.3,1.2) both}
+.xp{animation:xp 1.1s ease-out both}
+.lift{transition:transform .25s cubic-bezier(.2,.9,.3,1.4),box-shadow .25s}.lift:hover{transform:translateY(-4px)}
+.navb{transition:background .2s,color .2s}
+.face{position:absolute;inset:0;border-radius:32px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;box-sizing:border-box}
+input:focus{outline:none;border-color:#6E55D8 !important;box-shadow:0 0 0 5px rgba(110,85,216,.18)}
+button:focus-visible,a:focus-visible{outline:3px solid #6E55D8;outline-offset:2px}
+</style>
+</helmet>
+<div style="min-height:100vh;position:relative;overflow:hidden;background:{{t.bg}};color:{{t.tx}};font-family:'Nunito',sans-serif;transition:background .4s,color .4s">
+<div class="blob" style="width:420px;height:420px;background:{{t.blob1}};opacity:.5;top:-120px;right:-80px"></div>
+<div class="blob" style="width:340px;height:340px;background:{{t.blob2}};opacity:.4;bottom:-80px;left:20%;animation-delay:-5s"></div>
+<div style="position:relative;display:flex;flex-wrap:wrap;gap:24px;max-width:1360px;margin:0 auto;padding:24px;box-sizing:border-box">
+
+<aside style="flex:1 1 220px;max-width:100%;display:flex;flex-direction:column;gap:18px;background:{{t.s1}};border:1px solid {{t.br}};border-radius:28px;padding:22px;box-sizing:border-box;align-self:flex-start;transition:background .4s,border-color .4s">
+<span style="font-weight:900;font-size:30px;letter-spacing:-1px">fliq<span style="color:#B9A4FF">.</span></span>
+<nav aria-label="Główna nawigacja" style="display:flex;flex-direction:column;gap:6px">
+<sc-for list="{{nav}}" as="n" hint-placeholder-count="6">
+<button class="navb" onClick="{{n.go}}" style="display:flex;align-items:center;gap:12px;min-height:48px;padding:0 14px;border:0;border-radius:16px;background:{{n.bg}};color:{{n.fg}};font:800 16px 'Nunito',sans-serif;cursor:pointer;text-align:left">
+<span style="width:28px;height:28px;border-radius:9px;background:{{n.dot}};display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#241B4B">{{n.k}}</span>{{n.label}}</button>
+</sc-for>
+</nav>
+<div style="display:flex;flex-direction:column;gap:6px;background:{{t.s2}};border-radius:18px;padding:14px">
+<span style="display:flex;align-items:center;gap:8px;font-weight:900"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-4-1-6 1-9z" fill="#FF9F5A"/></svg>13 dni serii</span>
+<span style="font-size:13px;color:{{t.mu}}">Zrób dziś lekcję, by ją utrzymać.</span>
+</div>
+<div style="display:flex;align-items:center;gap:12px;min-height:52px;border-top:1px solid {{t.br}};padding-top:12px">
+<span style="flex:1;font-weight:800;font-size:15px;display:flex;align-items:center;gap:8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="{{t.tx}}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>Tryb ciemny</span>
+<button onClick="{{toggleDark}}" role="switch" aria-checked="{{darkStr}}" aria-label="Tryb ciemny" style="width:54px;height:32px;border-radius:999px;border:0;background:{{t.track}};position:relative;cursor:pointer;transition:background .25s"><span style="position:absolute;top:4px;left:{{t.knob}};width:24px;height:24px;border-radius:50%;background:#FFFFFF;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:left .3s cubic-bezier(.3,1.5,.5,1)"></span></button>
+</div>
+</aside>
+
+<main style="flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:20px">
+
+<sc-if value="{{is.start}}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:20px">
+<div class="rise" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px">
+<div style="display:flex;flex-direction:column;gap:4px"><span style="font-size:16px;color:{{t.mu}}">Hej, gotowy na rundę?</span><span style="font-weight:900;font-size:clamp(30px,4vw,44px);letter-spacing:-1px;line-height:1.05">Dziś 12 słówek do celu</span></div>
+<button onClick="{{goQuiz}}" style="min-height:52px;padding:0 24px;border:0;border-radius:18px;background:{{t.cta}};color:{{t.ctaFg}};font:900 17px 'Nunito',sans-serif;cursor:pointer">Szybka runda</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px">
+<div class="rise" style="animation-delay:.05s;display:flex;align-items:center;gap:20px;background:{{t.s1}};border:1px solid {{t.br}};border-radius:28px;padding:22px">
+<svg width="128" height="128" viewBox="0 0 200 200" role="img" aria-label="Postęp: 1 248 z 10 000 słów"><circle cx="100" cy="100" r="86" fill="none" stroke="{{t.s2}}" stroke-width="20"/><circle class="ring" cx="100" cy="100" r="86" fill="none" stroke="#B9A4FF" stroke-width="20" stroke-linecap="round" transform="rotate(-90 100 100)"/><text x="100" y="98" text-anchor="middle" fill="{{t.tx}}" font-family="Nunito" font-weight="900" font-size="40">1 248</text><text x="100" y="128" text-anchor="middle" fill="{{t.mu}}" font-family="Nunito" font-size="18">/ 10 000</text></svg>
+<div style="display:flex;flex-direction:column;gap:6px"><span style="font-size:13px;letter-spacing:1.5px;text-transform:uppercase;color:{{t.acc}};font-weight:900">Kolekcja</span><span style="font-weight:900;font-size:20px;line-height:1.15">8 752 słówek przed Tobą</span><span style="font-size:14px;color:{{t.mu}}">Poziom B1 · 64% opanowane</span></div>
+</div>
+<div class="rise" style="animation-delay:.1s;display:flex;flex-direction:column;justify-content:space-between;gap:14px;background:{{t.p1}};color:{{t.onP}};border-radius:28px;padding:22px">
+<span style="font-weight:900;font-size:18px">Cel dnia</span>
+<span style="font-weight:900;font-size:44px;letter-spacing:-1px;line-height:1">18<span style="font-size:22px;opacity:.6"> / 30</span></span>
+<span style="height:14px;border-radius:999px;background:rgba(36,27,75,.15);overflow:hidden"><span style="display:block;width:60%;height:100%;background:{{t.onP}};border-radius:999px"></span></span>
+</div>
+<div class="rise" style="animation-delay:.15s;display:flex;flex-direction:column;gap:10px;background:{{t.s1}};border:1px solid {{t.br}};border-radius:28px;padding:22px">
+<span style="font-weight:900;font-size:18px">Liga Ametystowa</span>
+<sc-for list="{{miniLeague}}" as="r" hint-placeholder-count="3"><span style="display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:12px;background:{{r.bg}}"><span style="width:20px;font-weight:900;color:{{t.mu}}">{{r.pos}}</span><span style="flex:1;font-weight:800">{{r.name}}</span><span style="font-weight:900">{{r.xp}}</span></span></sc-for>
+</div>
+</div>
+<span class="rise" style="animation-delay:.2s;font-weight:900;font-size:24px">Wybierz tryb</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px">
+<sc-for list="{{modes}}" as="m" hint-placeholder-count="3">
+<button class="rise lift" onClick="{{m.go}}" style="animation-delay:{{m.delay}};text-align:left;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:170px;border-radius:28px;padding:22px;background:{{m.bg}};color:{{t.onP}};font-family:'Nunito',sans-serif">
+<span style="width:48px;height:48px;border-radius:14px;background:rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px;color:#241B4B">{{m.k}}</span>
+<span style="display:flex;flex-direction:column;gap:2px"><span style="font-weight:900;font-size:24px">{{m.title}}</span><span style="font-size:15px;font-weight:700;opacity:.8">{{m.sub}}</span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.quiz}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px;max-width:820px;width:100%;margin:0 auto">
+<div style="display:flex;align-items:center;gap:14px">
+<div style="flex:1;height:12px;background:{{t.s2}};border-radius:999px;overflow:hidden"><div style="height:100%;width:{{q.progress}};background:#B9A4FF;border-radius:999px;transition:width .5s"></div></div>
+<span style="font-weight:900;color:{{t.acc}}">seria {{q.combo}}x</span>
+</div>
+<sc-for list="{{q.cards}}" as="c" hint-placeholder-count="1">
+<div class="card" style="position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;background:{{t.s1}};border:1px solid {{t.br}};border-radius:32px;padding:48px 24px">
+<span style="font-size:13px;letter-spacing:2px;text-transform:uppercase;color:{{t.mu}};font-weight:800">{{c.level}} · co to znaczy?</span>
+<span style="font-weight:900;font-size:clamp(44px,7vw,72px);letter-spacing:-2px;line-height:1">{{c.word}}</span>
+<span style="font-size:17px;color:{{t.mu}}">{{c.ipa}}</span>
+<sc-if value="{{q.showXp}}" hint-placeholder-val="{{ false }}"><span class="xp" style="position:absolute;top:20px;right:26px;font-weight:900;font-size:26px;color:{{t.acc}}">+10 XP</span></sc-if>
+</div>
+</sc-for>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">
+<sc-for list="{{q.opts}}" as="o" hint-placeholder-count="4">
+<button class="{{o.anim}}" onClick="{{o.pick}}" style="display:flex;align-items:center;gap:14px;min-height:64px;border-radius:20px;border:2px solid {{o.border}};background:{{o.bg}};color:{{o.fg}};padding:0 18px;font:800 18px 'Nunito',sans-serif;text-align:left;cursor:pointer;transition:background .2s,border-color .2s">
+<span style="width:34px;height:34px;border-radius:10px;background:{{o.keyBg}};display:flex;align-items:center;justify-content:center;font-size:14px">{{o.key}}</span>{{o.label}}</button>
+</sc-for>
+</div>
+<sc-if value="{{q.answered}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;justify-content:space-between;border-radius:24px;padding:18px 22px;background:{{q.panelBg}};color:#241B4B">
+<span style="font-weight:900;font-size:22px">{{q.verdict}}</span>
+<button onClick="{{q.next}}" style="min-height:52px;padding:0 28px;border:0;border-radius:16px;background:#241B4B;color:#FFFFFF;font:900 17px 'Nunito',sans-serif;cursor:pointer">Dalej</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.type}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px;max-width:720px;width:100%;margin:0 auto">
+<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:8px;background:{{t.p3}};color:{{t.onP}};border-radius:32px;padding:44px 24px">
+<span style="font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:800">Przetłumacz · B1</span>
+<span style="font-weight:900;font-size:clamp(44px,7vw,72px);letter-spacing:-2px;line-height:1">journey</span>
+<span style="font-size:17px">/ˈdʒɜːni/ · rzeczownik</span>
+</div>
+<div style="display:flex;justify-content:center;gap:8px" aria-hidden="true">
+<sc-for list="{{ty.tiles}}" as="x" hint-placeholder-count="6"><span style="width:52px;height:60px;border-radius:14px;background:{{x.bg}};border:2px solid {{x.border}};color:#241B4B;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;transition:all .25s">{{x.ch}}</span></sc-for>
+</div>
+<div class="{{ty.shake}}" style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end">
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:6px">
+<label for="ans" style="font-size:14px;color:{{t.mu}};font-weight:700">Twoja odpowiedź</label>
+<input id="ans" value="{{ty.val}}" onChange="{{ty.onType}}" placeholder="wpisz po polsku…" autocomplete="off" style="height:60px;border-radius:18px;border:2px solid {{t.br}};background:{{t.s1}};color:{{t.tx}};padding:0 20px;font:800 20px 'Nunito',sans-serif">
+</div>
+<button onClick="{{ty.hint}}" style="min-height:60px;padding:0 20px;border-radius:18px;border:2px solid {{t.br}};background:transparent;color:{{t.tx}};font:800 16px 'Nunito',sans-serif;cursor:pointer">Podpowiedź</button>
+<button onClick="{{ty.check}}" style="min-height:60px;padding:0 28px;border-radius:18px;border:0;background:{{t.cta}};color:{{t.ctaFg}};font:900 17px 'Nunito',sans-serif;cursor:pointer">Sprawdź</button>
+</div>
+<sc-if value="{{ty.done}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="border-radius:24px;padding:18px 22px;background:#A9E2F5;color:#241B4B;display:flex;flex-direction:column;gap:4px"><span style="font-weight:900;font-size:22px">Perfekcyjnie! +15 XP</span><span>journey = podróż · „a long journey” — długa podróż</span></div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.flip}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:20px;max-width:640px;width:100%;margin:0 auto">
+<span style="font-weight:900;font-size:28px">Powtórki na dziś <span style="color:{{t.mu}};font-size:18px">· {{f.left}} zostało</span></span>
+<sc-for list="{{f.cards}}" as="c" hint-placeholder-count="1">
+<div class="card" style="position:relative;height:380px;perspective:1400px">
+<button onClick="{{c.flip}}" aria-label="Odwróć fiszkę" style="position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.3,.4,1);transform:rotateY({{c.rot}});font-family:'Nunito',sans-serif;color:{{t.tx}}">
+<div class="face" style="background:{{t.s1}};border:1px solid {{t.br}}"><span style="font-weight:900;font-size:60px;letter-spacing:-1.5px">{{c.word}}</span><span style="color:{{t.mu}};font-size:17px">{{c.ipa}}</span><span style="position:absolute;bottom:24px;font-size:14px;font-weight:700;color:{{t.mu}}">kliknij, by odwrócić</span></div>
+<div class="face" style="background:#B9A4FF;color:#241B4B;transform:rotateY(180deg)"><span style="font-weight:900;font-size:50px">{{c.pl}}</span><span style="background:rgba(255,255,255,.6);border-radius:18px;padding:14px 18px;font-size:17px;text-align:center"><b>{{c.ex}}</b><br>{{c.exPl}}</span></div>
+</button>
+</div>
+</sc-for>
+<sc-if value="{{f.flipped}}" hint-placeholder-val="{{ false }}">
+<div class="rise" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px">
+<button onClick="{{f.rate}}" style="min-height:64px;border:0;border-radius:18px;background:#FFB8D2;color:#241B4B;font:900 16px 'Nunito',sans-serif;cursor:pointer">Nie wiem</button>
+<button onClick="{{f.rate}}" style="min-height:64px;border:0;border-radius:18px;background:#FFE4A3;color:#241B4B;font:900 16px 'Nunito',sans-serif;cursor:pointer">Prawie</button>
+<button onClick="{{f.rate}}" style="min-height:64px;border:0;border-radius:18px;background:#A9E2F5;color:#241B4B;font:900 16px 'Nunito',sans-serif;cursor:pointer">Umiem</button>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{is.decks}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px">
+<span class="rise" style="font-weight:900;font-size:36px;letter-spacing:-1px">Talie</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px">
+<sc-for list="{{decks}}" as="d" hint-placeholder-count="6">
+<button class="rise lift" onClick="{{goFlip}}" style="animation-delay:{{d.delay}};border:0;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:14px;min-height:150px;border-radius:24px;padding:18px;background:{{d.bg}};color:#241B4B;font-family:'Nunito',sans-serif">
+<span style="display:flex;justify-content:space-between;width:100%;font-size:13px;font-weight:800;opacity:.8"><span>{{d.lv}}</span><span>{{d.count}}</span></span>
+<span style="font-weight:900;font-size:22px;flex:1">{{d.name}}</span>
+<span style="width:100%;height:8px;border-radius:999px;background:rgba(36,27,75,.15);overflow:hidden"><span style="display:block;height:100%;width:{{d.pct}};background:#241B4B"></span></span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{is.league}}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:18px;max-width:760px">
+<span class="rise" style="font-weight:900;font-size:36px;letter-spacing:-1px">Liga Ametystowa</span>
+<span style="color:{{t.mu}}">Top 5 awansuje · koniec za 2 dni 7 h</span>
+<div style="background:{{t.s1}};border:1px solid {{t.br}};border-radius:26px;padding:10px;display:flex;flex-direction:column;gap:4px">
+<sc-for list="{{league}}" as="r" hint-placeholder-count="7">
+<div class="rise" style="animation-delay:{{r.delay}};display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:{{r.bg}}"><span style="width:24px;font-weight:900;color:{{t.mu}}">{{r.pos}}</span><span style="width:40px;height:40px;border-radius:50%;background:{{r.av}};color:#241B4B;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px">{{r.ini}}</span><span style="flex:1;font-weight:800">{{r.name}}</span><span style="font-weight:900">{{r.xp}} XP</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"dark":{"editor":"boolean","default":true},"$preview":{"width":1440,"height":1000}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { screen: 'start', dark: null, qi: 0, picked: null, combo: 3, val: '', revealed: 1, done: false, wrong: 0, fi: 0, flipped: false }; }
+renderVals() {
+const s = this.state;
+const dark = s.dark === null ? (this.props.dark ?? true) : s.dark;
+const t = dark
+? { bg:'#15112A', s1:'#221C3D', s2:'#2C2550', br:'#3A3166', tx:'#EFEBFF', mu:'#ADA5D3', acc:'#B9A4FF', cta:'#B9A4FF', ctaFg:'#15112A', p1:'#7A5A14', p2:'#9A3866', p3:'#1D6A85', p4:'#6A4FD6', onP:'#EFEBFF', blob1:'#4A3A9A', blob2:'#5A2A4A', track:'#B9A4FF', knob:'26px', navOn:'#B9A4FF', navOnFg:'#15112A', optBg:'#221C3D', optBr:'#3A3166' }
+: { bg:'#F3F0FF', s1:'#FFFFFF', s2:'#EAE4FF', br:'#DCD3FA', tx:'#241B4B', mu:'#645C8A', acc:'#6E55D8', cta:'#241B4B', ctaFg:'#FFFFFF', p1:'#FFE4A3', p2:'#FFB8D2', p3:'#A9E2F5', p4:'#B9A4FF', onP:'#241B4B', blob1:'#C9B8FF', blob2:'#FFB8D2', track:'#DCD3FA', knob:'4px', navOn:'#241B4B', navOnFg:'#FFFFFF', optBg:'#FFFFFF', optBr:'#DCD3FA' };
+const go = (screen) => () => this.setState({ screen });
+const N = [['start','Start','St','#B9A4FF'],['quiz','Quiz','Qz','#FFE4A3'],['type','Wpisz sam','Ab','#FFB8D2'],['flip','Fiszki','Fi','#A9E2F5'],['decks','Talie','Tl','#C8F0D4'],['league','Liga','Lg','#FFD4B8']];
+const is = {}; N.forEach((n) => { is[n[0]] = s.screen === n[0]; });
+
+const deck = [
+{ word:'brave', ipa:'/breɪv/', level:'A2', opts:['odważny','zmęczony','szybki','dziwny'], ok:0 },
+{ word:'journey', ipa:'/ˈdʒɜːni/', level:'B1', opts:['dziennik','podróż','gazeta','powrót'], ok:1 },
+{ word:'whisper', ipa:'/ˈwɪspə/', level:'B1', opts:['krzyczeć','gwizdać','szeptać','śpiewać'], ok:2 },
+{ word:'thrilled', ipa:'/θrɪld/', level:'B2', opts:['przerażony','znudzony','zły','zachwycony'], ok:3 } ];
+const d = deck[s.qi % deck.length], answered = s.picked !== null, right = s.picked === d.ok;
+const q = {
+cards: [d], answered, showXp: answered && right, combo: s.combo,
+progress: (((s.qi % 10) + (answered ? 1 : 0)) * 10) + '%',
+panelBg: right ? '#A9E2F5' : '#FFB8D2',
+verdict: right ? 'Brawo! Seria rośnie' : 'Prawie! To: ' + d.opts[d.ok],
+next: () => this.setState({ qi: this.state.qi + 1, picked: null }),
+opts: d.opts.map((label, k) => {
+let bg = t.optBg, border = t.optBr, fg = t.tx, keyBg = t.s2, anim = '';
+if (answered && k === d.ok) { bg = '#A9E2F5'; border = '#A9E2F5'; fg = '#241B4B'; keyBg = 'rgba(255,255,255,.6)'; anim = 'ok'; }
+else if (answered && k === s.picked) { bg = '#FFB8D2'; border = '#FFB8D2'; fg = '#241B4B'; keyBg = 'rgba(255,255,255,.6)'; anim = 'bad'; }
+return { label, key: String(k + 1), bg, border, fg, keyBg, anim, pick: () => { if (this.state.picked === null) this.setState({ picked: k, combo: k === d.ok ? this.state.combo + 1 : 0 }); } };
+}) };
+
+const target = 'podróż', norm = (x) => x.trim().toLowerCase().replace(/ó/g,'o').replace(/ż/g,'z');
+const ty = {
+val: s.val, done: s.done, shake: s.wrong % 2 ? 'bad' : '',
+tiles: target.split('').map((ch, k) => { const show = s.done || k < s.revealed || norm(s.val[k] || '') === norm(ch); return { ch: show ? ch : '', bg: show ? '#FFE4A3' : t.s1, border: show ? '#FFE4A3' : t.br }; }),
+onType: (e) => this.setState({ val: e.target.value }),
+hint: () => this.setState({ revealed: Math.min(6, this.state.revealed + 1) }),
+check: () => { if (norm(this.state.val) === norm(target)) this.setState({ done: true }); else this.setState({ wrong: this.state.wrong + 1 }); } };
+
+const fd = [
+{ word:'curious', ipa:'/ˈkjʊəriəs/', pl:'ciekawski', ex:'Cats are curious animals.', exPl:'Koty to ciekawskie zwierzęta.' },
+{ word:'borrow', ipa:'/ˈbɒrəʊ/', pl:'pożyczać', ex:'Can I borrow your charger?', exPl:'Mogę pożyczyć twoją ładowarkę?' },
+{ word:'awkward', ipa:'/ˈɔːkwəd/', pl:'niezręczny', ex:'That was an awkward silence.', exPl:'To była niezręczna cisza.' } ];
+const fc = fd[s.fi % fd.length];
+const f = { left: 24 - s.fi, flipped: s.flipped,
+cards: [{ ...fc, rot: s.flipped ? '180deg' : '0deg', flip: () => this.setState({ flipped: !this.state.flipped }) }],
+rate: () => this.setState({ fi: this.state.fi + 1, flipped: false }) };
+
+const LG = [['1','KB','Kuba','2 210','#FFE4A3'],['2','OL','Ola','1 840','#A9E2F5'],['3','ZU','Zuza','1 610','#FFB8D2'],['4','MK','Maks','1 520','#C8F0D4'],['5','TY','Ty','1 470','#B9A4FF'],['6','NA','Natalia','1 390','#FFD4B8'],['7','FI','Filip','1 120','#A9E2F5']];
+const league = LG.map((r, k) => ({ pos:r[0], ini:r[1], name:r[2], xp:r[3], av:r[4], bg: r[2] === 'Ty' ? t.s2 : 'transparent', delay: (k * 0.05) + 's' }));
+
+return {
+t, is, darkStr: dark ? 'true' : 'false',
+toggleDark: () => this.setState({ dark: !dark }),
+nav: N.map((n) => ({ label: n[1], k: n[2], dot: n[3], bg: is[n[0]] ? t.navOn : 'transparent', fg: is[n[0]] ? t.navOnFg : t.tx, go: go(n[0]) })),
+goQuiz: go('quiz'), goFlip: go('flip'),
+modes: [
+{ title:'Szybki wybór', sub:'4 odpowiedzi', k:'Qz', bg:t.p4, go:go('quiz'), delay:'.25s' },
+{ title:'Wpisz sam', sub:'tryb dla mistrzów', k:'Ab', bg:t.p2, go:go('type'), delay:'.3s' },
+{ title:'Fiszki', sub:'24 powtórki na dziś', k:'Fi', bg:t.p3, go:go('flip'), delay:'.35s' } ],
+miniLeague: league.slice(3, 6),
+q, ty, f, league,
+decks: [
+{ name:'Codzienność', lv:'A1–A2', count:'640 słów', pct:'72%', bg:'#FFE4A3' },
+{ name:'Podróże', lv:'B1', count:'420 słów', pct:'45%', bg:'#A9E2F5' },
+{ name:'Emocje', lv:'B1–B2', count:'310 słów', pct:'58%', bg:'#FFB8D2' },
+{ name:'Gry i internet', lv:'A2', count:'280 słów', pct:'81%', bg:'#B9A4FF' },
+{ name:'Szkoła', lv:'A2', count:'520 słów', pct:'33%', bg:'#C8F0D4' },
+{ name:'Nauka i natura', lv:'C1', count:'760 słów', pct:'12%', bg:'#FFD4B8' } ].map((x, k) => ({ ...x, delay: (k * 0.05) + 's' })),
+league
+};
+}
+}
+</script>
+</body>
+</html>

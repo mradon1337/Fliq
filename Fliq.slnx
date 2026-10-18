@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="fliq.client/fliq.client.esproj">
+    <Build />
+    <Deploy />
+  </Project>
+  <Project Path="Fliq.Server/Fliq.Server.csproj" />
+</Solution>

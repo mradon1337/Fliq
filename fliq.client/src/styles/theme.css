@@ -1,0 +1,94 @@
+/*
+ * Design tokens Fliq — wartości 1:1 z obiektu `t` w design/project/Web.dc.html.
+ * Motyw przełączany atrybutem data-theme na <html> (patrz index.html i ThemeProvider).
+ */
+
+:root {
+  /* Stałe pastele i atrament — identyczne w obu motywach */
+  --ink: #241B4B;
+  --white: #FFFFFF;
+  --lilac: #B9A4FF;
+  --butter: #FFE4A3;
+  --pink: #FFB8D2;
+  --sky: #A9E2F5;
+  --mint: #C8F0D4;
+  --peach: #FFD4B8;
+  --flame: #FF9F5A;
+  --ink-15: rgba(36, 27, 75, .15);
+  --glass: rgba(255, 255, 255, .6);
+  --glass-soft: rgba(255, 255, 255, .55);
+
+  --font: 'Nunito', system-ui, sans-serif;
+
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-3xl: 32px;
+  --radius-pill: 999px;
+
+  --theme-transition: background .4s, color .4s, border-color .4s;
+}
+
+:root,
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #F3F0FF;
+  --s1: #FFFFFF;
+  --s2: #EAE4FF;
+  --br: #DCD3FA;
+  --tx: #241B4B;
+  --mu: #645C8A;
+  --acc: #6E55D8;
+  --cta: #241B4B;
+  --cta-fg: #FFFFFF;
+  --p1: #FFE4A3;
+  --p2: #FFB8D2;
+  --p3: #A9E2F5;
+  --p4: #B9A4FF;
+  --on-p: #241B4B;
+  --blob1: #C9B8FF;
+  --blob2: #FFB8D2;
+  --track: #DCD3FA;
+  --knob: 4px;
+  --nav-on: #241B4B;
+  --nav-on-fg: #FFFFFF;
+  --opt-bg: #FFFFFF;
+  --opt-br: #DCD3FA;
+  /* Przygaszony tekst na pastelach (podpisy kart trybów) */
+  --soft-opacity: .8;
+  --focus: #6E55D8;
+  --focus-ring: rgba(110, 85, 216, .18);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #15112A;
+  --s1: #221C3D;
+  --s2: #2C2550;
+  --br: #3A3166;
+  --tx: #EFEBFF;
+  --mu: #ADA5D3;
+  --acc: #B9A4FF;
+  --cta: #B9A4FF;
+  --cta-fg: #15112A;
+  --p1: #7A5A14;
+  --p2: #9A3866;
+  --p3: #1D6A85;
+  --p4: #6A4FD6;
+  --on-p: #EFEBFF;
+  --blob1: #4A3A9A;
+  --blob2: #5A2A4A;
+  --track: #B9A4FF;
+  --knob: 26px;
+  --nav-on: #B9A4FF;
+  --nav-on-fg: #15112A;
+  --opt-bg: #221C3D;
+  --opt-br: #3A3166;
+  /* Na ciemnych pastelach .8 dawało 3.7:1 — pełne krycie dla kontrastu AA */
+  --soft-opacity: 1;
+  /* W makiecie focus zawsze #6E55D8 — na ciemnym tle ma za mały kontrast, więc jaśniejszy akcent */
+  --focus: #B9A4FF;
+  --focus-ring: rgba(185, 164, 255, .25);
+}

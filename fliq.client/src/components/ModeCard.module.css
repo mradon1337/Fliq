@@ -1,0 +1,43 @@
+.mode {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+  min-height: 170px;
+  border-radius: var(--radius-2xl);
+  padding: 22px;
+  font-family: var(--font);
+  text-decoration: none;
+}
+
+.mode:hover {
+  color: var(--on-p);
+}
+
+.badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--glass-soft);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.title {
+  font-weight: 900;
+  font-size: 24px;
+}
+
+.sub {
+  font-size: 15px;
+  font-weight: 700;
+  opacity: var(--soft-opacity);
+}

@@ -1,0 +1,30 @@
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+  min-height: 150px;
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  font-family: var(--font);
+  text-decoration: none;
+}
+
+.deck:hover {
+  color: var(--ink);
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 800;
+  opacity: .8;
+}
+
+.name {
+  flex: 1;
+  font-weight: 900;
+  font-size: 22px;
+}

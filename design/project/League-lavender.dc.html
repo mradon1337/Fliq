@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Fliq — liga</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6E55D8}a:hover{color:#241B4B}
+@keyframes grow{0%{transform:scaleY(0)}70%{transform:scaleY(1.06)}100%{transform:scaleY(1)}}
+@keyframes drop{0%{opacity:0;transform:translateY(-30px) scale(.6)}100%{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateX(-20px)}100%{opacity:1;transform:none}}
+@keyframes glint{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(-8deg) scale(1.1)}}
+.pod{transform-origin:50% 100%;animation:grow .8s cubic-bezier(.2,.9,.3,1.2) both}
+.av{animation:drop .6s cubic-bezier(.2,.9,.3,1.4) both}
+.row{animation:rise .45s ease-out both}
+.crown{animation:glint 2s ease-in-out infinite}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#F3F0FF;font-family:'Nunito',sans-serif;color:#241B4B">
+<div style="display:flex;flex-direction:column;gap:14px;padding:60px 20px 0 20px">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<div style="display:flex;flex-direction:column"><span style="font-weight:900;font-size:30px;letter-spacing:-.5px">Liga Ametystowa</span><span style="font-size:14px;color:#645C8A">Top 5 awansuje · koniec za 2 dni 7 h</span></div>
+<svg width="44" height="44" viewBox="0 0 48 48" role="img" aria-label="Odznaka ligi"><path d="M24 4l16 9v22l-16 9-16-9V13z" fill="#B9A4FF"/><path d="M24 12l9 5v12l-9 5-9-5V17z" fill="#FFFFFF" opacity=".7"/></svg>
+</div>
+
+<div style="display:flex;align-items:flex-end;justify-content:center;gap:10px;height:230px;margin-top:6px">
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100px">
+<span class="av" style="animation-delay:.5s;width:56px;height:56px;border-radius:50%;background:#A9E2F5;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;border:4px solid #FFFFFF">OL</span>
+<span style="font-weight:800;font-size:14px">Ola · 1 840</span>
+<div class="pod" style="animation-delay:.15s;width:100%;height:90px;border-radius:20px 20px 0 0;background:#DCD3FA;display:flex;justify-content:center;padding-top:10px;box-sizing:border-box;font-weight:900;font-size:28px">2</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:110px">
+<svg class="crown" width="32" height="24" viewBox="0 0 32 24" aria-hidden="true"><path d="M2 20L4 4l8 8 4-10 4 10 8-8 2 16z" fill="#FFC94D"/></svg>
+<span class="av" style="animation-delay:.6s;width:66px;height:66px;border-radius:50%;background:#FFE4A3;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;border:4px solid #FFFFFF">KB</span>
+<span style="font-weight:800;font-size:14px">Kuba · 2 210</span>
+<div class="pod" style="width:100%;height:120px;border-radius:20px 20px 0 0;background:#B9A4FF;display:flex;justify-content:center;padding-top:10px;box-sizing:border-box;font-weight:900;font-size:32px">1</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:8px;width:100px">
+<span class="av" style="animation-delay:.7s;width:56px;height:56px;border-radius:50%;background:#FFB8D2;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px;border:4px solid #FFFFFF">ZU</span>
+<span style="font-weight:800;font-size:14px">Zuza · 1 610</span>
+<div class="pod" style="animation-delay:.3s;width:100%;height:66px;border-radius:20px 20px 0 0;background:#EAE4FF;display:flex;justify-content:center;padding-top:8px;box-sizing:border-box;font-weight:900;font-size:24px">3</div>
+</div>
+</div>
+
+<div style="background:#FFFFFF;border-radius:24px;padding:8px;display:flex;flex-direction:column;margin-top:-14px;position:relative">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+<sc-if value="{{r.cut}}" hint-placeholder-val="{{ false }}"><div style="display:flex;align-items:center;gap:8px;padding:6px 10px;font-size:12px;font-weight:800;color:#6E55D8"><span style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#B9A4FF 0 6px,transparent 6px 10px)"></span>strefa awansu<span style="flex:1;height:2px;background:repeating-linear-gradient(90deg,#B9A4FF 0 6px,transparent 6px 10px)"></span></div></sc-if>
+<div class="row" style="animation-delay:{{r.delay}};display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:16px;background:{{r.bg}}">
+<span style="width:22px;font-weight:900;color:#8A82AE">{{r.pos}}</span>
+<span style="width:38px;height:38px;border-radius:50%;background:{{r.av}};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">{{r.ini}}</span>
+<span style="flex:1;font-weight:800">{{r.name}}</span>
+<span style="font-weight:900">{{r.xp}} XP</span>
+</div>
+</sc-for>
+</div>
+</div>
+<nav style="position:absolute;left:16px;right:16px;bottom:28px;display:flex;justify-content:space-around;align-items:center;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border:1px solid #DCD3FA;border-radius:999px;height:68px;box-shadow:0 12px 30px rgba(60,40,90,.12)">
+<a href="Main-lavender.dc.html" aria-label="Start" style="width:52px;height:52px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .2s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#645C8A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+<a href="Decks-lavender.dc.html" aria-label="Talie" style="width:52px;height:52px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .2s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#645C8A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="13" height="15" rx="3"/><path d="M8 3h9a3 3 0 0 1 3 3v11"/></svg></a>
+<a href="League-lavender.dc.html" aria-label="Liga" style="width:52px;height:52px;border-radius:50%;background:#B9A4FF;display:flex;align-items:center;justify-content:center;transition:background .2s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#241B4B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21V11M16 21V7M12 21V3M4 21h16"/></svg></a>
+<a href="Profile-lavender.dc.html" aria-label="Profil" style="width:52px;height:52px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .2s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#645C8A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const R = [
+['4', 'MK', 'Maks', '1 520', '#C8F0D4'], ['5', 'TY', 'Ty', '1 470', '#B9A4FF'],
+['6', 'NA', 'Natalia', '1 390', '#FFD4B8'], ['7', 'FI', 'Filip', '1 120', '#A9E2F5']
+];
+return { rows: R.map((r, k) => ({ pos: r[0], ini: r[1], name: r[2], xp: r[3], av: r[4], bg: r[2] === 'Ty' ? '#EAE4FF' : 'transparent', cut: k === 2, delay: (0.8 + k * 0.08) + 's' })) };
+}
+}
+</script>
+</body>
+</html>

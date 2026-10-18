@@ -1,0 +1,18 @@
+import type { IconName } from '@/components/ui';
+import type { Tone } from '@/types/models';
+
+export interface NavItem {
+  to: string;
+  label: string;
+  icon: IconName;
+  tone: Tone;
+}
+
+export const navItems: readonly NavItem[] = [
+  { to: '/', label: 'Start', icon: 'home', tone: 'lilac' },
+  { to: '/quiz', label: 'Quiz', icon: 'quiz', tone: 'butter' },
+  { to: '/wpisz', label: 'Wpisz sam', icon: 'type', tone: 'pink' },
+  { to: '/fiszki', label: 'Fiszki', icon: 'flip', tone: 'sky' },
+  { to: '/talie', label: 'Talie', icon: 'decks', tone: 'mint' },
+  { to: '/liga', label: 'Liga', icon: 'league', tone: 'peach' },
+];

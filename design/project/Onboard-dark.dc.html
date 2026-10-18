@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Fliq — powitanie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#B9A4FF}a:hover{color:#EFEBFF}
+@keyframes bob1{0%,100%{transform:rotate(-12deg) translateY(0)}50%{transform:rotate(-9deg) translateY(-12px)}}
+@keyframes bob2{0%,100%{transform:rotate(8deg) translateY(0)}50%{transform:rotate(11deg) translateY(-16px)}}
+@keyframes bob3{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-8px)}}
+@keyframes rise{0%{opacity:0;transform:translateY(26px)}100%{opacity:1;transform:none}}
+@keyframes twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.1)}}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(16px,-18px)}}
+.c1{animation:bob1 5s ease-in-out infinite}.c2{animation:bob2 6s ease-in-out infinite}.c3{animation:bob3 4.5s ease-in-out infinite}
+.rise{animation:rise .6s cubic-bezier(.2,.9,.3,1.25) both}
+.star{position:absolute;animation:twinkle 2.4s ease-in-out infinite}
+.blob{position:absolute;border-radius:50%;filter:blur(50px);animation:float 9s ease-in-out infinite}
+.chip{transition:all .2s cubic-bezier(.2,.9,.3,1.4)}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#15112A;font-family:'Nunito',sans-serif;color:#EFEBFF">
+<div class="blob" style="width:260px;height:260px;background:#4A3A9A;opacity:.6;top:-40px;left:-60px"></div>
+<div class="blob" style="width:220px;height:220px;background:#9A3866;opacity:.5;top:160px;right:-80px;animation-delay:-4s"></div>
+<svg class="star" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" style="top:70px;right:60px"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="#B9A4FF"/></svg>
+<svg class="star" width="12" height="12" viewBox="0 0 24 24" aria-hidden="true" style="top:250px;left:40px;animation-delay:-1s"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z" fill="#FF8DB8"/></svg>
+
+<div style="position:relative;height:300px;margin-top:40px">
+<div class="c1" style="position:absolute;left:46px;top:70px;width:150px;height:190px;border-radius:28px;background:#7A5A14;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;box-shadow:0 18px 40px rgba(0,0,0,.14)">hello</div>
+<div class="c2" style="position:absolute;right:46px;top:60px;width:150px;height:190px;border-radius:28px;background:#1D6A85;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:26px;box-shadow:0 18px 40px rgba(0,0,0,.14)">brave</div>
+<div class="c3" style="position:absolute;left:110px;top:40px;width:170px;height:220px;border-radius:32px;background:#221C3D;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 24px 50px rgba(0,0,0,.18)">
+<span style="font-weight:900;font-size:32px">journey</span><span style="font-size:14px;color:#ADA5D3">podróż</span>
+</div>
+</div>
+
+<div style="position:relative;display:flex;flex-direction:column;gap:18px;padding:0 24px">
+<div class="rise" style="display:flex;flex-direction:column;gap:6px;animation-delay:.1s">
+<span style="font-weight:900;font-size:34px;line-height:1.05;letter-spacing:-.5px">10 000 słówek.<br>Po 5 minut dziennie.</span>
+<span style="font-size:16px;color:#ADA5D3">Powiedz nam, od czego zaczynasz — resztę ułożymy za Ciebie.</span>
+</div>
+<div class="rise" style="animation-delay:.2s;display:flex;flex-direction:column;gap:10px">
+<span style="font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#B9A4FF">Twój angielski</span>
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:8px">
+<sc-for list="{{levels}}" as="l" hint-placeholder-count="4">
+<button class="chip" onClick="{{l.pick}}" style="min-height:52px;border-radius:16px;border:2px solid {{l.border}};background:{{l.bg}};color:#EFEBFF;font:800 15px 'Nunito',sans-serif;cursor:pointer;transform:{{l.scale}}">{{l.label}}</button>
+</sc-for>
+</div>
+</div>
+<div class="rise" style="animation-delay:.3s;display:flex;flex-direction:column;gap:10px">
+<span style="font-weight:800;font-size:14px;letter-spacing:1px;text-transform:uppercase;color:#B9A4FF">Cel dzienny</span>
+<div style="display:flex;gap:8px">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="3">
+<button class="chip" onClick="{{g.pick}}" style="flex:1;min-height:52px;border-radius:999px;border:2px solid {{g.border}};background:{{g.bg}};color:#EFEBFF;font:800 15px 'Nunito',sans-serif;cursor:pointer">{{g.label}}</button>
+</sc-for>
+</div>
+</div>
+</div>
+<a href="Main-dark.dc.html" style="position:absolute;left:24px;right:24px;bottom:36px;min-height:60px;border-radius:20px;background:#B9A4FF;color:#15112A;font:900 18px 'Nunito',sans-serif;display:flex;align-items:center;justify-content:center;gap:10px;text-decoration:none">Zaczynamy<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#221C3D" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { lvl: 1, goal: 1 }; }
+renderVals() {
+const L = ['Zaczynam', 'Coś umiem', 'Całkiem dobrze', 'Jestem pro'];
+const G = ['5 min', '10 min', '20 min'];
+return {
+levels: L.map((label, k) => ({ label, bg: this.state.lvl === k ? '#6A4FD6' : '#221C3D', border: this.state.lvl === k ? '#B9A4FF' : '#3A3166', scale: this.state.lvl === k ? 'scale(1.03)' : 'none', pick: () => this.setState({ lvl: k }) })),
+goals: G.map((label, k) => ({ label, bg: this.state.goal === k ? '#9A3866' : '#221C3D', border: this.state.goal === k ? '#FF8DB8' : '#3A3166', pick: () => this.setState({ goal: k }) }))
+};
+}
+}
+</script>
+</body>
+</html>

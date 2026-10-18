@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Fliq — podsumowanie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6A4FD6}a:hover{color:#B9A4FF}
+@keyframes fall{0%{transform:translateY(-60px) rotate(0)}100%{transform:translateY(900px) rotate(720deg)}}
+@keyframes zoom{0%{opacity:0;transform:scale(.2) rotate(-12deg)}60%{transform:scale(1.12) rotate(4deg)}100%{opacity:1;transform:none}}
+@keyframes rise{0%{opacity:0;transform:translateY(30px)}100%{opacity:1;transform:none}}
+@keyframes fill{from{width:42%}to{width:78%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.conf{position:absolute;top:0;width:10px;height:16px;border-radius:3px;animation:fall linear infinite}
+.zoom{animation:zoom .8s cubic-bezier(.2,.9,.3,1.3) both}
+.rise{animation:rise .6s cubic-bezier(.2,.9,.3,1.2) both}
+.lvl{animation:fill 1.4s cubic-bezier(.3,.8,.3,1) .9s both}
+.rays{animation:spin 18s linear infinite}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#15112A;font-family:'DM Sans',sans-serif;color:#EFEBFF">
+<sc-for list="{{confetti}}" as="p" hint-placeholder-count="0">
+<span class="conf" style="left:{{p.left}};background:{{p.color}};animation-duration:{{p.dur}};animation-delay:{{p.delay}}" aria-hidden="true"></span>
+</sc-for>
+<div style="position:relative;display:flex;flex-direction:column;align-items:center;gap:16px;padding:70px 22px 0 22px">
+<div style="position:relative;width:200px;height:200px;display:flex;align-items:center;justify-content:center">
+<svg class="rays" width="200" height="200" viewBox="0 0 200 200" aria-hidden="true" style="position:absolute;inset:0"><g fill="#7A5A14" opacity=".18"><path d="M100 100L90 0h20z"/><path d="M100 100L190 90v20z"/><path d="M100 100L110 200H90z"/><path d="M100 100L10 110V90z"/><path d="M100 100L30 23l14-14z"/><path d="M100 100L177 30l14 14z"/><path d="M100 100L170 177l-14 14z"/><path d="M100 100L23 170l-14-14z"/></g></svg>
+<div class="zoom" style="width:132px;height:132px;border-radius:40px;background:#7A5A14;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#EFEBFF;transform-origin:center;box-shadow:0 20px 50px rgba(185,164,255,.35)">
+<span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:52px;line-height:1">9/10</span>
+<span style="font-weight:700;font-size:13px">trafień</span>
+</div>
+</div>
+<span class="rise" style="animation-delay:.3s;font-family:'Nunito',sans-serif;font-weight:800;font-size:34px;letter-spacing:-1px;text-align:center;line-height:1.05">Ale runda!<br>Jesteś w formie.</span>
+
+<div class="rise" style="animation-delay:.45s;display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:10px;width:100%">
+<div style="background:#6A4FD6;color:#EFEBFF;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:2px"><span style="font:800 24px 'Nunito',sans-serif">+120</span><span style="font-size:12px;font-weight:700">XP</span></div>
+<div style="background:#9A3866;color:#EFEBFF;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:2px"><span style="font:800 24px 'Nunito',sans-serif">7x</span><span style="font-size:12px;font-weight:700">max seria</span></div>
+<div style="background:#1D6A85;color:#EFEBFF;border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:2px"><span style="font:800 24px 'Nunito',sans-serif">+8</span><span style="font-size:12px;font-weight:700">nowych słów</span></div>
+</div>
+
+<div class="rise" style="animation-delay:.6s;width:100%;box-sizing:border-box;background:#221C3D;border:1px solid #3A3166;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;font-weight:700;font-size:15px"><span>Poziom 14</span><span style="color:#ADA5D3">do poziomu 15</span></div>
+<div style="height:14px;background:#2C2550;border-radius:999px;overflow:hidden"><div class="lvl" style="height:100%;background:linear-gradient(90deg,#6A4FD6,#1D6A85);border-radius:999px"></div></div>
+</div>
+
+<div class="rise" style="animation-delay:.75s;display:flex;flex-wrap:wrap;gap:8px;justify-content:center">
+<span style="padding:8px 14px;border-radius:999px;background:#221C3D;font-weight:700;font-size:14px">brave</span>
+<span style="padding:8px 14px;border-radius:999px;background:#221C3D;font-weight:700;font-size:14px">journey</span>
+<span style="padding:8px 14px;border-radius:999px;background:#221C3D;font-weight:700;font-size:14px">whisper</span>
+<span style="padding:8px 14px;border-radius:999px;background:#FFE3EE;color:#9A3866;font-weight:700;font-size:14px">thrilled · powtórz</span>
+</div>
+</div>
+<div style="position:absolute;left:22px;right:22px;bottom:36px;display:flex;flex-direction:column;gap:10px">
+<a href="Quiz-dark.dc.html" style="min-height:58px;border-radius:18px;background:#6A4FD6;color:#EFEBFF;font:800 18px 'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none">Jeszcze jedna runda</a>
+<a href="Main-dark.dc.html" style="min-height:48px;border-radius:18px;color:#EFEBFF;font:700 16px 'DM Sans',sans-serif;display:flex;align-items:center;justify-content:center;text-decoration:none">Wróć do startu</a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() {
+const colors = ['#6A4FD6','#9A3866','#1D6A85','#7A5A14','#1D6A85'];
+const confetti = Array.from({ length: 26 }, (_, k) => ({
+left: ((k * 37) % 100) + '%', color: colors[k % colors.length],
+dur: (3 + (k % 5) * 0.7) + 's', delay: (-(k * 0.43) % 4) + 's'
+}));
+return { confetti };
+}
+}
+</script>
+</body>
+</html>

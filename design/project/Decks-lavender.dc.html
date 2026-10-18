@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Fliq — talie</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#6E55D8}a:hover{color:#241B4B}
+@keyframes rise{0%{opacity:0;transform:translateY(24px) scale(.96)}100%{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(110,85,216,.35)}50%{box-shadow:0 0 0 10px rgba(110,85,216,0)}}
+.rise{animation:rise .55s cubic-bezier(.2,.9,.3,1.25) both}
+.deck{transition:transform .25s cubic-bezier(.2,.9,.3,1.4)}.deck:hover{transform:translateY(-4px) rotate(-1deg)}
+.pulse{animation:pulse 2s ease-out infinite}
+input::placeholder{color:#8A82AE}
+input:focus{outline:none;border-color:#6E55D8 !important}
+</style>
+</helmet>
+<div style="width:390px;height:844px;position:relative;overflow:hidden;background:#F3F0FF;font-family:'Nunito',sans-serif;color:#241B4B">
+<div style="display:flex;flex-direction:column;gap:16px;padding:60px 20px 0 20px">
+<span class="rise" style="font-weight:900;font-size:32px;letter-spacing:-.5px">Talie</span>
+<div class="rise" style="animation-delay:.05s;position:relative">
+<label for="q" style="position:absolute;width:1px;height:1px;overflow:hidden">Szukaj słówka lub talii</label>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8A82AE" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="position:absolute;left:16px;top:16px"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+<input id="q" placeholder="Szukaj wśród 10 000 słów…" style="width:100%;box-sizing:border-box;height:52px;border-radius:16px;border:2px solid #DCD3FA;background:#FFFFFF;padding:0 16px 0 46px;font:700 16px 'Nunito',sans-serif;color:#241B4B">
+</div>
+
+<a href="Flip-lavender.dc.html" class="rise pulse" style="animation-delay:.1s;text-decoration:none;color:#FFFFFF;background:#241B4B;border-radius:24px;padding:16px 18px;display:flex;align-items:center;gap:14px">
+<span style="width:48px;height:48px;border-radius:14px;background:#B9A4FF;display:flex;align-items:center;justify-content:center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#241B4B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+<span style="display:flex;flex-direction:column;flex:1"><span style="font-weight:900;font-size:18px">Powtórki na dziś</span><span style="font-size:14px;color:#C9BEF5">24 słówka czeka · ok. 4 min</span></span>
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+</a>
+
+<div class="rise" style="animation-delay:.15s;display:flex;gap:8px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
+<button onClick="{{t.pick}}" style="min-height:40px;padding:0 14px;border-radius:999px;border:0;background:{{t.bg}};color:{{t.fg}};font:800 14px 'Nunito',sans-serif;cursor:pointer;transition:all .2s">{{t.label}}</button>
+</sc-for>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px">
+<sc-for list="{{decks}}" as="d" hint-placeholder-count="6">
+<a href="Flip-lavender.dc.html" class="rise deck" style="animation-delay:{{d.delay}};text-decoration:none;color:#241B4B;background:{{d.bg}};border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:12px;min-height:118px;box-sizing:border-box">
+<span style="display:flex;justify-content:space-between;align-items:center"><span style="width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.7);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:13px">{{d.tag}}</span><span style="font-size:12px;font-weight:800;opacity:.75">{{d.count}}</span></span>
+<span style="font-weight:900;font-size:17px;line-height:1.1">{{d.name}}</span>
+<span style="height:8px;border-radius:999px;background:rgba(36,27,75,.12);overflow:hidden"><span style="display:block;height:100%;width:{{d.pct}};background:#241B4B;border-radius:999px"></span></span>
+</a>
+</sc-for>
+</div>
+</div>
+<nav style="position:absolute;left:16px;right:16px;bottom:28px;display:flex;justify-content:space-around;align-items:center;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);border:1px solid #DCD3FA;border-radius:999px;height:68px;box-shadow:0 12px 30px rgba(60,40,90,.12)">
+<a href="Main-lavender.dc.html" aria-label="Start" style="width:52px;height:52px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .2s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#645C8A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></a>
+<a href="Decks-lavender.dc.html" aria-label="Talie" style="width:52px;height:52px;border-radius:50%;background:#B9A4FF;display:flex;align-items:center;justify-content:center;transition:background .2s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#241B4B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="6" width="13" height="15" rx="3"/><path d="M8 3h9a3 3 0 0 1 3 3v11"/></svg></a>
+<a href="League-lavender.dc.html" aria-label="Liga" style="width:52px;height:52px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .2s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#645C8A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21V11M16 21V7M12 21V3M4 21h16"/></svg></a>
+<a href="Profile-lavender.dc.html" aria-label="Profil" style="width:52px;height:52px;border-radius:50%;background:transparent;display:flex;align-items:center;justify-content:center;transition:background .2s"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#645C8A" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></a>
+</nav>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+constructor(p){ super(p); this.state = { tab: 0 }; }
+renderVals() {
+const T = ['Wszystkie', 'A1–A2', 'B1–B2', 'C1–C2'];
+const all = [
+{ name: 'Codzienność', tag: 'Aa', count: '640 słów', pct: '72%', bg: '#FFE4A3', lv: 1 },
+{ name: 'Podróże', tag: 'Go', count: '420 słów', pct: '45%', bg: '#A9E2F5', lv: 2 },
+{ name: 'Emocje', tag: 'Hi', count: '310 słów', pct: '58%', bg: '#FFB8D2', lv: 2 },
+{ name: 'Gry i internet', tag: 'GG', count: '280 słów', pct: '81%', bg: '#B9A4FF', lv: 1 },
+{ name: 'Szkoła', tag: 'Ab', count: '520 słów', pct: '33%', bg: '#C8F0D4', lv: 1 },
+{ name: 'Nauka i natura', tag: 'Eco', count: '760 słów', pct: '12%', bg: '#FFD4B8', lv: 3 }
+];
+const decks = all.filter((d) => this.state.tab === 0 || d.lv === this.state.tab).map((d, k) => ({ ...d, delay: (0.2 + k * 0.06) + 's' }));
+return {
+tabs: T.map((label, k) => ({ label, bg: this.state.tab === k ? '#241B4B' : '#FFFFFF', fg: this.state.tab === k ? '#FFFFFF' : '#645C8A', pick: () => this.setState({ tab: k }) })),
+decks
+};
+}
+}
+</script>
+</body>
+</html>

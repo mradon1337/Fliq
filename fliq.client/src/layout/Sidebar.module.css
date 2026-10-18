@@ -1,0 +1,113 @@
+.aside {
+  flex: 1 1 220px;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--s1);
+  border: 1px solid var(--br);
+  border-radius: var(--radius-2xl);
+  padding: 22px;
+  align-self: flex-start;
+  transition: var(--theme-transition);
+}
+
+.logo {
+  align-self: flex-start;
+  font-weight: 900;
+  font-size: 30px;
+  letter-spacing: -1px;
+  color: var(--tx);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--tx);
+}
+
+.logoDot {
+  color: var(--lilac);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--tx);
+  font: 800 16px var(--font);
+  text-decoration: none;
+  transition: background .2s, color .2s;
+}
+
+.link:hover {
+  background: var(--s2);
+  color: var(--tx);
+}
+
+.active,
+.active:hover {
+  background: var(--nav-on);
+  color: var(--nav-on-fg);
+}
+
+.dot {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.themeRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-top: 1px solid var(--br);
+  padding-top: 12px;
+  transition: border-color .4s;
+}
+
+.themeLabel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* Wąski ekran: nawigacja jako przewijany poziomo rząd, żeby panel nie zajmował całego widoku */
+@media (max-width: 640px) {
+  .aside {
+    gap: 14px;
+    padding: 16px;
+  }
+
+  .nav {
+    flex-direction: row;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    margin: 0 -16px;
+    padding: 2px 16px 6px;
+    scrollbar-width: thin;
+  }
+
+  .link {
+    flex: none;
+    padding: 0 14px 0 10px;
+    scroll-snap-align: start;
+  }
+}
