@@ -1,0 +1,120 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-3xl);
+  padding: 40px 24px;
+  text-align: center;
+}
+
+.score {
+  font-weight: 900;
+  font-size: clamp(56px, 9vw, 84px);
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.scoreLabel {
+  font-size: 13px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.title {
+  margin-top: 12px;
+  font-weight: 900;
+  font-size: 30px;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 18px;
+  text-align: center;
+}
+
+.statValue {
+  font-weight: 900;
+  font-size: 30px;
+  color: var(--acc);
+}
+
+.statLabel {
+  color: var(--mu);
+  font-weight: 700;
+}
+
+.streak {
+  text-align: center;
+  font-weight: 800;
+  color: var(--mu);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 22px 24px;
+}
+
+.sectionTitle {
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  display: inline-flex;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--br);
+  background: var(--s2);
+  color: var(--tx);
+  text-decoration: none;
+  transition: border-color .2s;
+}
+
+.chip:hover {
+  border-color: var(--acc);
+  color: var(--tx);
+}
+
+.chip span {
+  color: var(--mu);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}

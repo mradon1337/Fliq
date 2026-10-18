@@ -15,8 +15,9 @@ export const userStats: UserStats = {
 };
 
 export const quizConfig = {
-  roundLength: 10,
-  startCombo: 3,
+  /** Po tylu pytaniach quiz pokazuje podsumowanie rundy. */
+  roundLength: 50,
+  startCombo: 0,
   xpPerAnswer: 10,
 };
 

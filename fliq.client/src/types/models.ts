@@ -44,6 +44,19 @@ export interface QuizQuestion {
   correctIndex: number;
 }
 
+/** Jedna odpowiedź w rundzie quizu — do podsumowania po rundzie. */
+export interface RoundAnswer {
+  id: string;
+  prompt: string;
+  /** Poprawna odpowiedź. */
+  answer: string;
+  lang: Lang;
+  answerLang: Lang;
+  correct: boolean;
+  /** Ta odpowiedź zaliczyła słowo (trzecia dobra z rzędu). */
+  mastered: boolean;
+}
+
 export interface TypeTask {
   id: string;
   word: string;

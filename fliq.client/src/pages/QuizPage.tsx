@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { MasteryDots } from '@/components/MasteryDots';
+import { RoundSummary } from '@/components/RoundSummary';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Button, Card, OptionButton, ProgressBar } from '@/components/ui';
 import { quizConfig } from '@/data/mock';
@@ -9,9 +10,9 @@ import { useQuizRound } from '@/hooks/useQuizRound';
 import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
-import { MASTERY_TARGET, pickNextWord, wordStreak } from '@/lib/mastery';
+import { isMastered, MASTERY_TARGET, pickNextWord, wordStreak } from '@/lib/mastery';
 import { buildQuizQuestion, findWord, learnableWords } from '@/lib/words';
-import type { Direction, QuizQuestion } from '@/types/models';
+import type { Direction, QuizQuestion, RoundAnswer } from '@/types/models';
 import anim from '@/styles/animations.module.css';
 import styles from './QuizPage.module.css';
 
@@ -21,13 +22,33 @@ function isTypingTarget(target: EventTarget | null): boolean {
 
 export function QuizPage() {
   const { direction } = useDirection();
-  // Zmiana kierunku zaczyna nową rundę z pytaniami w drugą stronę
-  return <QuizSession key={direction} direction={direction} />;
+  const [round, setRound] = useState(0);
+  const [results, setResults] = useState<readonly RoundAnswer[] | null>(null);
+
+  if (results) {
+    return (
+      <RoundSummary
+        results={results}
+        onAgain={() => {
+          setResults(null);
+          setRound((r) => r + 1);
+        }}
+      />
+    );
+  }
+  // Zmiana kierunku albo nowa runda = świeża sesja od pierwszego pytania
+  return <QuizSession key={`${direction}-${round}`} direction={direction} onFinish={setResults} />;
 }
 
-function QuizSession({ direction }: { direction: Direction }) {
+interface QuizSessionProps {
+  direction: Direction;
+  onFinish: (results: readonly RoundAnswer[]) => void;
+}
+
+function QuizSession({ direction, onFinish }: QuizSessionProps) {
   const words = useWords();
   const { progress: wordProgress, record } = useWordProgress();
+  const [results, setResults] = useState<readonly RoundAnswer[]>([]);
 
   const nextQuestion = useCallback(
     (previous: QuizQuestion | null) =>
@@ -38,7 +59,16 @@ function QuizSession({ direction }: { direction: Direction }) {
       ),
     [words, wordProgress, direction],
   );
-  const onAnswer = useCallback((q: QuizQuestion, correct: boolean) => record(q.id, correct), [record]);
+  const onAnswer = useCallback(
+    (q: QuizQuestion, correct: boolean) => {
+      // Stan sprzed tej odpowiedzi: zalicza, jeśli to trzecia dobra z rzędu
+      const mastered = correct && !isMastered(wordProgress, q.id) && wordStreak(wordProgress, q.id) + 1 >= MASTERY_TARGET;
+      const answer = q.options[q.correctIndex] ?? '';
+      setResults((r) => [...r, { id: q.id, prompt: q.word, answer, lang: q.lang, answerLang: q.answerLang, correct, mastered }]);
+      record(q.id, correct);
+    },
+    [record, wordProgress],
+  );
 
   const { question, index, answered, isCorrect, combo, progress, pick, next, optionState } = useQuizRound(nextQuestion, {
     ...quizConfig,
@@ -82,7 +112,13 @@ function QuizSession({ direction }: { direction: Direction }) {
     }
   }, [index]);
 
+  const isLastQuestion = index + 1 >= quizConfig.roundLength;
+
   const handleNext = () => {
+    if (isLastQuestion) {
+      onFinish(results);
+      return;
+    }
     focusWordOnNext.current = true;
     next();
   };
@@ -93,6 +129,9 @@ function QuizSession({ direction }: { direction: Direction }) {
 
       <div className={styles.top}>
         <ProgressBar value={progress} label="Postęp rundy" className={styles.progress} />
+        <span className={styles.count}>
+          {index + 1}/{quizConfig.roundLength}
+        </span>
         <span className={styles.combo}>seria {combo}x</span>
       </div>
 
@@ -131,7 +170,7 @@ function QuizSession({ direction }: { direction: Direction }) {
           title={verdict}
           action={
             <Button ref={nextButtonRef} variant="ink" onClick={handleNext}>
-              Dalej
+              {isLastQuestion ? 'Podsumowanie' : 'Dalej'}
             </Button>
           }
         />
