@@ -6,7 +6,7 @@ import { Button, Card, OptionButton, ProgressBar } from '@/components/ui';
 import { quizConfig } from '@/data/mock';
 import { useDirection } from '@/direction/useDirection';
 import { useQuizRound } from '@/hooks/useQuizRound';
-import { useWordProgress } from '@/hooks/useWordProgress';
+import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
 import { MASTERY_TARGET, pickNextWord, wordStreak } from '@/lib/mastery';

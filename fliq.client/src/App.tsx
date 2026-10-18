@@ -11,6 +11,7 @@ import { QuizPage } from '@/pages/QuizPage';
 import { TypePage } from '@/pages/TypePage';
 import { WordPage } from '@/pages/WordPage';
 import { WordsPage } from '@/pages/WordsPage';
+import { ProgressProvider } from '@/progress/ProgressProvider';
 import { AccentProvider } from '@/speech/AccentProvider';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 
@@ -37,7 +38,9 @@ export function App() {
     <ThemeProvider>
       <DirectionProvider>
         <AccentProvider>
-          <RouterProvider router={router} />
+          <ProgressProvider>
+            <RouterProvider router={router} />
+          </ProgressProvider>
         </AccentProvider>
       </DirectionProvider>
     </ThemeProvider>

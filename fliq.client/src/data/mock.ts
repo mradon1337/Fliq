@@ -2,10 +2,9 @@ import type { Deck, LeagueEntry, UserStats } from '@/types/models';
 
 /* Dane przykładowe z design/project/Web.dc.html — w kolejnym etapie zastąpi je API.
    Słówka do quizu, trybu „Wpisz sam” i fiszek pochodzą już ze słownika (data/words.ts),
-   a zaliczone słowa z localStorage (hooks/useWordProgress.ts). */
+   a zaliczone słowa i seria dni z localStorage (progress/ProgressProvider.tsx). */
 
 export const userStats: UserStats = {
-  streakDays: 13,
   dailyGoalTarget: 10,
   reviewsDue: 24,
   league: {

@@ -2,7 +2,7 @@ import { Link, useLocation, useParams } from 'react-router';
 import { MasteryDots } from '@/components/MasteryDots';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Button, Card } from '@/components/ui';
-import { useWordProgress } from '@/hooks/useWordProgress';
+import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { formatNumber } from '@/lib/format';
 import { isMastered, isQueued, MASTERY_TARGET, wordStreak } from '@/lib/mastery';

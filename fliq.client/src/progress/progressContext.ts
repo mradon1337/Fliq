@@ -1,0 +1,17 @@
+import { createContext } from 'react';
+import type { WordProgress } from '@/lib/mastery';
+
+export interface ProgressContextValue {
+  progress: WordProgress;
+  /** Odpowiedź w quizie: licznik słowa, zaliczenie i aktywność dnia. */
+  record: (wordId: string, correct: boolean) => void;
+  /** Odpowiedź w trybie bez zaliczania słów (np. „Wpisz sam”) — liczy się tylko do serii dni. */
+  practice: (correct: boolean) => void;
+  enqueue: (wordId: string) => void;
+}
+
+export const ProgressContext = createContext<ProgressContextValue | null>(null);
+
+/* v2: zaliczone słowa z datą zaliczenia (do celu dnia). Wpis z v1 nie miał dat, więc jest porzucany. */
+export const PROGRESS_STORAGE_KEY = 'fliq-progress-v2';
+export const LEGACY_PROGRESS_STORAGE_KEY = 'fliq-progress';

@@ -2,7 +2,7 @@ import { LeagueRow } from '@/components/LeagueRow';
 import { ModeCard } from '@/components/ModeCard';
 import { Button, Card, ProgressBar, ProgressRing, type IconName } from '@/components/ui';
 import { league, userStats } from '@/data/mock';
-import { useWordProgress } from '@/hooks/useWordProgress';
+import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
 import { formatNumber, formatPercent, plural } from '@/lib/format';

@@ -1,4 +1,5 @@
 import { randomInt } from '@/lib/random';
+import type { Activity } from '@/lib/streak';
 import type { Word } from '@/types/models';
 
 /** Ile razy z rzędu trzeba trafić słowo, żeby je zaliczyć. */
@@ -14,9 +15,11 @@ export interface WordProgress {
   mastered: Readonly<Record<string, string>>;
   /** Słowa dodane ręcznie (np. z wyszukiwarki) — trafiają do quizu przed kolejnymi z listy częstości. */
   queued: readonly string[];
+  /** Dobre odpowiedzi w poszczególne dni — z tego liczy się seria dni (lib/streak.ts). */
+  activity: Activity;
 }
 
-export const emptyProgress: WordProgress = { streaks: {}, mastered: {}, queued: [] };
+export const emptyProgress: WordProgress = { streaks: {}, mastered: {}, queued: [], activity: {} };
 
 /** Dzisiejsza data w strefie użytkownika, np. „2026-10-18”. */
 export function todayKey(date = new Date()): string {
@@ -36,22 +39,30 @@ export function masteredOn(progress: WordProgress, day: string): number {
   return Object.values(progress.mastered).filter((d) => d === day).length;
 }
 
+/** Liczy dobrą odpowiedź do dzisiejszej aktywności (serii dni) — z każdego trybu, nie tylko z quizu. */
+export function recordPractice(progress: WordProgress, correct: boolean, today = todayKey()): WordProgress {
+  if (!correct) return progress;
+  return { ...progress, activity: { ...progress.activity, [today]: (progress.activity[today] ?? 0) + 1 } };
+}
+
 /** Dobra odpowiedź podbija licznik słowa (a na {@link MASTERY_TARGET} je zalicza), błędna go zeruje. */
 export function recordAnswer(progress: WordProgress, wordId: string, correct: boolean, today = todayKey()): WordProgress {
-  if (isMastered(progress, wordId)) return progress;
+  const practiced = recordPractice(progress, correct, today);
+  if (isMastered(practiced, wordId)) return practiced;
 
-  const { [wordId]: current = 0, ...streaks } = progress.streaks;
-  if (!correct) return { ...progress, streaks };
+  const { [wordId]: current = 0, ...streaks } = practiced.streaks;
+  if (!correct) return { ...practiced, streaks };
 
   const next = current + 1;
   if (next >= MASTERY_TARGET) {
     return {
+      ...practiced,
       streaks,
-      mastered: { ...progress.mastered, [wordId]: today },
-      queued: progress.queued.filter((id) => id !== wordId),
+      mastered: { ...practiced.mastered, [wordId]: today },
+      queued: practiced.queued.filter((id) => id !== wordId),
     };
   }
-  return { ...progress, streaks: { ...streaks, [wordId]: next } };
+  return { ...practiced, streaks: { ...streaks, [wordId]: next } };
 }
 
 export function isQueued(progress: WordProgress, wordId: string): boolean {

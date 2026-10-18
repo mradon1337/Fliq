@@ -1,6 +1,6 @@
 import { useDeferredValue, useId } from 'react';
 import { Link, useSearchParams } from 'react-router';
-import { useWordProgress } from '@/hooks/useWordProgress';
+import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
 import { formatNumber, plural } from '@/lib/format';

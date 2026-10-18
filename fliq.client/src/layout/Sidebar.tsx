@@ -1,7 +1,6 @@
 import { Link, NavLink } from 'react-router';
 import { StreakCard } from '@/components/StreakCard';
 import { Icon, Toggle } from '@/components/ui';
-import { userStats } from '@/data/mock';
 import { useDirection } from '@/direction/useDirection';
 import { cx } from '@/lib/cx';
 import { canSpeak, type Accent } from '@/lib/speech';
@@ -45,7 +44,7 @@ export function Sidebar() {
         ))}
       </nav>
 
-      <StreakCard days={userStats.streakDays} />
+      <StreakCard />
 
       <div className={styles.settingRow}>
         <span className={styles.settingLabel}>

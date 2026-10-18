@@ -8,6 +8,7 @@ import { useTypeAnswer, type AnswerTile } from '@/hooks/useTypeAnswer';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
 import { buildTypeTask, learnableWords, randomWord } from '@/lib/words';
+import { useWordProgress } from '@/progress/useWordProgress';
 import type { Direction, TypeTask } from '@/types/models';
 import anim from '@/styles/animations.module.css';
 import styles from './TypePage.module.css';
@@ -49,6 +50,7 @@ interface TypeRoundProps {
 
 function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
   const { value, setValue, tiles, done, wrongAttempts, hint, check } = useTypeAnswer(task.answer, task.accepted);
+  const { practice } = useWordProgress();
   const inputId = useId();
   const nextButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -59,7 +61,8 @@ function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!done) check();
+    // Dobra odpowiedź liczy się do serii dni (zaliczanie słów 3× z rzędu jest tylko w quizie)
+    if (!done && check()) practice(true);
   };
 
   const otherAnswers = task.accepted.filter((answer) => answer !== task.answer);
