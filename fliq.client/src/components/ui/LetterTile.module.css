@@ -10,7 +10,7 @@
   justify-content: center;
   font-weight: 900;
   font-size: 26px;
-  transition: all .25s;
+  transition: background .25s, border-color .25s;
 }
 
 .revealed {

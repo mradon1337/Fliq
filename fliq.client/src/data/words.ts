@@ -1,6 +1,7 @@
 import type { PartOfSpeech, Word, WordLevel } from '@/types/models';
 
-/* Słownik 10 000 słów z words.csv (kolumny: id,rank,level,en,pos,pl_main,pl_all).
+/* Słownik 10 000 słów z words.csv. Wtyczka w vite.config.ts przy budowaniu sprawdza plik i zostawia tylko
+   „rank,level,en,pos,pl_all” (id = rank, główne tłumaczenie = pierwsze z pl_all).
    Plik ładuje się leniwie jako osobny chunk, żeby nie powiększać głównego bundla. */
 
 const partsOfSpeech: ReadonlySet<string> = new Set<PartOfSpeech>(['noun', 'verb', 'adj', 'adv']);
@@ -13,34 +14,17 @@ function isPartOfSpeech(value: string): value is PartOfSpeech {
   return partsOfSpeech.has(value);
 }
 
-export function parseWordsCsv(csv: string): Word[] {
-  const lines = csv.split(/\r?\n/).filter((line) => line.trim() !== '');
-  // Pierwsza linia to nagłówek
-  return lines.slice(1).map((line, i) => {
+export function parseWords(compact: string): Word[] {
+  return compact.split('\n').map((line, i) => {
     const fields = line.split(',');
-    const [id, rank, level, en, pos, pl, plAll] = fields;
+    const [rank, level, en, pos, plAll] = fields;
     const levelNumber = Number(level);
-    if (
-      fields.length !== 7 ||
-      !id ||
-      !en ||
-      !pl ||
-      !plAll ||
-      !isLevel(levelNumber) ||
-      pos === undefined ||
-      !isPartOfSpeech(pos)
-    ) {
-      throw new Error(`words.csv: niepoprawny wiersz ${i + 2}: „${line}”.`);
+    const translations = plAll?.split('|') ?? [];
+    const pl = translations[0];
+    if (fields.length !== 5 || !rank || !en || !pl || !isLevel(levelNumber) || pos === undefined || !isPartOfSpeech(pos)) {
+      throw new Error(`words.csv: niepoprawne hasło nr ${i + 1}: „${line}”.`);
     }
-    return {
-      id,
-      rank: Number(rank),
-      level: levelNumber,
-      en,
-      pos,
-      pl,
-      plAll: plAll.split('|'),
-    };
+    return { id: rank, rank: Number(rank), level: levelNumber, en, pos, pl, plAll: translations };
   });
 }
 
@@ -48,8 +32,8 @@ let wordsPromise: Promise<readonly Word[]> | undefined;
 
 /** Wczytuje słownik raz i zwraca tę samą obietnicę przy kolejnych wywołaniach (pod `use()` w React). */
 export function loadWords(): Promise<readonly Word[]> {
-  wordsPromise ??= import('./words.csv?raw')
-    .then((module) => parseWordsCsv(module.default))
+  wordsPromise ??= import('./words.csv?compact')
+    .then((module) => parseWords(module.default))
     .catch((error: unknown) => {
       // Pozwól spróbować ponownie, np. po chwilowym braku sieci
       wordsPromise = undefined;
