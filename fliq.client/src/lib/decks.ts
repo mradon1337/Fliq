@@ -1,3 +1,4 @@
+import { categoryWords, type CategoryId } from '@/data/categories';
 import { isMastered, missCount, type WordProgress } from '@/lib/mastery';
 import { findWord, learnableWords } from '@/lib/words';
 import type { Deck, Tone, Word } from '@/types/models';
@@ -16,9 +17,6 @@ interface DeckInfo {
  */
 export type DeckDefinition = DeckInfo &
   ({ includes: (word: Word) => boolean } | { pick: (words: readonly Word[], progress: WordProgress) => readonly Word[] });
-
-/** Słowa dopisane do słownika w miejsce słów funkcyjnych (id 10001+) — przedmioty i sprawy codzienne. */
-const FIRST_SUPPLEMENT_RANK = 10001;
 
 /** Niezaliczone słowa z pomyłkami — najczęściej mylone na górze. Zaliczone (3× z rzędu) same znikają z listy. */
 function hardWords(words: readonly Word[], progress: WordProgress): readonly Word[] {
@@ -39,22 +37,53 @@ export const hardWordsDeck: DeckDefinition = {
   pick: hardWords,
 };
 
-export const deckDefinitions: readonly DeckDefinition[] = [
-  { id: 'a2', name: 'Podstawy', levelLabel: 'A2', description: 'Najczęstsze słowa — pierwszy tysiąc z listy.', tone: 'butter', includes: (w) => w.level === 1 },
-  { id: 'b1', name: 'Średni poziom', levelLabel: 'B1', description: 'Słowa z miejsc 1001–3000 na liście częstości.', tone: 'sky', includes: (w) => w.level === 2 },
-  { id: 'b2', name: 'Wyższy średni', levelLabel: 'B2', description: 'Słowa z miejsc 3001–6000 na liście częstości.', tone: 'pink', includes: (w) => w.level === 3 },
-  { id: 'c1', name: 'Zaawansowane', levelLabel: 'C1', description: 'Rzadsze słowa z końca listy częstości.', tone: 'lilac', includes: (w) => w.level === 4 },
-  {
-    id: 'codziennosc',
-    name: 'Dom i codzienność',
-    levelLabel: 'Nowe',
-    description: 'Kuchnia, dom, przyroda, ciało, ubrania — słowa dopisane do słownika.',
-    tone: 'mint',
-    includes: (w) => w.rank >= FIRST_SUPPLEMENT_RANK,
-  },
-  { id: 'czasowniki', name: 'Czasowniki', levelLabel: 'A2–C1', description: 'Wszystkie czasowniki ze słownika.', tone: 'peach', includes: (w) => w.pos === 'verb' },
-  { id: 'przymiotniki', name: 'Przymiotniki', levelLabel: 'A2–C1', description: 'Wszystkie przymiotniki ze słownika.', tone: 'sky', includes: (w) => w.pos === 'adj' },
-  { id: 'przyslowki', name: 'Przysłówki', levelLabel: 'A2–C1', description: 'Wszystkie przysłówki ze słownika.', tone: 'butter', includes: (w) => w.pos === 'adv' },
+export type DeckGroup = 'poziom' | 'czesc-mowy' | 'kategoria';
+
+export const deckGroups: ReadonlyArray<{ id: DeckGroup; title: string }> = [
+  { id: 'poziom', title: 'Poziomy trudności' },
+  { id: 'czesc-mowy', title: 'Części mowy' },
+  { id: 'kategoria', title: 'Kategorie' },
+];
+
+const ALL_LEVELS = 'A2–C1';
+
+/** Talia tematyczna: słowa z ręcznie przygotowanej listy w data/categories.ts. */
+function category(id: CategoryId, name: string, description: string, tone: Tone): DeckDefinition & { group: DeckGroup } {
+  let members: ReadonlySet<string> | undefined;
+  return {
+    id,
+    group: 'kategoria',
+    name,
+    levelLabel: ALL_LEVELS,
+    description,
+    tone,
+    includes: (w) => {
+      // Zbiór budowany przy pierwszym użyciu, a nie przy starcie aplikacji
+      members ??= new Set(categoryWords[id].split(/\s+/).filter(Boolean));
+      return members.has(w.en.toLowerCase());
+    },
+  };
+}
+
+export const deckDefinitions: ReadonlyArray<DeckDefinition & { group: DeckGroup }> = [
+  { id: 'a2', group: 'poziom', name: 'Podstawy', levelLabel: 'A2', description: 'Najczęstsze słowa — pierwszy tysiąc z listy.', tone: 'butter', includes: (w) => w.level === 1 },
+  { id: 'b1', group: 'poziom', name: 'Średni poziom', levelLabel: 'B1', description: 'Słowa z miejsc 1001–3000 na liście częstości.', tone: 'sky', includes: (w) => w.level === 2 },
+  { id: 'b2', group: 'poziom', name: 'Wyższy średni', levelLabel: 'B2', description: 'Słowa z miejsc 3001–6000 na liście częstości.', tone: 'pink', includes: (w) => w.level === 3 },
+  { id: 'c1', group: 'poziom', name: 'Zaawansowane', levelLabel: 'C1', description: 'Rzadsze słowa z końca listy częstości.', tone: 'lilac', includes: (w) => w.level === 4 },
+
+  { id: 'rzeczowniki', group: 'czesc-mowy', name: 'Rzeczowniki', levelLabel: ALL_LEVELS, description: 'Wszystkie rzeczowniki ze słownika.', tone: 'mint', includes: (w) => w.pos === 'noun' },
+  { id: 'czasowniki', group: 'czesc-mowy', name: 'Czasowniki', levelLabel: ALL_LEVELS, description: 'Wszystkie czasowniki ze słownika.', tone: 'peach', includes: (w) => w.pos === 'verb' },
+  { id: 'przymiotniki', group: 'czesc-mowy', name: 'Przymiotniki', levelLabel: ALL_LEVELS, description: 'Wszystkie przymiotniki ze słownika.', tone: 'sky', includes: (w) => w.pos === 'adj' },
+  { id: 'przyslowki', group: 'czesc-mowy', name: 'Przysłówki', levelLabel: ALL_LEVELS, description: 'Wszystkie przysłówki ze słownika.', tone: 'butter', includes: (w) => w.pos === 'adv' },
+
+  category('codziennosc', 'Dom i codzienność', 'Mieszkanie, sprzęty, ubrania, rodzina i domowe czynności.', 'butter'),
+  category('jedzenie', 'Jedzenie i kuchnia', 'Potrawy, produkty, smaki i kuchenne przybory.', 'peach'),
+  category('podroze', 'Podróże i miasto', 'Transport, miejsca w mieście, wyjazdy i kierunki.', 'sky'),
+  category('emocje', 'Emocje i charakter', 'Uczucia, nastroje i cechy charakteru.', 'pink'),
+  category('technologia', 'Technologia i rozrywka', 'Komputer, internet, gry, muzyka i filmy.', 'lilac'),
+  category('szkola', 'Szkoła i praca', 'Nauka w szkole i na studiach, zawody i biuro.', 'butter'),
+  category('przyroda', 'Przyroda i zwierzęta', 'Pogoda, krajobraz, rośliny i zwierzęta.', 'mint'),
+  category('zdrowie', 'Ciało i zdrowie', 'Części ciała, choroby, leczenie i forma.', 'peach'),
 ];
 
 export function findDeck(id: string | null | undefined): DeckDefinition | undefined {
