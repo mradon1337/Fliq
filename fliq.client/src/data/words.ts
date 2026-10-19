@@ -1,6 +1,6 @@
 import type { PartOfSpeech, Word, WordLevel } from '@/types/models';
 
-/* Słownik 10 000 słów z words.csv. Wtyczka w vite.config.ts przy budowaniu sprawdza plik i zostawia tylko
+/* Słownik 10 000 słów z words.csv. Wtyczka build/compactWordsCsv.ts przy budowaniu sprawdza plik i zostawia tylko
    „rank,level,en,pos,pl_all” (id = rank, główne tłumaczenie = pierwsze z pl_all).
    Plik ładuje się leniwie jako osobny chunk, żeby nie powiększać głównego bundla. */
 
