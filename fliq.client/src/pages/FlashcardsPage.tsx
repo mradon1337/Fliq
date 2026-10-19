@@ -10,7 +10,8 @@ import { cx } from '@/lib/cx';
 import { deckWords, findDeck, type DeckDefinition } from '@/lib/decks';
 import { sample } from '@/lib/random';
 import { buildFlashcard, learnableWords } from '@/lib/words';
-import type { Direction, FlashcardGrade, Tone } from '@/types/models';
+import { useWordProgress } from '@/progress/useWordProgress';
+import type { Direction, FlashcardData, FlashcardGrade, Tone } from '@/types/models';
 import anim from '@/styles/animations.module.css';
 import styles from './FlashcardsPage.module.css';
 
@@ -25,17 +26,36 @@ export function FlashcardsPage() {
   // ?talia=… — fiszki tylko z jednej talii
   const [params] = useSearchParams();
   const deck = findDeck(params.get('talia'));
-  return <FlashcardSession key={`${direction}-${deck?.id ?? ''}`} direction={direction} deck={deck} />;
+  return <FlashcardStart key={`${direction}-${deck?.id ?? ''}`} direction={direction} deck={deck} />;
 }
 
-function FlashcardSession({ direction, deck }: { direction: Direction; deck: DeckDefinition | undefined }) {
+/** Losuje fiszki raz na sesję; talia zależna od postępu (trudne słowa) może być pusta. */
+function FlashcardStart({ direction, deck }: { direction: Direction; deck: DeckDefinition | undefined }) {
   const words = useWords();
+  const { progress } = useWordProgress();
   // Do czasu powtórek z API: losowa porcja słów ze słownika (albo z talii) na sesję
   const [cards] = useState(() =>
-    sample(deck ? deckWords(deck, words) : learnableWords(words), userStats.reviewsDue).map((word) =>
+    sample(deck ? deckWords(deck, words, progress) : learnableWords(words), userStats.reviewsDue).map((word) =>
       buildFlashcard(word, words, direction),
     ),
   );
+
+  if (cards.length === 0) {
+    return (
+      <div className={styles.page}>
+        <title>Fiszki · Fliq</title>
+        <Card enter="cardIn" className={styles.done}>
+          <h1 className={styles.doneTitle}>Talia „{deck?.name}” jest pusta</h1>
+          <p className={styles.doneText}>{deck?.description}</p>
+          <Button to="/fiszki">Zwykłe fiszki</Button>
+        </Card>
+      </div>
+    );
+  }
+  return <FlashcardSession cards={cards} deck={deck} />;
+}
+
+function FlashcardSession({ cards, deck }: { cards: readonly FlashcardData[]; deck: DeckDefinition | undefined }) {
   const { card, index, left, flipped, flip, rate } = useFlashcardSession(cards, cards.length);
   const cardRef = useRef<HTMLButtonElement>(null);
   const focusCardOnNext = useRef(false);
@@ -89,7 +109,7 @@ function FlashcardSession({ direction, deck }: { direction: Direction; deck: Dec
         <Card enter="cardIn" className={styles.done}>
           <h2 className={styles.doneTitle}>Wszystkie powtórki zrobione!</h2>
           <p className={styles.doneText}>Wróć jutro po kolejną porcję albo zagraj szybką rundę.</p>
-          <Button to="/quiz">Szybka runda</Button>
+          <Button to={deck ? `/quiz?talia=${deck.id}` : '/quiz'}>Szybka runda</Button>
         </Card>
       )}
     </div>

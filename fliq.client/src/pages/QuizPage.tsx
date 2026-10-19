@@ -42,7 +42,37 @@ export function QuizPage() {
     );
   }
   // Zmiana kierunku, talii albo nowa runda = świeża sesja od pierwszego pytania
-  return <QuizSession key={`${direction}-${deck?.id ?? ''}-${round}`} direction={direction} deck={deck} onFinish={setResults} />;
+  return <QuizStart key={`${direction}-${deck?.id ?? ''}-${round}`} direction={direction} deck={deck} onFinish={setResults} />;
+}
+
+/**
+ * Talia zależna od postępu (trudne słowa) może być pusta — wtedy nie ma z czego układać pytań.
+ * Sprawdzane raz na start sesji: gdy talia opustoszeje w trakcie rundy, runda kończy się podsumowaniem.
+ */
+function QuizStart(props: QuizSessionProps) {
+  const words = useWords();
+  const { progress } = useWordProgress();
+  const [empty] = useState(() => props.deck !== undefined && deckWords(props.deck, words, progress).length === 0);
+  if (props.deck && empty) return <EmptyDeck deck={props.deck} />;
+  return <QuizSession {...props} />;
+}
+
+function EmptyDeck({ deck }: { deck: DeckDefinition }) {
+  return (
+    <div className={styles.page}>
+      <title>{`${deck.name} · Quiz · Fliq`}</title>
+      <Card enter="cardIn" className={styles.empty}>
+        <h1 className={styles.emptyTitle}>Talia „{deck.name}” jest pusta</h1>
+        <p className={styles.emptyText}>{deck.description}</p>
+        <div className={styles.emptyActions}>
+          <Button to="/quiz">Zwykły quiz</Button>
+          <Button variant="outline" to="/talie">
+            Wszystkie talie
+          </Button>
+        </div>
+      </Card>
+    </div>
+  );
 }
 
 interface QuizSessionProps {
@@ -59,7 +89,7 @@ function QuizSession({ direction, deck, onFinish }: QuizSessionProps) {
   const nextQuestion = useCallback(
     (previous: QuizQuestion | null) => {
       // W talii tylko jej słowa; poza talią najpierw słowa dodane ręcznie z wyszukiwarki
-      const pool = deck ? deckWords(deck, words) : learnableWords(words);
+      const pool = deck ? deckWords(deck, words, wordProgress) : learnableWords(words);
       const fromQueue = deck ? undefined : (id: string) => findWord(words, id);
       return buildQuizQuestion(pickNextWord(pool, wordProgress, previous?.id, fromQueue), words, direction);
     },
@@ -118,7 +148,9 @@ function QuizSession({ direction, deck, onFinish }: QuizSessionProps) {
     }
   }, [index]);
 
-  const isLastQuestion = index + 1 >= quizConfig.roundLength;
+  // Trudne słowa mogą się skończyć przed 50. pytaniem — wtedy runda kończy się podsumowaniem wcześniej
+  const deckExhausted = deck !== undefined && deckWords(deck, words, wordProgress).length === 0;
+  const isLastQuestion = index + 1 >= quizConfig.roundLength || deckExhausted;
 
   const handleNext = () => {
     if (isLastQuestion) {

@@ -7,6 +7,8 @@ export interface ProgressContextValue {
   record: (wordId: string, correct: boolean) => void;
   /** Odpowiedź w trybie bez zaliczania słów (np. „Wpisz sam”) — liczy się tylko do serii dni. */
   practice: (correct: boolean) => void;
+  /** Pomyłka poza quizem (np. „Wpisz sam”) — słowo trafia na listę trudnych. */
+  miss: (wordId: string) => void;
   enqueue: (wordId: string) => void;
 }
 

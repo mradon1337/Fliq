@@ -5,8 +5,8 @@ import { readWordLinkState } from '@/lib/wordLink';
 import { Button, Card } from '@/components/ui';
 import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
-import { formatNumber } from '@/lib/format';
-import { isMastered, isQueued, MASTERY_TARGET, wordStreak } from '@/lib/mastery';
+import { formatNumber, plural } from '@/lib/format';
+import { isMastered, isQueued, MASTERY_TARGET, missCount, wordStreak } from '@/lib/mastery';
 import { cefrLevel, findWord, partOfSpeechLabel, relatedWords, translationGroups } from '@/lib/words';
 import type { Word } from '@/types/models';
 import styles from './WordPage.module.css';
@@ -50,14 +50,18 @@ export function WordPage() {
   const streak = wordStreak(progress, word.id);
   const masteredDay = progress.mastered[word.id];
   const queued = isQueued(progress, word.id);
+  const misses = missCount(progress, word.id);
 
-  const status = masteredDay
+  const state = masteredDay
     ? `Zaliczone ${formatDay(masteredDay)}`
     : streak > 0
       ? `${streak} z ${MASTERY_TARGET} dobrych odpowiedzi z rzędu`
       : queued
         ? 'Czeka w kolejce quizu'
-        : 'Jeszcze nie ćwiczone';
+        : misses > 0
+          ? 'Licznik od zera po pomyłce'
+          : 'Jeszcze nie ćwiczone';
+  const status = misses > 0 ? `${state} · ${misses}× ${plural(misses, 'pomyłka', 'pomyłki', 'pomyłek')}` : state;
 
   const wordList = (list: readonly Word[]) => (
     <ul className={styles.chips}>

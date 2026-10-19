@@ -17,6 +17,28 @@
   flex: 1;
 }
 
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.emptyTitle {
+  font-weight: 900;
+  font-size: 24px;
+}
+
+.emptyText {
+  color: var(--mu);
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
 .deck {
   align-self: flex-start;
   display: inline-flex;

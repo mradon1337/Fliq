@@ -62,6 +62,18 @@
   font-size: 20px;
 }
 
+.muted {
+  color: var(--mu);
+}
+
+.misses {
+  padding: 2px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--peach);
+  color: var(--ink);
+  font-weight: 800;
+}
+
 .more {
   align-self: center;
 }

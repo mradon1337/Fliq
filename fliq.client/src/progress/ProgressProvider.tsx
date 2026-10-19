@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { emptyProgress, enqueueWord, recordAnswer, recordPractice, type WordProgress } from '@/lib/mastery';
+import { emptyProgress, enqueueWord, recordAnswer, recordMiss, recordPractice, type WordProgress } from '@/lib/mastery';
 import { LEGACY_PROGRESS_STORAGE_KEY, PROGRESS_STORAGE_KEY, ProgressContext } from './progressContext';
 
 function isRecordOf<T>(value: unknown, isItem: (item: unknown) => item is T): value is Record<string, T> {
@@ -17,10 +17,11 @@ function readStoredProgress(): WordProgress {
     const parsed: unknown = JSON.parse(raw);
     if (typeof parsed === 'object' && parsed !== null && 'streaks' in parsed && 'mastered' in parsed) {
       const { streaks, mastered } = parsed;
-      // Kolejka i aktywność doszły później — starsze wpisy ich nie mają
+      // Kolejka, aktywność i pomyłki doszły później — starsze wpisy ich nie mają
       const queued = 'queued' in parsed && Array.isArray(parsed.queued) ? parsed.queued.filter(isString) : [];
       const activity = 'activity' in parsed && isRecordOf(parsed.activity, isNumber) ? parsed.activity : {};
-      if (isRecordOf(streaks, isNumber) && isRecordOf(mastered, isString)) return { streaks, mastered, queued, activity };
+      const misses = 'misses' in parsed && isRecordOf(parsed.misses, isNumber) ? parsed.misses : {};
+      if (isRecordOf(streaks, isNumber) && isRecordOf(mastered, isString)) return { streaks, mastered, queued, activity, misses };
     }
   } catch {
     // Uszkodzony wpis albo brak dostępu do localStorage — zaczynamy od zera.
@@ -51,11 +52,15 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((p) => recordPractice(p, correct));
   }, []);
 
+  const miss = useCallback((wordId: string) => {
+    setProgress((p) => recordMiss(p, wordId));
+  }, []);
+
   const enqueue = useCallback((wordId: string) => {
     setProgress((p) => enqueueWord(p, wordId));
   }, []);
 
-  const value = useMemo(() => ({ progress, record, practice, enqueue }), [progress, record, practice, enqueue]);
+  const value = useMemo(() => ({ progress, record, practice, miss, enqueue }), [progress, record, practice, miss, enqueue]);
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

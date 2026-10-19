@@ -3,8 +3,10 @@ import { Link, useParams } from 'react-router';
 import { WordList } from '@/components/WordList';
 import { Button, Card, ProgressBar } from '@/components/ui';
 import { useWords } from '@/hooks/useWords';
-import { deckSummary, deckWords, findDeck } from '@/lib/decks';
+import { deckSummary, deckWords, findDeck, isDynamicDeck } from '@/lib/decks';
 import { formatNumber, formatPercent, plural } from '@/lib/format';
+import { missCount } from '@/lib/mastery';
+import type { Word } from '@/types/models';
 import { useWordProgress } from '@/progress/useWordProgress';
 import styles from './DeckPage.module.css';
 
@@ -36,8 +38,14 @@ export function DeckPage() {
     );
   }
 
-  const list = deckWords(deck, words);
+  const list = deckWords(deck, words, progress);
   const { mastered, wordCount, progress: fraction } = deckSummary(deck, words, progress);
+  // W trudnych słowach zaliczone wypadają z listy, więc pasek postępu zawsze stałby na 0% — zamiast niego liczba pomyłek
+  const dynamic = isDynamicDeck(deck);
+  const misses = (word: Word) => {
+    const count = missCount(progress, word.id);
+    return <span className={styles.misses}>{`${count}× ${plural(count, 'pomyłka', 'pomyłki', 'pomyłek')}`}</span>;
+  };
 
   return (
     <div className={styles.page}>
@@ -50,21 +58,38 @@ export function DeckPage() {
         </span>
         <h1 className={styles.title}>{deck.name}</h1>
         <p>{deck.description}</p>
-        <ProgressBar value={fraction} height={10} trackColor="var(--ink-15)" fillColor="var(--ink)" label={`Postęp talii ${deck.name}`} />
-        <span className={styles.progressText}>
-          {formatNumber(mastered)} z {formatNumber(wordCount)} zaliczonych · {formatPercent(fraction)}
-        </span>
-        <div className={styles.actions}>
-          <Button variant="ink" to={`/quiz?talia=${deck.id}`}>
-            Ćwicz w quizie
-          </Button>
-          <Button variant="ink" to={`/fiszki?talia=${deck.id}`}>
-            Fiszki
-          </Button>
-        </div>
+        {!dynamic && (
+          <>
+            <ProgressBar value={fraction} height={10} trackColor="var(--ink-15)" fillColor="var(--ink)" label={`Postęp talii ${deck.name}`} />
+            <span className={styles.progressText}>
+              {formatNumber(mastered)} z {formatNumber(wordCount)} zaliczonych · {formatPercent(fraction)}
+            </span>
+          </>
+        )}
+        {list.length > 0 && (
+          <div className={styles.actions}>
+            <Button variant="ink" to={`/quiz?talia=${deck.id}`}>
+              Ćwicz w quizie
+            </Button>
+            <Button variant="ink" to={`/fiszki?talia=${deck.id}`}>
+              Fiszki
+            </Button>
+          </div>
+        )}
       </Card>
 
-      <WordList words={list.slice(0, shown)} linkState={{ backTo: `/talie/${deck.id}`, backLabel: `Wróć do talii „${deck.name}”` }} />
+      {list.length > 0 ? (
+        <WordList
+          words={list.slice(0, shown)}
+          linkState={{ backTo: `/talie/${deck.id}`, backLabel: `Wróć do talii „${deck.name}”` }}
+          extra={dynamic ? misses : undefined}
+        />
+      ) : (
+        <Card className={styles.section}>
+          <h2 className={styles.sectionTitle}>Na razie pusto</h2>
+          <p className={styles.muted}>Tu trafią słowa, przy których pomylisz się w quizie albo w „Wpisz sam”.</p>
+        </Card>
+      )}
 
       {shown < list.length && (
         <Button variant="outline" className={styles.more} onClick={() => setShown((n) => n + PAGE_SIZE)}>

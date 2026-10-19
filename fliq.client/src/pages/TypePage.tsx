@@ -50,7 +50,7 @@ interface TypeRoundProps {
 
 function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
   const { value, setValue, tiles, done, wrongAttempts, hint, check } = useTypeAnswer(task.answer, task.accepted);
-  const { practice } = useWordProgress();
+  const { practice, miss } = useWordProgress();
   const inputId = useId();
   const nextButtonRef = useRef<HTMLButtonElement>(null);
 
@@ -61,8 +61,11 @@ function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
 
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Dobra odpowiedź liczy się do serii dni (zaliczanie słów 3× z rzędu jest tylko w quizie)
-    if (!done && check()) practice(true);
+    if (done) return;
+    // Dobra odpowiedź liczy się do serii dni (zaliczanie słów 3× z rzędu jest tylko w quizie),
+    // pierwsza pomyłka przy słowie — do listy trudnych słów (kolejne próby to już poprawianie tej samej)
+    if (check()) practice(true);
+    else if (wrongAttempts === 0) miss(task.id);
   };
 
   const otherAnswers = task.accepted.filter((answer) => answer !== task.answer);

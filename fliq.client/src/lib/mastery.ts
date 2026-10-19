@@ -17,9 +17,11 @@ export interface WordProgress {
   queued: readonly string[];
   /** Dobre odpowiedzi w poszczególne dni — z tego liczy się seria dni (lib/streak.ts). */
   activity: Activity;
+  /** Ile razy pomylono słowo (quiz, „Wpisz sam”) — z tego powstaje lista trudnych słów. */
+  misses: Readonly<Record<string, number>>;
 }
 
-export const emptyProgress: WordProgress = { streaks: {}, mastered: {}, queued: [], activity: {} };
+export const emptyProgress: WordProgress = { streaks: {}, mastered: {}, queued: [], activity: {}, misses: {} };
 
 /** Dzisiejsza data w strefie użytkownika, np. „2026-10-18”. */
 export function todayKey(date = new Date()): string {
@@ -45,9 +47,17 @@ export function recordPractice(progress: WordProgress, correct: boolean, today =
   return { ...progress, activity: { ...progress.activity, [today]: (progress.activity[today] ?? 0) + 1 } };
 }
 
-/** Dobra odpowiedź podbija licznik słowa (a na {@link MASTERY_TARGET} je zalicza), błędna go zeruje. */
+export function recordMiss(progress: WordProgress, wordId: string): WordProgress {
+  return { ...progress, misses: { ...progress.misses, [wordId]: (progress.misses[wordId] ?? 0) + 1 } };
+}
+
+export function missCount(progress: WordProgress, wordId: string): number {
+  return progress.misses[wordId] ?? 0;
+}
+
+/** Dobra odpowiedź podbija licznik słowa (a na {@link MASTERY_TARGET} je zalicza), błędna go zeruje i liczy się jako pomyłka. */
 export function recordAnswer(progress: WordProgress, wordId: string, correct: boolean, today = todayKey()): WordProgress {
-  const practiced = recordPractice(progress, correct, today);
+  const practiced = correct ? recordPractice(progress, correct, today) : recordMiss(progress, wordId);
   if (isMastered(practiced, wordId)) return practiced;
 
   const { [wordId]: current = 0, ...streaks } = practiced.streaks;
