@@ -3,6 +3,7 @@ import { cx } from '@/lib/cx';
 import type { FlashcardData } from '@/types/models';
 import anim from '@/styles/animations.module.css';
 import styles from './Flashcard.module.css';
+import { fitText } from '@/lib/fitText';
 
 interface FlashcardProps {
   card: FlashcardData;
@@ -30,14 +31,14 @@ export function Flashcard({ card, flipped, onFlip, buttonRef, corner, className 
         className={cx(styles.flipper, flipped && styles.flipped)}
       >
         <span className={cx(styles.face, styles.front)} aria-hidden={flipped}>
-          <span className={cx(styles.word, card.word.length > 14 && styles.long)} lang={card.lang}>
+          <span className={styles.word} style={fitText(card.word)} lang={card.lang}>
             {card.word}
           </span>
           {card.ipa && <span className={styles.ipa}>{card.ipa}</span>}
           <span className={styles.hint}>kliknij, by odwrócić</span>
         </span>
         <span className={cx(styles.face, styles.back)} aria-hidden={!flipped}>
-          <span className={cx(styles.translation, card.translation.length > 14 && styles.long)} lang={card.translationLang}>
+          <span className={styles.translation} style={fitText(card.translation)} lang={card.translationLang}>
             {card.translation}
           </span>
           {card.example ? (

@@ -12,6 +12,7 @@ import { useWordProgress } from '@/progress/useWordProgress';
 import type { Direction, TypeTask } from '@/types/models';
 import anim from '@/styles/animations.module.css';
 import styles from './TypePage.module.css';
+import { fitText } from '@/lib/fitText';
 
 /** Dzieli kafelki na wyrazy, żeby zawijanie nie rozrywało słowa w połowie. */
 function groupByWord(tiles: readonly AnswerTile[]): AnswerTile[][] {
@@ -84,7 +85,7 @@ function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
           <SpeakButton text={task.lang === 'en' ? task.word : task.answer} className={styles.speak} />
         )}
         <span className={styles.label}>Przetłumacz · {task.level}</span>
-        <h1 className={cx(styles.word, task.word.length > 14 && styles.long)} lang={task.lang}>
+        <h1 className={styles.word} style={fitText(task.word)} lang={task.lang}>
           {task.word}
         </h1>
         <span className={styles.meta}>{task.ipa ? `${task.ipa} · ${task.partOfSpeech}` : task.partOfSpeech}</span>

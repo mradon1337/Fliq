@@ -17,6 +17,7 @@ import { buildQuizQuestion, findWord, learnableWords } from '@/lib/words';
 import type { Direction, QuizQuestion, RoundAnswer } from '@/types/models';
 import anim from '@/styles/animations.module.css';
 import styles from './QuizPage.module.css';
+import { fitText } from '@/lib/fitText';
 
 function isTypingTarget(target: EventTarget | null): boolean {
   return target instanceof HTMLElement && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName));
@@ -183,7 +184,7 @@ function QuizSession({ direction, deck, onFinish }: QuizSessionProps) {
       <Card key={question.id + index} enter="cardIn" className={styles.question}>
         {showSpeak && <SpeakButton text={englishWord} className={styles.speak} />}
         <span className={styles.label}>{question.level} · co to znaczy?</span>
-        <h1 ref={wordRef} tabIndex={-1} className={cx(styles.word, question.word.length > 14 && styles.long)} lang={question.lang}>
+        <h1 ref={wordRef} tabIndex={-1} className={styles.word} style={fitText(question.word)} lang={question.lang}>
           {question.word}
         </h1>
         {question.ipa && <span className={styles.ipa}>{question.ipa}</span>}

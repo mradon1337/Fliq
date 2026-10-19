@@ -1,0 +1,57 @@
+.settingRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  border-top: 1px solid var(--br);
+  padding-top: 12px;
+  transition: border-color .4s;
+}
+
+.settingLabel {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+/* Kolejne ustawienia pod jedną kreską (~, bo między wierszami może stać podpowiedź) */
+.settingRow ~ .settingRow {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: -12px;
+}
+
+.direction {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 2px solid var(--br);
+  border-radius: var(--radius-pill);
+  background: var(--s2);
+  color: var(--tx);
+  font: 900 14px var(--font);
+  letter-spacing: .5px;
+  cursor: pointer;
+  transition: border-color .2s, background .2s;
+}
+
+.direction:hover {
+  border-color: var(--acc);
+}
+
+.arrow {
+  color: var(--acc);
+}
+
+.settingHint {
+  margin-top: -14px;
+  color: var(--mu);
+  font-size: 13px;
+  font-weight: 700;
+}

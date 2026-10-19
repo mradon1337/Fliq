@@ -6,14 +6,16 @@ export interface NavItem {
   label: string;
   icon: IconName;
   tone: Tone;
+  /** Zakładka na dolnym pasku na telefonie; pozostałe strony są w arkuszu „Więcej”. */
+  tab?: boolean;
 }
 
 export const navItems: readonly NavItem[] = [
-  { to: '/', label: 'Start', icon: 'home', tone: 'lilac' },
-  { to: '/quiz', label: 'Quiz', icon: 'quiz', tone: 'butter' },
+  { to: '/', label: 'Start', icon: 'home', tone: 'lilac', tab: true },
+  { to: '/quiz', label: 'Quiz', icon: 'quiz', tone: 'butter', tab: true },
   { to: '/wpisz', label: 'Wpisz sam', icon: 'type', tone: 'pink' },
-  { to: '/fiszki', label: 'Fiszki', icon: 'flip', tone: 'sky' },
-  { to: '/slowka', label: 'Słówka', icon: 'search', tone: 'lilac' },
+  { to: '/fiszki', label: 'Fiszki', icon: 'flip', tone: 'sky', tab: true },
+  { to: '/slowka', label: 'Słówka', icon: 'search', tone: 'lilac', tab: true },
   { to: '/trudne', label: 'Trudne słowa', icon: 'target', tone: 'peach' },
   { to: '/talie', label: 'Talie', icon: 'decks', tone: 'mint' },
   { to: '/statystyki', label: 'Statystyki', icon: 'chart', tone: 'sky' },

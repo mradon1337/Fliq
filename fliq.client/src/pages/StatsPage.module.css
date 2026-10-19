@@ -21,8 +21,9 @@
 
 .tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-  gap: 14px;
+  /* Na telefonie dwa kafelki w rzędzie */
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
 }
 
 .tile {
@@ -39,7 +40,7 @@
 
 .tileValue {
   font-weight: 900;
-  font-size: 40px;
+  font-size: clamp(30px, 8vw, 40px);
   letter-spacing: -1px;
   line-height: 1.1;
 }

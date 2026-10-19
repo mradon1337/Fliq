@@ -69,6 +69,8 @@
 }
 
 .question {
+  /* Kontener dla rozmiaru słowa (cqi w .word) */
+  container-type: inline-size;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -89,16 +91,11 @@
 
 .word {
   font-weight: 900;
-  font-size: clamp(44px, 7vw, 72px);
+  /* Rozmiar z długości słowa (lib/fitText.ts) i szerokości karty */
+  font-size: clamp(22px, calc(150cqi / var(--chars, 6)), 72px);
   letter-spacing: -2px;
   line-height: 1;
   overflow-wrap: anywhere;
-}
-
-.long {
-  font-size: clamp(32px, 5vw, 48px);
-  letter-spacing: -1px;
-  overflow-wrap: break-word;
 }
 
 .word:focus {

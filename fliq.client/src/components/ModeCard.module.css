@@ -41,3 +41,20 @@
   font-weight: 700;
   opacity: var(--soft-opacity);
 }
+
+/* Telefon: kafle w poziomie (ikona obok tytułu) — trzy tryby mieszczą się bez długiego przewijania */
+@media (max-width: 640px) {
+  .mode {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    min-height: 0;
+    padding: 16px 18px;
+    border-radius: var(--radius-xl);
+  }
+
+  .title {
+    font-size: 20px;
+  }
+}

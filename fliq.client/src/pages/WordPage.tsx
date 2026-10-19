@@ -10,6 +10,7 @@ import { isMastered, isQueued, MASTERY_TARGET, missCount, wordStreak } from '@/l
 import { cefrLevel, findWord, partOfSpeechLabel, relatedWords, translationGroups } from '@/lib/words';
 import type { Word } from '@/types/models';
 import styles from './WordPage.module.css';
+import { fitText } from '@/lib/fitText';
 
 /** „2026-10-19” → „19.10.2026”. */
 function formatDay(day: string): string {
@@ -85,7 +86,7 @@ export function WordPage() {
           {cefrLevel(word)} · {partOfSpeechLabel(word)} · #{formatNumber(word.rank)} na liście częstości
         </span>
         <div className={styles.wordRow}>
-          <h1 className={styles.word} lang="en">
+          <h1 className={styles.word} style={fitText(word.en)} lang="en">
             {word.en}
           </h1>
           <SpeakButton text={word.en} label="Posłuchaj" />

@@ -38,6 +38,8 @@
 }
 
 .face {
+  /* Kontener dla rozmiaru słowa (cqi w .word) */
+  container-type: inline-size;
   position: absolute;
   inset: 0;
   border-radius: var(--radius-3xl);
@@ -64,8 +66,10 @@
 
 .word {
   font-weight: 900;
-  font-size: 60px;
+  /* Rozmiar z długości słowa (lib/fitText.ts) i szerokości karty */
+  font-size: clamp(22px, calc(150cqi / var(--chars, 6)), 60px);
   letter-spacing: -1.5px;
+  line-height: 1.1;
   overflow-wrap: anywhere;
 }
 
@@ -84,13 +88,9 @@
 
 .translation {
   font-weight: 900;
-  font-size: 50px;
-  overflow-wrap: anywhere;
-}
-
-.long {
-  font-size: 34px;
+  font-size: clamp(22px, calc(150cqi / var(--chars, 6)), 50px);
   line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .example {

@@ -1,28 +1,15 @@
 import { Link, NavLink } from 'react-router';
 import { AccountCard } from '@/components/AccountCard';
 import { StreakCard } from '@/components/StreakCard';
-import { Icon, Segmented, Toggle } from '@/components/ui';
-import { useDirection } from '@/direction/useDirection';
+import { Icon } from '@/components/ui';
 import { cx } from '@/lib/cx';
-import { canSpeak, type Accent } from '@/lib/speech';
-import { useAccent } from '@/speech/useAccent';
-import { useTheme } from '@/theme/useTheme';
 import tones from '@/styles/tones.module.css';
 import { navItems } from './navItems';
+import { Settings } from './Settings';
 import styles from './Sidebar.module.css';
 
-const accents: ReadonlyArray<{ value: Accent; label: string; name: string }> = [
-  { value: 'en-GB', label: 'UK', name: 'Brytyjska' },
-  { value: 'en-US', label: 'US', name: 'Amerykańska' },
-];
-
+/** Panel boczny na szerokim ekranie. Na telefonie zastępuje go MobileNav (górny pasek + zakładki na dole). */
 export function Sidebar() {
-  const { theme, setTheme } = useTheme();
-  const { direction, toggleDirection } = useDirection();
-  const [from, to] = direction === 'en-pl' ? ['EN', 'PL'] : ['PL', 'EN'];
-  const directionLabel = direction === 'en-pl' ? 'z angielskiego na polski' : 'z polskiego na angielski';
-  const { accent, accentAvailable, setAccent } = useAccent();
-
   return (
     <aside className={styles.aside}>
       <Link to="/" className={styles.logo} aria-label="Fliq — strona główna">
@@ -46,49 +33,7 @@ export function Sidebar() {
       </nav>
 
       <StreakCard />
-
-      <div className={styles.settingRow}>
-        <span className={styles.settingLabel}>
-          <Icon name="swap" />
-          Kierunek
-        </span>
-        <button
-          type="button"
-          onClick={toggleDirection}
-          aria-label={`Kierunek nauki: ${directionLabel}. Zmień kierunek`}
-          className={styles.direction}
-        >
-          {from}
-          <span className={styles.arrow} aria-hidden="true">
-            →
-          </span>
-          {to}
-        </button>
-      </div>
-
-      {canSpeak && (
-        <div className={styles.settingRow}>
-          <span className={styles.settingLabel} id="wymowa">
-            <Icon name="speaker" />
-            Wymowa
-          </span>
-          <Segmented options={accents} value={accent} onChange={setAccent} labelledBy="wymowa" />
-        </div>
-      )}
-      {canSpeak && !accentAvailable && (
-        <p className={styles.settingHint}>
-          Ta przeglądarka nie ma głosu {accent === 'en-GB' ? 'brytyjskiego' : 'amerykańskiego'} — czytam innym angielskim.
-        </p>
-      )}
-
-      <div className={styles.settingRow}>
-        <span className={styles.settingLabel}>
-          <Icon name="moon" />
-          Tryb ciemny
-        </span>
-        <Toggle label="Tryb ciemny" checked={theme === 'dark'} onChange={(on) => setTheme(on ? 'dark' : 'light')} />
-      </div>
-
+      <Settings />
       <AccountCard />
     </aside>
   );

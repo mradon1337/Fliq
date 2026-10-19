@@ -1,0 +1,238 @@
+/* Na szerokim ekranie jest panel boczny (Sidebar) — pasek i zakładki tylko do 900px */
+.topbar,
+.tabbar {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    padding-top: max(10px, env(safe-area-inset-top));
+    background: color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid color-mix(in srgb, var(--br) 60%, transparent);
+  }
+
+  .tabbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 5;
+    display: flex;
+    padding: 6px 6px max(6px, env(safe-area-inset-bottom));
+    background: var(--s1);
+    border-top: 1px solid var(--br);
+    transition: var(--theme-transition);
+  }
+
+  /* Z otwartą klawiaturą (pole tekstowe w fokusie) zakładki tylko zabierałyby miejsce */
+  :global(body:has(input[type='text']:focus, input[type='search']:focus, input:not([type]):focus)) .tabbar {
+    display: none;
+  }
+}
+
+.logo {
+  margin-right: auto;
+  font-weight: 900;
+  font-size: 26px;
+  letter-spacing: -1px;
+  color: var(--tx);
+  text-decoration: none;
+}
+
+.logo:hover {
+  color: var(--tx);
+}
+
+.logoDot {
+  color: var(--lilac);
+}
+
+.streak {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  background: var(--s2);
+  color: var(--mu);
+  font-weight: 900;
+  text-decoration: none;
+  /* Płomień bez serii — wyszarzony */
+  filter: grayscale(1);
+}
+
+.streakOn {
+  color: var(--tx);
+  filter: none;
+}
+
+.streak:hover {
+  color: var(--tx);
+}
+
+.direction {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.tab {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-height: 54px;
+  padding: 4px 2px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--mu);
+  font: 800 11px var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab:hover {
+  color: var(--tx);
+}
+
+.tabIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  transition: background .2s, color .2s;
+}
+
+.tabOn,
+.tabOn:hover {
+  color: var(--tx);
+}
+
+.tabOn .tabIcon {
+  background: var(--nav-on);
+  color: var(--nav-on-fg);
+}
+
+/* Arkusz „Więcej” wysuwany od dołu */
+.sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 88dvh;
+  margin: auto auto 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+  background: var(--s1);
+  color: var(--tx);
+  overscroll-behavior: contain;
+}
+
+.sheet[open] {
+  animation: sheetIn .25s ease-out;
+}
+
+.sheet::backdrop {
+  background: rgba(10, 6, 30, .5);
+}
+
+@keyframes sheetIn {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet[open] {
+    animation: none;
+  }
+}
+
+:global(body:has(dialog[open])) {
+  overflow: hidden;
+}
+
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 18px 18px max(18px, env(safe-area-inset-bottom));
+}
+
+.sheetHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sheetTitle {
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--s2);
+  color: var(--tx);
+  cursor: pointer;
+}
+
+.moreLinks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.moreLink {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 12px;
+  border-radius: var(--radius-md);
+  background: var(--s2);
+  color: var(--tx);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.moreLink:hover {
+  color: var(--tx);
+}
+
+.moreLinkOn,
+.moreLinkOn:hover {
+  background: var(--nav-on);
+  color: var(--nav-on-fg);
+}
+
+.dot {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

@@ -15,6 +15,7 @@
 .left {
   color: var(--mu);
   font-size: 18px;
+  white-space: nowrap;
 }
 
 .ratings {

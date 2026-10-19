@@ -2,6 +2,7 @@ import { Suspense } from 'react';
 import { Outlet, ScrollRestoration } from 'react-router';
 import { cx } from '@/lib/cx';
 import anim from '@/styles/animations.module.css';
+import { MobileNav } from './MobileNav';
 import { Sidebar } from './Sidebar';
 import styles from './AppLayout.module.css';
 
@@ -13,6 +14,7 @@ export function AppLayout() {
       </a>
       <div className={cx(styles.blob, styles.blob1, anim.float)} aria-hidden="true" />
       <div className={cx(styles.blob, styles.blob2, anim.float)} style={{ animationDelay: '-5s' }} aria-hidden="true" />
+      <MobileNav />
       <div className={styles.shell}>
         <Sidebar />
         <main id="tresc" tabIndex={-1} className={styles.main}>
