@@ -1,5 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
+import { AccountProvider } from '@/account/AccountProvider';
 import { DirectionProvider } from '@/direction/DirectionProvider';
 import { AppLayout } from '@/layout/AppLayout';
 import { DeckPage } from '@/pages/DeckPage';
@@ -43,7 +44,9 @@ export function App() {
       <DirectionProvider>
         <AccentProvider>
           <ProgressProvider>
-            <RouterProvider router={router} />
+            <AccountProvider>
+              <RouterProvider router={router} />
+            </AccountProvider>
           </ProgressProvider>
         </AccentProvider>
       </DirectionProvider>

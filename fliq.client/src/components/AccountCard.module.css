@@ -1,0 +1,107 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-top: 1px solid var(--br);
+  padding-top: 12px;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.avatar {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lilac);
+  color: var(--ink);
+  font-weight: 900;
+  object-fit: cover;
+}
+
+.identity {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  font-weight: 800;
+  font-size: 15px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email {
+  font-size: 12px;
+  color: var(--mu);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.where {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mu);
+}
+
+/* Różowe tło jak panel błędnej odpowiedzi w quizie */
+.error {
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--pink);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* Biały przycisk z wielokolorowym „G” — wygląd zgodny z wytycznymi Google */
+.google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid #747775;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: #1F1F1F;
+  font: 700 14px var(--font);
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.google:hover {
+  background: #F2F2F2;
+}
+
+.google:disabled {
+  opacity: .6;
+  cursor: progress;
+}
+
+.signOut {
+  align-self: flex-start;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--mu);
+  font: 800 13px var(--font);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.signOut:hover {
+  color: var(--tx);
+}

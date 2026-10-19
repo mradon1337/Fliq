@@ -1,4 +1,5 @@
 import { Link, NavLink } from 'react-router';
+import { AccountCard } from '@/components/AccountCard';
 import { StreakCard } from '@/components/StreakCard';
 import { Icon, Toggle } from '@/components/ui';
 import { useDirection } from '@/direction/useDirection';
@@ -100,6 +101,8 @@ export function Sidebar() {
         </span>
         <Toggle label="Tryb ciemny" checked={theme === 'dark'} onChange={(on) => setTheme(on ? 'dark' : 'light')} />
       </div>
+
+      <AccountCard />
     </aside>
   );
 }

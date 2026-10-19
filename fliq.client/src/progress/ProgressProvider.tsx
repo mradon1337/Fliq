@@ -1,28 +1,21 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { emptyProgress, enqueueWord, recordAnswer, recordMiss, recordPractice, type WordProgress } from '@/lib/mastery';
+import {
+  emptyProgress,
+  enqueueWord,
+  mergeProgress,
+  recordAnswer,
+  recordMiss,
+  recordPractice,
+  type WordProgress,
+} from '@/lib/mastery';
 import { LEGACY_PROGRESS_STORAGE_KEY, PROGRESS_STORAGE_KEY, ProgressContext } from './progressContext';
-
-function isRecordOf<T>(value: unknown, isItem: (item: unknown) => item is T): value is Record<string, T> {
-  return typeof value === 'object' && value !== null && Object.values(value).every(isItem);
-}
-
-const isNumber = (v: unknown): v is number => typeof v === 'number';
-const isString = (v: unknown): v is string => typeof v === 'string';
+import { parseProgress } from './progressFormat';
 
 function readStoredProgress(): WordProgress {
   try {
     localStorage.removeItem(LEGACY_PROGRESS_STORAGE_KEY);
     const raw = localStorage.getItem(PROGRESS_STORAGE_KEY);
-    if (!raw) return emptyProgress;
-    const parsed: unknown = JSON.parse(raw);
-    if (typeof parsed === 'object' && parsed !== null && 'streaks' in parsed && 'mastered' in parsed) {
-      const { streaks, mastered } = parsed;
-      // Kolejka, aktywność i pomyłki doszły później — starsze wpisy ich nie mają
-      const queued = 'queued' in parsed && Array.isArray(parsed.queued) ? parsed.queued.filter(isString) : [];
-      const activity = 'activity' in parsed && isRecordOf(parsed.activity, isNumber) ? parsed.activity : {};
-      const misses = 'misses' in parsed && isRecordOf(parsed.misses, isNumber) ? parsed.misses : {};
-      if (isRecordOf(streaks, isNumber) && isRecordOf(mastered, isString)) return { streaks, mastered, queued, activity, misses };
-    }
+    if (raw) return parseProgress(JSON.parse(raw)) ?? emptyProgress;
   } catch {
     // Uszkodzony wpis albo brak dostępu do localStorage — zaczynamy od zera.
   }
@@ -60,7 +53,16 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((p) => enqueueWord(p, wordId));
   }, []);
 
-  const value = useMemo(() => ({ progress, record, practice, miss, enqueue }), [progress, record, practice, miss, enqueue]);
+  const merge = useCallback((other: WordProgress) => {
+    setProgress((p) => mergeProgress(p, other));
+  }, []);
+
+  const replace = useCallback((next: WordProgress) => setProgress(next), []);
+
+  const value = useMemo(
+    () => ({ progress, record, practice, miss, enqueue, merge, replace }),
+    [progress, record, practice, miss, enqueue, merge, replace],
+  );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;
 }

@@ -75,6 +75,34 @@ export function recordAnswer(progress: WordProgress, wordId: string, correct: bo
   return { ...practiced, streaks: { ...streaks, [wordId]: next } };
 }
 
+function mergeRecords<T>(a: Readonly<Record<string, T>>, b: Readonly<Record<string, T>>, pick: (x: T, y: T) => T): Record<string, T> {
+  const result: Record<string, T> = { ...a };
+  for (const [key, value] of Object.entries(b)) {
+    const mine = result[key];
+    result[key] = mine === undefined ? value : pick(mine, value);
+  }
+  return result;
+}
+
+/**
+ * Łączy dwa zapisy postępu (np. z tej przeglądarki i z konta Google) tak, żeby nic nie przepadło:
+ * zaliczone słowa się sumują (z wcześniejszą datą), a liczniki biorą wyższą wartość. Sumować ich nie można —
+ * te same odpowiedzi mogły już być w obu zapisach po poprzedniej synchronizacji.
+ */
+export function mergeProgress(a: WordProgress, b: WordProgress): WordProgress {
+  const mastered = mergeRecords(a.mastered, b.mastered, (x, y) => (x < y ? x : y));
+  const streaks = Object.fromEntries(
+    Object.entries(mergeRecords(a.streaks, b.streaks, Math.max)).filter(([id]) => mastered[id] === undefined),
+  );
+  return {
+    streaks,
+    mastered,
+    queued: [...new Set([...a.queued, ...b.queued])].filter((id) => mastered[id] === undefined),
+    activity: mergeRecords(a.activity, b.activity, Math.max),
+    misses: mergeRecords(a.misses, b.misses, Math.max),
+  };
+}
+
 export function isQueued(progress: WordProgress, wordId: string): boolean {
   return progress.queued.includes(wordId);
 }
