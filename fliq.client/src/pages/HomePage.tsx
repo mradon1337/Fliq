@@ -1,3 +1,5 @@
+import { useState } from 'react';
+import { GoalPicker } from '@/components/GoalPicker';
 import { LeagueRow } from '@/components/LeagueRow';
 import { ModeCard } from '@/components/ModeCard';
 import { Button, Card, ProgressBar, ProgressRing, type IconName } from '@/components/ui';
@@ -6,7 +8,8 @@ import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
 import { formatNumber, formatPercent, plural } from '@/lib/format';
-import { isMastered, masteredOn, nextToLearn, todayKey } from '@/lib/mastery';
+import { goalStatus } from '@/lib/goal';
+import { isMastered, nextToLearn } from '@/lib/mastery';
 import { cefrLevel, learnableWords } from '@/lib/words';
 import type { ThemedTone } from '@/types/models';
 import anim from '@/styles/animations.module.css';
@@ -40,9 +43,8 @@ export function HomePage() {
   const current = nextToLearn(learnable, progress);
   const level = current ? cefrLevel(current) : 'C1';
 
-  const goalTarget = userStats.dailyGoalTarget;
-  const doneToday = masteredOn(progress, todayKey());
-  const wordsToGoal = Math.max(goalTarget - doneToday, 0);
+  const goal = goalStatus(progress);
+  const [choosingGoal, setChoosingGoal] = useState(false);
   const wordsLeft = totalWords - learnedWords;
 
   return (
@@ -53,9 +55,7 @@ export function HomePage() {
         <div className={styles.greeting}>
           <span className={styles.hello}>Hej, gotowy na rundę?</span>
           <h1 className={styles.title}>
-            {wordsToGoal > 0
-              ? `Dziś ${wordsToGoal} ${plural(wordsToGoal, 'słówko', 'słówka', 'słówek')} do celu`
-              : 'Cel dnia zrobiony!'}
+            {goal.reached ? 'Cel dnia zrobiony!' : `Dziś ${goal.left} ${plural(goal.left, 'słówko', 'słówka', 'słówek')} do celu`}
           </h1>
         </div>
         <Button to="/quiz">Szybka runda</Button>
@@ -80,15 +80,29 @@ export function HomePage() {
         </Card>
 
         <Card as="section" tone="p1" enter="rise" delay={0.1} className={styles.goal} aria-labelledby="cel-dnia">
-          <h2 id="cel-dnia" className={styles.cardTitle}>
-            Cel dnia
-          </h2>
+          <div className={styles.goalHeader}>
+            <h2 id="cel-dnia" className={styles.cardTitle}>
+              Cel dnia
+            </h2>
+            <button
+              type="button"
+              className={styles.goalChange}
+              aria-expanded={choosingGoal}
+              aria-controls="wybor-celu"
+              onClick={() => setChoosingGoal((open) => !open)}
+            >
+              {choosingGoal ? 'Gotowe' : 'Zmień'}
+            </button>
+          </div>
           <span className={styles.goalValue}>
-            {doneToday}
-            <span className={styles.goalTarget}> / {goalTarget}</span>
+            {goal.done}
+            <span className={styles.goalTarget}>
+              {' '}
+              / {goal.target} {plural(goal.target, 'słowo', 'słowa', 'słów')}
+            </span>
           </span>
           <ProgressBar
-            value={Math.min(doneToday / goalTarget, 1)}
+            value={goal.fraction}
             height={14}
             trackColor="var(--ink-15)"
             fillColor="var(--on-p)"
@@ -107,6 +121,16 @@ export function HomePage() {
           </ol>
         </Card>
       </div>
+
+      {choosingGoal && (
+        <Card as="section" enter="rise" id="wybor-celu" className={styles.goalPicker} aria-labelledby="wybor-celu-tytul">
+          <h2 id="wybor-celu-tytul" className={styles.cardTitle}>
+            Ile słów chcesz zaliczać dziennie?
+          </h2>
+          <p className={styles.muted}>Słowo zaliczasz, trafiając je 3 razy z rzędu. Cel możesz zmienić w każdej chwili.</p>
+          <GoalPicker onPicked={() => setChoosingGoal(false)} />
+        </Card>
+      )}
 
       <h2 className={cx(styles.sectionTitle, anim.rise)} style={{ animationDelay: '.2s' }}>
         Wybierz tryb

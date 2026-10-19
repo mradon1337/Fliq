@@ -108,8 +108,6 @@ export interface LeagueEntry {
 }
 
 export interface UserStats {
-  /** Ile słów dziennie zaliczyć (zaliczone słowa liczy przeglądarka, zob. useWordProgress). */
-  dailyGoalTarget: number;
   reviewsDue: number;
   league: {
     name: string;

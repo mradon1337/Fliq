@@ -5,7 +5,6 @@ import type { LeagueEntry, UserStats } from '@/types/models';
    a zaliczone słowa i seria dni z localStorage (progress/ProgressProvider.tsx). */
 
 export const userStats: UserStats = {
-  dailyGoalTarget: 10,
   reviewsDue: 24,
   league: {
     name: 'Liga Ametystowa',

@@ -1,0 +1,64 @@
+.picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--br);
+  background: var(--s1);
+  color: var(--tx);
+  cursor: pointer;
+  transition: border-color .2s, background .2s, transform .15s;
+}
+
+.option:hover {
+  border-color: var(--acc);
+}
+
+.option:active {
+  transform: scale(.98);
+}
+
+.selected {
+  border-color: var(--acc);
+  background: var(--s2);
+}
+
+/* Natywne radio zostaje dla klawiatury i czytników ekranu, wizualnie zastępuje je cała karta */
+.input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.option:has(.input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.words {
+  font-weight: 900;
+  font-size: 18px;
+}
+
+.label {
+  font-weight: 800;
+  color: var(--acc);
+  font-size: 14px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--mu);
+}

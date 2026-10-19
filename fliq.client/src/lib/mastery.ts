@@ -8,6 +8,14 @@ export const MASTERY_TARGET = 3;
 /** Ile słów jest jednocześnie „w obiegu” quizu. */
 const ACTIVE_POOL_SIZE = 5;
 
+/** Cel dnia ustawiony przez użytkownika (lib/goal.ts). */
+export interface DailyGoal {
+  /** Ile słów zaliczyć dziennie. */
+  words: number;
+  /** Kiedy ustawiono (ISO) — przy łączeniu dwóch zapisów wygrywa nowszy cel. */
+  setAt: string;
+}
+
 export interface WordProgress {
   /** Dobre odpowiedzi z rzędu dla słów w trakcie nauki (brak wpisu = 0). */
   streaks: Readonly<Record<string, number>>;
@@ -19,6 +27,8 @@ export interface WordProgress {
   activity: Activity;
   /** Ile razy pomylono słowo (quiz, „Wpisz sam”) — z tego powstaje lista trudnych słów. */
   misses: Readonly<Record<string, number>>;
+  /** Brak = cel domyślny. */
+  goal?: DailyGoal;
 }
 
 export const emptyProgress: WordProgress = { streaks: {}, mastered: {}, queued: [], activity: {}, misses: {} };
@@ -75,6 +85,12 @@ export function recordAnswer(progress: WordProgress, wordId: string, correct: bo
   return { ...practiced, streaks: { ...streaks, [wordId]: next } };
 }
 
+/** Nowszy z dwóch celów dnia (albo ten, który w ogóle jest). */
+function newerGoal(a: DailyGoal | undefined, b: DailyGoal | undefined): DailyGoal | undefined {
+  if (!a || !b) return a ?? b;
+  return b.setAt > a.setAt ? b : a;
+}
+
 function mergeRecords<T>(a: Readonly<Record<string, T>>, b: Readonly<Record<string, T>>, pick: (x: T, y: T) => T): Record<string, T> {
   const result: Record<string, T> = { ...a };
   for (const [key, value] of Object.entries(b)) {
@@ -94,12 +110,15 @@ export function mergeProgress(a: WordProgress, b: WordProgress): WordProgress {
   const streaks = Object.fromEntries(
     Object.entries(mergeRecords(a.streaks, b.streaks, Math.max)).filter(([id]) => mastered[id] === undefined),
   );
+  const goal = newerGoal(a.goal, b.goal);
   return {
     streaks,
     mastered,
     queued: [...new Set([...a.queued, ...b.queued])].filter((id) => mastered[id] === undefined),
     activity: mergeRecords(a.activity, b.activity, Math.max),
     misses: mergeRecords(a.misses, b.misses, Math.max),
+    // Bez pustego klucza — porównanie zapisów przez JSON (AccountProvider) ma widzieć ten sam kształt
+    ...(goal && { goal }),
   };
 }
 

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { quizConfig } from '@/data/mock';
 import { cx } from '@/lib/cx';
 import { plural } from '@/lib/format';
+import { goalStatus } from '@/lib/goal';
 import { todayKey } from '@/lib/mastery';
 import { correctOn, currentStreak, isActiveDay, STREAK_MIN_CORRECT } from '@/lib/streak';
 import { useWordProgress } from '@/progress/useWordProgress';
@@ -42,7 +43,8 @@ function unique(results: readonly RoundAnswer[]): RoundAnswer[] {
 
 /** Podsumowanie po rundzie quizu (makieta design/project/Result). */
 export function RoundSummary({ results, onAgain }: RoundSummaryProps) {
-  const { activity } = useWordProgress().progress;
+  const { progress } = useWordProgress();
+  const { activity } = progress;
   const titleRef = useRef<HTMLHeadingElement>(null);
 
   // Ekran podmienia quiz — przenieś fokus na wynik, żeby czytnik ekranu go odczytał
@@ -62,6 +64,11 @@ export function RoundSummary({ results, onAgain }: RoundSummaryProps) {
   const streakLine = isActiveDay(activity, today)
     ? `Dzień zaliczony — seria: ${streakDays} ${plural(streakDays, 'dzień', 'dni', 'dni')}`
     : `Do zaliczenia dnia brakuje ${left} ${plural(left, 'dobrej odpowiedzi', 'dobrych odpowiedzi', 'dobrych odpowiedzi')}`;
+
+  const goal = goalStatus(progress, today);
+  const goalLine = goal.reached
+    ? `Cel dnia zrobiony: ${goal.done} ${plural(goal.done, 'słowo', 'słowa', 'słów')} zaliczone dzisiaj`
+    : `Do celu dnia: jeszcze ${goal.left} ${plural(goal.left, 'słowo', 'słowa', 'słów')} (${goal.done}/${goal.target})`;
 
   const wordChips = (list: readonly RoundAnswer[]) => (
     <ul className={styles.chips}>
@@ -105,7 +112,11 @@ export function RoundSummary({ results, onAgain }: RoundSummaryProps) {
         </Card>
       </div>
 
-      <p className={cx(styles.streak, anim.rise)}>{streakLine}</p>
+      <p className={cx(styles.streak, anim.rise)}>
+        {goalLine}
+        <br />
+        {streakLine}
+      </p>
 
       {toRepeat.length > 0 && (
         <Card as="section" className={styles.section} aria-labelledby="do-powtorki">

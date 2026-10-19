@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { setDailyGoal } from '@/lib/goal';
 import {
   emptyProgress,
   enqueueWord,
@@ -53,6 +54,10 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((p) => enqueueWord(p, wordId));
   }, []);
 
+  const setGoal = useCallback((words: number) => {
+    setProgress((p) => setDailyGoal(p, words));
+  }, []);
+
   const merge = useCallback((other: WordProgress) => {
     setProgress((p) => mergeProgress(p, other));
   }, []);
@@ -60,8 +65,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
   const replace = useCallback((next: WordProgress) => setProgress(next), []);
 
   const value = useMemo(
-    () => ({ progress, record, practice, miss, enqueue, merge, replace }),
-    [progress, record, practice, miss, enqueue, merge, replace],
+    () => ({ progress, record, practice, miss, enqueue, setGoal, merge, replace }),
+    [progress, record, practice, miss, enqueue, setGoal, merge, replace],
   );
 
   return <ProgressContext.Provider value={value}>{children}</ProgressContext.Provider>;

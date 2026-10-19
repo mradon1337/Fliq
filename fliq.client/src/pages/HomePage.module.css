@@ -74,6 +74,35 @@
   gap: 14px;
 }
 
+.goalHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.goalChange {
+  border: 0;
+  background: var(--ink-15);
+  color: var(--on-p);
+  font: inherit;
+  font-weight: 800;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.goalChange:hover {
+  background: rgba(36, 27, 75, .25);
+}
+
+.goalPicker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
 .cardTitle {
   font-weight: 900;
   font-size: 18px;

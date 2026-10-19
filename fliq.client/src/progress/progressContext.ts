@@ -10,6 +10,8 @@ export interface ProgressContextValue {
   /** Pomyłka poza quizem (np. „Wpisz sam”) — słowo trafia na listę trudnych. */
   miss: (wordId: string) => void;
   enqueue: (wordId: string) => void;
+  /** Nowy cel dnia (ile słów zaliczyć dziennie). */
+  setGoal: (words: number) => void;
   /** Dołącza postęp z innego źródła (np. z konta Google) — bez gubienia niczego z obu stron. */
   merge: (other: WordProgress) => void;
   /** Podmienia cały postęp — po synchronizacji z kontem albo po wylogowaniu. */
