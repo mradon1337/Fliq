@@ -1,6 +1,6 @@
 import type { ReactNode, SVGProps } from 'react';
 
-export type IconName = 'home' | 'quiz' | 'type' | 'flip' | 'decks' | 'league' | 'search' | 'speaker' | 'moon' | 'swap' | 'flame';
+export type IconName = 'home' | 'quiz' | 'type' | 'flip' | 'decks' | 'league' | 'search' | 'target' | 'speaker' | 'moon' | 'swap' | 'flame';
 
 /* Ikony liniowe 24×24, kolor z currentColor. Płomień jest wypełniony kolorem z makiety. */
 const paths: Record<IconName, ReactNode> = {
@@ -49,6 +49,13 @@ const paths: Record<IconName, ReactNode> = {
     <>
       <circle cx="10.5" cy="10.5" r="6.5" />
       <path d="m15.5 15.5 5 5" />
+    </>
+  ),
+  target: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <path d="M12 12h.01" />
     </>
   ),
   speaker: (

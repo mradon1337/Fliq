@@ -11,7 +11,7 @@ import { useQuizRound } from '@/hooks/useQuizRound';
 import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
-import { deckWords, findDeck, type DeckDefinition } from '@/lib/decks';
+import { deckPage, deckWords, findDeck, type DeckDefinition } from '@/lib/decks';
 import { isMastered, MASTERY_TARGET, pickNextWord, wordStreak } from '@/lib/mastery';
 import { buildQuizQuestion, findWord, learnableWords } from '@/lib/words';
 import type { Direction, QuizQuestion, RoundAnswer } from '@/types/models';
@@ -62,12 +62,12 @@ function EmptyDeck({ deck }: { deck: DeckDefinition }) {
     <div className={styles.page}>
       <title>{`${deck.name} · Quiz · Fliq`}</title>
       <Card enter="cardIn" className={styles.empty}>
-        <h1 className={styles.emptyTitle}>Talia „{deck.name}” jest pusta</h1>
+        <h1 className={styles.emptyTitle}>„{deck.name}” — na razie pusto</h1>
         <p className={styles.emptyText}>{deck.description}</p>
         <div className={styles.emptyActions}>
           <Button to="/quiz">Zwykły quiz</Button>
-          <Button variant="outline" to="/talie">
-            Wszystkie talie
+          <Button variant="outline" to={deckPage(deck).to}>
+            {deckPage(deck).label}
           </Button>
         </div>
       </Card>
@@ -166,8 +166,8 @@ function QuizSession({ direction, deck, onFinish }: QuizSessionProps) {
       <title>{deck ? `${deck.name} · Quiz · Fliq` : 'Quiz · Fliq'}</title>
 
       {deck && (
-        <Link to="/quiz" className={styles.deck} aria-label={`Talia: ${deck.name}. Wyjdź z talii`}>
-          Talia: {deck.name}
+        <Link to="/quiz" className={styles.deck} aria-label={`Ćwiczysz: ${deck.name}. Wróć do zwykłego quizu`}>
+          Ćwiczysz: {deck.name}
           <span aria-hidden="true">✕</span>
         </Link>
       )}

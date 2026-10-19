@@ -5,6 +5,7 @@ import { AppLayout } from '@/layout/AppLayout';
 import { DeckPage } from '@/pages/DeckPage';
 import { DecksPage } from '@/pages/DecksPage';
 import { FlashcardsPage } from '@/pages/FlashcardsPage';
+import { HardWordsPage } from '@/pages/HardWordsPage';
 import { HomePage } from '@/pages/HomePage';
 import { LeaguePage } from '@/pages/LeaguePage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
       { path: 'fiszki', element: <FlashcardsPage /> },
       { path: 'slowka', element: <WordsPage /> },
       { path: 'slowka/:id', element: <WordPage /> },
+      { path: 'trudne', element: <HardWordsPage /> },
       { path: 'talie', element: <DecksPage /> },
       { path: 'talie/:id', element: <DeckPage /> },
       { path: 'liga', element: <LeaguePage /> },

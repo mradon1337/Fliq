@@ -11,11 +11,9 @@ interface DeckCardProps {
   deck: Deck;
   to: string;
   delay?: number;
-  /** Bez paska postępu — np. trudne słowa, z których zaliczone same wypadają. */
-  hideProgress?: boolean;
 }
 
-export function DeckCard({ deck, to, delay = 0, hideProgress = false }: DeckCardProps) {
+export function DeckCard({ deck, to, delay = 0 }: DeckCardProps) {
   return (
     <Link
       to={to}
@@ -29,12 +27,8 @@ export function DeckCard({ deck, to, delay = 0, hideProgress = false }: DeckCard
         </span>
       </span>
       <span className={styles.name}>{deck.name}</span>
-      {!hideProgress && (
-        <>
-          <ProgressBar value={deck.progress} height={8} trackColor="var(--ink-15)" fillColor="var(--ink)" />
-          <span className="sr-only">{formatPercent(deck.progress)} opanowane</span>
-        </>
-      )}
+      <ProgressBar value={deck.progress} height={8} trackColor="var(--ink-15)" fillColor="var(--ink)" />
+      <span className="sr-only">{formatPercent(deck.progress)} opanowane</span>
     </Link>
   );
 }

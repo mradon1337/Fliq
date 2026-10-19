@@ -29,17 +29,17 @@ function hardWords(words: readonly Word[], progress: WordProgress): readonly Wor
     .sort((a, b) => missCount(progress, b.id) - missCount(progress, a.id) || a.rank - b.rank);
 }
 
-export const HARD_WORDS_DECK_ID = 'trudne';
+/** Trudne słowa mają własną zakładkę (/trudne), ale do quizu i fiszek trafiają tak samo jak talie (?talia=trudne). */
+export const hardWordsDeck: DeckDefinition = {
+  id: 'trudne',
+  name: 'Trudne słowa',
+  levelLabel: 'Twoje',
+  description: 'Słowa z pomyłkami w quizie i „Wpisz sam”. Znikają z listy, gdy trafisz je 3 razy z rzędu.',
+  tone: 'peach',
+  pick: hardWords,
+};
 
 export const deckDefinitions: readonly DeckDefinition[] = [
-  {
-    id: HARD_WORDS_DECK_ID,
-    name: 'Trudne słowa',
-    levelLabel: 'Twoje',
-    description: 'Słowa z pomyłkami w quizie i „Wpisz sam”. Znikają z listy, gdy trafisz je 3 razy z rzędu.',
-    tone: 'peach',
-    pick: hardWords,
-  },
   { id: 'a2', name: 'Podstawy', levelLabel: 'A2', description: 'Najczęstsze słowa — pierwszy tysiąc z listy.', tone: 'butter', includes: (w) => w.level === 1 },
   { id: 'b1', name: 'Średni poziom', levelLabel: 'B1', description: 'Słowa z miejsc 1001–3000 na liście częstości.', tone: 'sky', includes: (w) => w.level === 2 },
   { id: 'b2', name: 'Wyższy średni', levelLabel: 'B2', description: 'Słowa z miejsc 3001–6000 na liście częstości.', tone: 'pink', includes: (w) => w.level === 3 },
@@ -58,7 +58,14 @@ export const deckDefinitions: readonly DeckDefinition[] = [
 ];
 
 export function findDeck(id: string | null | undefined): DeckDefinition | undefined {
-  return deckDefinitions.find((deck) => deck.id === id);
+  return id === hardWordsDeck.id ? hardWordsDeck : deckDefinitions.find((deck) => deck.id === id);
+}
+
+/** Strona z listą słów talii — tam prowadzą „Wróć” i przyciski z pustego quizu czy fiszek. */
+export function deckPage(deck: DeckDefinition): { to: string; label: string } {
+  return deck === hardWordsDeck
+    ? { to: '/trudne', label: 'Wróć do trudnych słów' }
+    : { to: `/talie/${deck.id}`, label: `Wróć do talii „${deck.name}”` };
 }
 
 const deckWordsCache = new WeakMap<readonly Word[], Map<string, readonly Word[]>>();

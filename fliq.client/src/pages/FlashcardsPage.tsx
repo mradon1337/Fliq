@@ -45,7 +45,7 @@ function FlashcardStart({ direction, deck }: { direction: Direction; deck: DeckD
       <div className={styles.page}>
         <title>Fiszki · Fliq</title>
         <Card enter="cardIn" className={styles.done}>
-          <h1 className={styles.doneTitle}>Talia „{deck?.name}” jest pusta</h1>
+          <h1 className={styles.doneTitle}>„{deck?.name}” — na razie pusto</h1>
           <p className={styles.doneText}>{deck?.description}</p>
           <Button to="/fiszki">Zwykłe fiszki</Button>
         </Card>
