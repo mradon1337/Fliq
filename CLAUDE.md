@@ -1,0 +1,27 @@
+# Fliq
+
+Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite 8 + TS, CSS Modules. `Fliq.Server`: ASP.NET Core 10.
+
+## Komendy
+- Po każdej zmianie (w `fliq.client`): `npx tsc -b && npx eslint .`; build: `npm run build`.
+- VS uruchamia Vite (:2360, proxy `/api` → serwer) i Fliq.Server (:7111). Nie zatrzymuj ich procesów.
+- Własne testy: Vite `DEV_SERVER_PORT=5199 npx vite --port 5199 --strictPort` w tle (+ `ASPNETCORE_HTTPS_PORT=7211`, gdy potrzebny serwer);
+  serwer: `dotnet build -o <katalog tymczasowy>` (VS blokuje `bin/`), potem `dotnet Fliq.Server.dll --urls https://localhost:7211`.
+  Po testach zabij swoje procesy po porcie.
+
+## Mapa
+- `src/data/words.csv` — słownik (źródło, edytowalny); wtyczka w `vite.config.ts` kompaktuje go przy imporcie `?compact`.
+  `src/data/categories.ts` — słowa kategorii talii.
+- `src/lib/` — logika bez Reacta: `words` (pytania, kolejność nauki), `mastery` (postęp, zaliczanie 3× z rzędu, `mergeProgress`),
+  `streak`, `decks`, `search`, `speech`, `accountApi` (`/api/auth`, `/api/progress`).
+- Konteksty: `theme/`, `direction/`, `speech/`, `progress/` (localStorage `fliq-progress-v2`), `account/` (logowanie + synchronizacja).
+  Wzorzec: `xContext.ts` + `XProvider.tsx` + `useX.ts`.
+- `Fliq.Server`: `Auth/GoogleLogin.cs` (ciasteczko + Google), `Controllers/AccountController` (`/api/auth`),
+  `ProgressController` (`/api/progress`), `Data/ProgressStore` (SQLite `fliq.db`). Klucze Google: user-secrets `Google:ClientId/ClientSecret`.
+
+## Zasady
+- Teksty, komentarze i commity po polsku; kod w stylu otoczenia (zmienne z `src/styles/theme.css`).
+- Commit po każdym zakończonym etapie, krótki opis po polsku. **Bez push bez zgody.**
+- Przy działającym Vite zmieniaj pliki narzędziami Edit/Write, nie `cat >` (Vite łapie pusty moduł → biała strona).
+- Weryfikacja: tsc + eslint, logika przez `vite.ssrLoadModule` w skrypcie Node, UI przez headless Chrome/Edge (CDP).
+  Wyniki testów wypisuj zwięźle; zrzuty ekranu tylko do oceny wyglądu.
