@@ -17,20 +17,21 @@ function formatTime(ms: number): string {
   return new Date(ms).toLocaleTimeString('pl-PL', { hour: '2-digit', minute: '2-digit' });
 }
 
-/** Gdzie jest zapisywany postęp: w tej przeglądarce albo na koncie Google. Bez Client ID karta się nie pokazuje. */
+/** Gdzie jest zapisywany postęp: w tej przeglądarce albo na koncie Google. Bez konfiguracji na serwerze karta się nie pokazuje. */
 export function AccountCard() {
-  const { enabled, status, user, saving, lastSavedAt, error, signIn, signOut } = useAccount();
+  const { enabled, status, user, saving, lastSavedAt, error, signIn, signOut, retry } = useAccount();
   if (!enabled) return null;
 
+  // Przy starcie aplikacja sama sprawdza sesję — bez zapamiętanego konta wygląda to jak zwykły stan „niezalogowany”
   const signedIn = user !== null && status !== 'signed-out';
   const where =
     status === 'connected'
       ? saving
         ? 'Zapisuję na koncie Google…'
         : `Postęp na koncie Google${lastSavedAt ? ` · zapisano ${formatTime(lastSavedAt)}` : ''}`
-      : status === 'reconnect'
-        ? 'Sesja Google wygasła — postęp czeka w przeglądarce.'
-        : status === 'connecting'
+      : status === 'unavailable'
+        ? 'Konto chwilowo niedostępne — postęp czeka w przeglądarce.'
+        : status === 'connecting' && signedIn
           ? 'Łączę z kontem Google…'
           : 'Postęp zapisywany w tej przeglądarce.';
 
@@ -62,21 +63,22 @@ export function AccountCard() {
       )}
 
       {!signedIn && (
-        <button type="button" className={styles.google} onClick={signIn} disabled={status === 'connecting'}>
+        <button type="button" className={styles.google} onClick={signIn}>
           <GoogleLogo />
           Zaloguj przez Google
         </button>
       )}
-      {status === 'reconnect' && (
-        <button type="button" className={styles.google} onClick={signIn}>
-          <GoogleLogo />
-          Połącz ponownie
-        </button>
-      )}
       {signedIn && (
-        <button type="button" className={styles.signOut} onClick={signOut} disabled={status === 'connecting'}>
-          Wyloguj
-        </button>
+        <span className={styles.links}>
+          {status === 'unavailable' && (
+            <button type="button" className={styles.link} onClick={retry}>
+              Spróbuj teraz
+            </button>
+          )}
+          <button type="button" className={styles.link} onClick={signOut} disabled={status === 'connecting'}>
+            Wyloguj
+          </button>
+        </span>
       )}
     </section>
   );

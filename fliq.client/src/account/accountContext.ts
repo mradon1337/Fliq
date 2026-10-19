@@ -3,14 +3,14 @@ import type { GoogleUser } from '@/lib/googleAuth';
 
 /**
  * - `signed-out` — postęp tylko w tej przeglądarce,
- * - `connecting` — trwa logowanie albo pierwsza synchronizacja,
+ * - `connecting` — sprawdzanie sesji albo synchronizacja z kontem,
  * - `connected` — postęp zapisuje się na koncie Google,
- * - `reconnect` — konto zapamiętane, ale sesja Google wygasła; postęp czeka w przeglądarce.
+ * - `unavailable` — sesja jest, ale serwer albo Google chwilowo nie odpowiadają; postęp czeka w przeglądarce.
  */
-export type AccountStatus = 'signed-out' | 'connecting' | 'connected' | 'reconnect';
+export type AccountStatus = 'signed-out' | 'connecting' | 'connected' | 'unavailable';
 
 export interface AccountContextValue {
-  /** `false`, gdy brak Client ID — logowanie jest wtedy ukryte. */
+  /** `false`, gdy serwer nie ma skonfigurowanego logowania — przycisk jest wtedy ukryty. */
   enabled: boolean;
   status: AccountStatus;
   user: GoogleUser | null;
@@ -18,12 +18,14 @@ export interface AccountContextValue {
   /** Kiedy ostatnio zapisano postęp na koncie (ms). */
   lastSavedAt: number | null;
   error: string | null;
-  /** Logowanie i ponowne łączenie — wywoływać z kliknięcia (okno Google). */
+  /** Przejście do logowania Google (cała strona wraca tu po zalogowaniu). */
   signIn: () => void;
   signOut: () => void;
+  /** Ponowna próba połączenia, gdy konto było chwilowo niedostępne. */
+  retry: () => void;
 }
 
 export const AccountContext = createContext<AccountContextValue | null>(null);
 
-/** Zapamiętane konto (imię, e-mail, zdjęcie) — żeby po odświeżeniu wiedzieć, z kim się połączyć. */
+/** Ostatnio połączone konto (imię, e-mail, zdjęcie) — do wyświetlenia w trakcie łączenia i do rozpoznania zmiany konta. */
 export const ACCOUNT_STORAGE_KEY = 'fliq-account';

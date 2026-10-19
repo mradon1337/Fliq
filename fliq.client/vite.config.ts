@@ -90,6 +90,12 @@ export default defineConfig({
             '^/weatherforecast': {
                 target,
                 secure: false
+            },
+            // Logowanie przez Google (Fliq.Server/Controllers/AuthController.cs) — ten sam adres co aplikacja,
+            // więc ciasteczko sesji jest „własne” (SameSite=Strict) i działa przekierowanie z Google
+            '^/api': {
+                target,
+                secure: false
             }
         },
         port: parseInt(env.DEV_SERVER_PORT || '2360'),
