@@ -65,32 +65,6 @@
   font-weight: 700;
 }
 
-/* Biały przycisk z wielokolorowym „G” — wygląd zgodny z wytycznymi Google */
-.google {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  min-height: 40px;
-  padding: 0 14px;
-  border: 1px solid #747775;
-  border-radius: var(--radius-pill);
-  background: #FFFFFF;
-  color: #1F1F1F;
-  font: 700 14px var(--font);
-  cursor: pointer;
-  transition: background .2s;
-}
-
-.google:hover {
-  background: #F2F2F2;
-}
-
-.google:disabled {
-  opacity: .6;
-  cursor: progress;
-}
-
 .links {
   display: flex;
   gap: 14px;

@@ -361,3 +361,7 @@ MigrationBackup/
 
 # Fody - auto-generated XML schema
 FodyWeavers.xsd
+# Fliq: baza SQLite z kontami i postępem (Fliq.Server/fliq.db)
+*.db
+*.db-shm
+*.db-wal

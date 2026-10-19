@@ -1,0 +1,27 @@
+/* Biały przycisk z kolorowym „G” — wygląd z wytycznych Google, niezależny od motywu aplikacji */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 24px;
+  border: 1px solid #747775;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  color: #1F1F1F;
+  font: 800 16px var(--font);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s;
+}
+
+.button:hover {
+  background: #F2F2F2;
+  color: #1F1F1F;
+}
+
+.button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}

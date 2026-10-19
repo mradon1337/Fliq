@@ -1,4 +1,5 @@
 using Fliq.Server.Auth;
+using Fliq.Server.Data;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -8,10 +9,9 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-// Logowanie przez Google (Controllers/AuthController.cs): klucze szyfrujące ciasteczka sesji i klient HTTP do Google
-builder.Services.Configure<GoogleAuthOptions>(builder.Configuration.GetSection(GoogleAuthOptions.Section));
-builder.Services.AddDataProtection();
-builder.Services.AddHttpClient();
+// Konta i postęp w SQLite (Data/ProgressStore.cs), logowanie przez Google z ciasteczkiem sesji (Auth/GoogleLogin.cs)
+builder.Services.AddSingleton<ProgressStore>();
+builder.Services.AddFliqAuthentication(builder.Configuration);
 
 var app = builder.Build();
 
@@ -26,6 +26,7 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();

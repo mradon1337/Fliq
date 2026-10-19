@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
-  fetchAccessToken,
-  fetchGoogleUser,
-  isGoogleLoginEnabled,
-  logoutGoogle,
-  startGoogleLogin,
+  fetchCurrentUser,
+  isLoginEnabled,
+  loadServerProgress,
+  logout,
+  saveServerProgress,
   takeLoginResult,
-  type GoogleToken,
-  type GoogleUser,
+  UnauthorizedError,
+  type AccountUser,
   type LoginResult,
-} from '@/lib/googleAuth';
-import { DriveUnauthorizedError, findProgressFile, readProgressFile, writeProgressFile } from '@/lib/googleDrive';
+} from '@/lib/accountApi';
 import { emptyProgress, mergeProgress, type WordProgress } from '@/lib/mastery';
 import { parseProgress } from '@/progress/progressFormat';
 import { useWordProgress } from '@/progress/useWordProgress';
@@ -20,18 +19,15 @@ import { ACCOUNT_STORAGE_KEY, AccountContext, type AccountStatus } from './accou
 const SAVE_DELAY_MS = 2000;
 /** Po błędzie sieci zapis i łączenie ponawiamy same, bez klikania. */
 const RETRY_DELAY_MS = 30_000;
-/** Token odświeżamy chwilę przed końcem ważności, żeby nie trafić na odmowę w trakcie zapisu. */
-const TOKEN_MARGIN_MS = 60_000;
 
 const LOGIN_MESSAGES: Record<Exclude<LoginResult, 'ok'>, string> = {
   anulowano: 'Logowanie anulowane — postęp dalej jest w tej przeglądarce.',
   blad: 'Nie udało się zalogować przez Google. Spróbuj ponownie.',
-  'brak-dysku': 'Bez zgody na dostęp do Dysku Google nie zapiszę postępu na koncie. Zaloguj się ponownie i zaznacz tę zgodę.',
 };
 
-const SESSION_ENDED = 'Sesja Google wygasła — zaloguj się ponownie. Postęp jest w tej przeglądarce.';
+const SESSION_ENDED = 'Sesja wygasła — zaloguj się ponownie. Postęp jest w tej przeglądarce.';
 
-function readStoredUser(): GoogleUser | null {
+function readStoredUser(): AccountUser | null {
   try {
     const raw = localStorage.getItem(ACCOUNT_STORAGE_KEY);
     const user: unknown = raw ? JSON.parse(raw) : null;
@@ -46,7 +42,7 @@ function readStoredUser(): GoogleUser | null {
   return null;
 }
 
-function storeUser(user: GoogleUser | null) {
+function storeUser(user: AccountUser | null) {
   try {
     if (user) localStorage.setItem(ACCOUNT_STORAGE_KEY, JSON.stringify(user));
     else localStorage.removeItem(ACCOUNT_STORAGE_KEY);
@@ -56,22 +52,20 @@ function storeUser(user: GoogleUser | null) {
 }
 
 /**
- * Logowanie przez Google i zapis postępu na koncie (Dysk Google). Bez logowania postęp jest tylko w przeglądarce.
+ * Konto (logowanie przez Google) i zapis postępu na serwerze. Bez logowania postęp jest tylko w przeglądarce.
  * Sesję trzyma Fliq.Server w ciasteczku, więc po odświeżeniu czy na drugi dzień konto łączy się samo.
  */
 export function AccountProvider({ children }: { children: ReactNode }) {
   const { progress, replace } = useWordProgress();
   const [enabled, setEnabled] = useState(false);
   const [status, setStatus] = useState<AccountStatus>('signed-out');
-  const [user, setUser] = useState<GoogleUser | null>(null);
+  const [user, setUser] = useState<AccountUser | null>(null);
   const [saving, setSaving] = useState(false);
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   /** Kiedy ponowić nieudany zapis (ms) — 0 = bez czekania. */
   const [retryAt, setRetryAt] = useState(0);
 
-  const tokenRef = useRef<GoogleToken | null>(null);
-  const fileIdRef = useRef<string | undefined>(undefined);
   /** Ostatnio zapisany na koncie stan — porównanie referencji mówi, czy są niezapisane zmiany. */
   const savedRef = useRef<WordProgress | null>(null);
   const progressRef = useRef(progress);
@@ -80,34 +74,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     progressRef.current = progress;
   }, [progress]);
 
-  const getToken = useCallback(async (): Promise<string | null> => {
-    const current = tokenRef.current;
-    if (current && current.expiresAt - TOKEN_MARGIN_MS > Date.now()) return current.accessToken;
-    tokenRef.current = await fetchAccessToken();
-    return tokenRef.current?.accessToken ?? null;
-  }, []);
-
-  /** Operacja na Dysku z tokenem; odrzucony token odświeża raz i ponawia. `null` = nie ma już sesji. */
-  const withDrive = useCallback(
-    async <T,>(run: (accessToken: string) => Promise<T>): Promise<T | null> => {
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const token = await getToken();
-        if (!token) return null;
-        try {
-          return await run(token);
-        } catch (cause) {
-          if (!(cause instanceof DriveUnauthorizedError) || attempt > 0) throw cause;
-          tokenRef.current = null;
-        }
-      }
-      return null;
-    },
-    [getToken],
-  );
-
   const endSession = useCallback((message: string | null) => {
-    tokenRef.current = null;
-    fileIdRef.current = undefined;
     savedRef.current = null;
     setUser(null);
     setStatus('signed-out');
@@ -121,67 +88,65 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     setUser(remembered);
     setStatus('connecting');
     try {
-      const synced = await withDrive(async (accessToken) => {
-        const profile = await fetchGoogleUser(accessToken);
-        const fileId = await findProgressFile(accessToken);
-        const remote = fileId ? parseProgress(await readProgressFile(accessToken, fileId)) : null;
-        // Inne konto niż ostatnio: postęp w przeglądarce należy do poprzedniego — nie mieszamy go z nowym
-        const local = remembered && remembered.id !== profile.id ? emptyProgress : progressRef.current;
-        const merged = remote ? mergeProgress(local, remote) : local;
-        // Zwykłe otwarcie strony bez nowych postępów nie musi nic zapisywać na Dysku
-        const unchanged = fileId !== undefined && remote !== null && JSON.stringify(merged) === JSON.stringify(remote);
-        return { profile, merged, fileId: unchanged ? fileId : await writeProgressFile(accessToken, merged, fileId) };
-      });
-      if (!synced) {
+      const current = await fetchCurrentUser();
+      if (!current) {
         // Brak sesji: zwykły niezalogowany stan; komunikat tylko, jeśli konto było wcześniej połączone
         endSession(remembered ? SESSION_ENDED : null);
         return;
       }
-      fileIdRef.current = synced.fileId;
-      savedRef.current = synced.merged;
-      replace(synced.merged);
-      setUser(synced.profile);
-      storeUser(synced.profile);
+      const remote = parseProgress(await loadServerProgress());
+      // Inne konto niż ostatnio: postęp w przeglądarce należy do poprzedniego — nie mieszamy go z nowym
+      const local = remembered && remembered.id !== current.id ? emptyProgress : progressRef.current;
+      const merged = remote ? mergeProgress(local, remote) : local;
+      // Zwykłe otwarcie strony bez nowych postępów nie musi nic zapisywać
+      if (!remote || JSON.stringify(merged) !== JSON.stringify(remote)) await saveServerProgress(merged);
+      savedRef.current = merged;
+      replace(merged);
+      setUser(current);
+      storeUser(current);
       setLastSavedAt(Date.now());
       setError(null);
       setStatus('connected');
-    } catch {
+    } catch (cause) {
+      if (cause instanceof UnauthorizedError) {
+        endSession(SESSION_ENDED);
+        return;
+      }
       setStatus(remembered ? 'unavailable' : 'signed-out');
-      setError('Nie udało się połączyć z kontem Google — postęp zapisuje się w przeglądarce, spróbuję ponownie za chwilę.');
+      setError(remembered ? 'Serwer chwilowo nie odpowiada — postęp zapisuje się w przeglądarce, spróbuję ponownie za chwilę.' : null);
     }
-  }, [withDrive, endSession, replace]);
+  }, [endSession, replace]);
 
   const save = useCallback(
     async (snapshot: WordProgress) => {
       setSaving(true);
       try {
-        const fileId = await withDrive((accessToken) => writeProgressFile(accessToken, snapshot, fileIdRef.current));
-        if (fileId === null) {
-          endSession(SESSION_ENDED);
-          return;
-        }
-        fileIdRef.current = fileId;
+        await saveServerProgress(snapshot);
         savedRef.current = snapshot;
         setLastSavedAt(Date.now());
         setError(null);
         setRetryAt(0);
-      } catch {
-        setError('Nie udało się zapisać na koncie Google — spróbuję ponownie za chwilę.');
+      } catch (cause) {
+        if (cause instanceof UnauthorizedError) {
+          endSession(SESSION_ENDED);
+          return;
+        }
+        setError('Nie udało się zapisać na koncie — spróbuję ponownie za chwilę.');
         setRetryAt(Date.now() + RETRY_DELAY_MS);
       } finally {
         setSaving(false);
       }
     },
-    [withDrive, endSession],
+    [endSession],
   );
 
-  // Start: wynik powrotu z Google, czy logowanie jest włączone, a jeśli jest sesja — połącz bez klikania
+  // Start: wynik powrotu z logowania, czy logowanie jest włączone i — jeśli jest sesja — połączenie bez klikania
   useEffect(() => {
     if (startedRef.current) return;
     startedRef.current = true;
     const result = takeLoginResult();
     void (async () => {
-      if (!(await isGoogleLoginEnabled())) return;
+      if (!(await isLoginEnabled())) return;
       setEnabled(true);
       await connect();
       // Po connect(), bo udane połączenie czyści komunikaty
@@ -189,7 +154,7 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     })();
   }, [connect]);
 
-  // Konto chwilowo niedostępne: kolejna próba sama, po chwili
+  // Serwer chwilowo niedostępny: kolejna próba sama, po chwili
   useEffect(() => {
     if (status !== 'unavailable') return;
     const timer = setTimeout(() => void connect(), RETRY_DELAY_MS);
@@ -214,19 +179,17 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     return () => document.removeEventListener('visibilitychange', onHide);
   }, [status, save]);
 
-  const signIn = useCallback(() => startGoogleLogin(), []);
-
   const retry = useCallback(() => void connect(), [connect]);
 
   const signOut = useCallback(() => {
-    if (status === 'unavailable' && !window.confirm('Konto Google jest chwilowo niedostępne, więc ostatnie postępy mogą nie być na nim zapisane. Wylogować i wyczyścić tę przeglądarkę?')) {
+    if (status === 'unavailable' && !window.confirm('Serwer chwilowo nie odpowiada, więc ostatnie postępy mogą nie być zapisane na koncie. Wylogować i wyczyścić tę przeglądarkę?')) {
       return;
     }
     void (async () => {
       // Najpierw dopisz na konto to, co jeszcze czeka — po wylogowaniu przeglądarka zostanie wyczyszczona
       if (status === 'connected' && progressRef.current !== savedRef.current) await save(progressRef.current);
       try {
-        await logoutGoogle();
+        await logout();
       } catch {
         // Serwer niedostępny — ciasteczko wygaśnie samo; lokalnie i tak kończymy sesję
       }
@@ -238,8 +201,8 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }, [status, save, endSession, replace]);
 
   const value = useMemo(
-    () => ({ enabled, status, user, saving, lastSavedAt, error, signIn, signOut, retry }),
-    [enabled, status, user, saving, lastSavedAt, error, signIn, signOut, retry],
+    () => ({ enabled, status, user, saving, lastSavedAt, error, signOut, retry }),
+    [enabled, status, user, saving, lastSavedAt, error, signOut, retry],
   );
 
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;

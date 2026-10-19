@@ -91,8 +91,8 @@ export default defineConfig({
                 target,
                 secure: false
             },
-            // Logowanie przez Google (Fliq.Server/Controllers/AuthController.cs) — ten sam adres co aplikacja,
-            // więc ciasteczko sesji jest „własne” (SameSite=Strict) i działa przekierowanie z Google
+            // Konto i postęp (Fliq.Server: /api/auth, /api/progress) — ten sam adres co aplikacja,
+            // więc ciasteczko sesji jest „własne”, a Google wraca na /api/auth/google/callback przez to proxy
             '^/api': {
                 target,
                 secure: false
