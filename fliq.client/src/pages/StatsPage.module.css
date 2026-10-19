@@ -1,0 +1,166 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.title {
+  font-weight: 900;
+  font-size: 36px;
+  letter-spacing: -1px;
+}
+
+.empty {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-weight: 700;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tileLabel {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--mu);
+}
+
+.tileValue {
+  font-weight: 900;
+  font-size: 40px;
+  letter-spacing: -1px;
+  line-height: 1.1;
+}
+
+.tileNote {
+  font-size: 13px;
+  color: var(--mu);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Filtry w jednym rzędzie nad wykresem, którego dotyczą */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+}
+
+.sectionTitle {
+  font-weight: 900;
+  font-size: 22px;
+  margin-right: auto;
+}
+
+.chartCard {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  /* Miejsce nad słupkami na podpowiedź z wartością */
+  padding-top: 28px;
+}
+
+.chartSummary {
+  color: var(--mu);
+}
+
+.chartSummary b {
+  color: var(--tx);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panelTitle {
+  font-weight: 900;
+  font-size: 20px;
+}
+
+.muted {
+  color: var(--mu);
+}
+
+.levels {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.level {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  gap: 12px;
+}
+
+.levelName {
+  font-weight: 900;
+}
+
+.levelBar {
+  width: 100%;
+}
+
+.levelCount {
+  font-size: 13px;
+  color: var(--mu);
+  font-variant-numeric: tabular-nums;
+  min-width: 92px;
+  text-align: right;
+}
+
+.hard {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hardWord {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--s2);
+  color: var(--tx);
+  text-decoration: none;
+  transition: background .2s;
+}
+
+.hardWord:hover {
+  background: var(--br);
+}
+
+.hardCount {
+  flex: none;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--mu);
+}

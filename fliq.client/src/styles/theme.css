@@ -60,6 +60,9 @@
   --soft-opacity: .8;
   --focus: #6E55D8;
   --focus-ring: rgba(110, 85, 216, .18);
+  /* Słupki wykresów (sprawdzone walidatorem palety: pasmo jasności i kontrast ≥ 3:1 względem --s1) */
+  --chart-bar: #6E55D8;
+  --chart-grid: #E6E0FA;
 }
 
 :root[data-theme='dark'] {
@@ -91,4 +94,6 @@
   /* W makiecie focus zawsze #6E55D8 — na ciemnym tle ma za mały kontrast, więc jaśniejszy akcent */
   --focus: #B9A4FF;
   --focus-ring: rgba(185, 164, 255, .25);
+  --chart-bar: #8F74F0;
+  --chart-grid: #332B5A;
 }

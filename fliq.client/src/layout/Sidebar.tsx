@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router';
 import { AccountCard } from '@/components/AccountCard';
 import { StreakCard } from '@/components/StreakCard';
-import { Icon, Toggle } from '@/components/ui';
+import { Icon, Segmented, Toggle } from '@/components/ui';
 import { useDirection } from '@/direction/useDirection';
 import { cx } from '@/lib/cx';
 import { canSpeak, type Accent } from '@/lib/speech';
@@ -72,20 +72,7 @@ export function Sidebar() {
             <Icon name="speaker" />
             Wymowa
           </span>
-          <div role="group" aria-labelledby="wymowa" className={styles.segmented}>
-            {accents.map(({ value, label, name }) => (
-              <button
-                key={value}
-                type="button"
-                aria-pressed={accent === value}
-                aria-label={name}
-                onClick={() => setAccent(value)}
-                className={cx(styles.segment, accent === value && styles.segmentOn)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
+          <Segmented options={accents} value={accent} onChange={setAccent} labelledBy="wymowa" />
         </div>
       )}
       {canSpeak && !accentAvailable && (

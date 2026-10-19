@@ -128,37 +128,6 @@
   font-weight: 700;
 }
 
-.segmented {
-  flex: none;
-  display: inline-flex;
-  padding: 3px;
-  border: 2px solid var(--br);
-  border-radius: var(--radius-pill);
-  background: var(--s2);
-}
-
-.segment {
-  min-height: 30px;
-  padding: 0 12px;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  color: var(--mu);
-  font: 900 14px var(--font);
-  letter-spacing: .5px;
-  cursor: pointer;
-  transition: background .2s, color .2s;
-}
-
-.segment:hover {
-  color: var(--tx);
-}
-
-.segmentOn,
-.segmentOn:hover {
-  background: var(--nav-on);
-  color: var(--nav-on-fg);
-}
 
 /* Wąski ekran: nawigacja jako przewijany poziomo rząd, żeby panel nie zajmował całego widoku */
 @media (max-width: 640px) {

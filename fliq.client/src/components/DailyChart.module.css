@@ -1,0 +1,189 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  /* Miejsce na liczby osi po lewej */
+  --axis-width: 30px;
+}
+
+.plot {
+  position: relative;
+  height: 190px;
+  margin-left: var(--axis-width);
+  border-radius: var(--radius-sm);
+  outline-offset: 6px;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gridLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--chart-grid);
+}
+
+.tick {
+  position: absolute;
+  right: calc(100% + 8px);
+  top: -8px;
+  font-size: 12px;
+  color: var(--mu);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cel: ciągła cienka linia w kolorze tekstu pomocniczego — punkt odniesienia, nie dane */
+.goalLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--mu);
+  z-index: 1;
+}
+
+.goalLabel {
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--s1);
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--mu);
+}
+
+.bars,
+.axis {
+  display: flex;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  align-items: stretch;
+}
+
+.slot {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  cursor: default;
+}
+
+.bar {
+  position: relative;
+  width: 100%;
+  max-width: 24px;
+  min-height: 0;
+  background: var(--chart-bar);
+  /* Zaokrąglony tylko koniec z danymi, podstawa prosta */
+  border-radius: 4px 4px 0 0;
+  transition: filter .15s;
+}
+
+.active .bar {
+  filter: brightness(1.18);
+}
+
+.active {
+  background: color-mix(in srgb, var(--chart-bar) 10%, transparent);
+  border-radius: 6px 6px 0 0;
+}
+
+.peak {
+  position: absolute;
+  bottom: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 900;
+  color: var(--tx);
+  white-space: nowrap;
+}
+
+.tooltip {
+  position: absolute;
+  top: -12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--tx);
+  color: var(--bg);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tooltipValue {
+  font-size: 15px;
+}
+
+.tooltipDay {
+  opacity: .8;
+}
+
+.axis {
+  margin-left: var(--axis-width);
+}
+
+.axisLabel {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  color: var(--mu);
+  text-align: center;
+  white-space: nowrap;
+  overflow: visible;
+  display: flex;
+  justify-content: center;
+}
+
+.table {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.table summary {
+  cursor: pointer;
+  color: var(--acc);
+  font-weight: 800;
+  width: fit-content;
+}
+
+.table table {
+  margin-top: 10px;
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.table th,
+.table td {
+  padding: 6px 8px;
+  text-align: left;
+  border-bottom: 1px solid var(--br);
+}
+
+.table td {
+  text-align: right;
+}
+
+.table thead th:not(:first-child) {
+  text-align: right;
+}

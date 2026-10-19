@@ -12,6 +12,7 @@ import { LeaguePage } from '@/pages/LeaguePage';
 import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { QuizPage } from '@/pages/QuizPage';
+import { StatsPage } from '@/pages/StatsPage';
 import { TypePage } from '@/pages/TypePage';
 import { WordPage } from '@/pages/WordPage';
 import { WordsPage } from '@/pages/WordsPage';
@@ -33,6 +34,7 @@ const router = createBrowserRouter([
       { path: 'trudne', element: <HardWordsPage /> },
       { path: 'talie', element: <DecksPage /> },
       { path: 'talie/:id', element: <DeckPage /> },
+      { path: 'statystyki', element: <StatsPage /> },
       { path: 'liga', element: <LeaguePage /> },
       { path: 'logowanie', element: <LoginPage /> },
       { path: '*', element: <NotFoundPage /> },

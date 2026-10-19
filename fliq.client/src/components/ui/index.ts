@@ -6,4 +6,5 @@ export { LetterTile } from './LetterTile';
 export { OptionButton, type OptionState } from './OptionButton';
 export { ProgressBar } from './ProgressBar';
 export { ProgressRing } from './ProgressRing';
+export { Segmented } from './Segmented';
 export { Toggle } from './Toggle';

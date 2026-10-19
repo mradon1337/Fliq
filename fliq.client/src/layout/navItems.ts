@@ -16,5 +16,6 @@ export const navItems: readonly NavItem[] = [
   { to: '/slowka', label: 'Słówka', icon: 'search', tone: 'lilac' },
   { to: '/trudne', label: 'Trudne słowa', icon: 'target', tone: 'peach' },
   { to: '/talie', label: 'Talie', icon: 'decks', tone: 'mint' },
+  { to: '/statystyki', label: 'Statystyki', icon: 'chart', tone: 'sky' },
   { to: '/liga', label: 'Liga', icon: 'league', tone: 'peach' },
 ];
