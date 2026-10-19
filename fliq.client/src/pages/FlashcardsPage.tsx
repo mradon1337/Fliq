@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Button, Card, Flashcard } from '@/components/ui';
 import { userStats } from '@/data/mock';
@@ -6,6 +7,7 @@ import { useDirection } from '@/direction/useDirection';
 import { useFlashcardSession } from '@/hooks/useFlashcardSession';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
+import { deckWords, findDeck, type DeckDefinition } from '@/lib/decks';
 import { sample } from '@/lib/random';
 import { buildFlashcard, learnableWords } from '@/lib/words';
 import type { Direction, FlashcardGrade, Tone } from '@/types/models';
@@ -20,16 +22,21 @@ const grades: ReadonlyArray<{ grade: FlashcardGrade; label: string; tone: Tone }
 
 export function FlashcardsPage() {
   const { direction } = useDirection();
-  return <FlashcardSession key={direction} direction={direction} />;
+  // ?talia=… — fiszki tylko z jednej talii
+  const [params] = useSearchParams();
+  const deck = findDeck(params.get('talia'));
+  return <FlashcardSession key={`${direction}-${deck?.id ?? ''}`} direction={direction} deck={deck} />;
 }
 
-function FlashcardSession({ direction }: { direction: Direction }) {
+function FlashcardSession({ direction, deck }: { direction: Direction; deck: DeckDefinition | undefined }) {
   const words = useWords();
-  // Do czasu powtórek z API: losowa porcja słów ze słownika na sesję
+  // Do czasu powtórek z API: losowa porcja słów ze słownika (albo z talii) na sesję
   const [cards] = useState(() =>
-    sample(learnableWords(words), userStats.reviewsDue).map((word) => buildFlashcard(word, words, direction)),
+    sample(deck ? deckWords(deck, words) : learnableWords(words), userStats.reviewsDue).map((word) =>
+      buildFlashcard(word, words, direction),
+    ),
   );
-  const { card, index, left, flipped, flip, rate } = useFlashcardSession(cards, userStats.reviewsDue);
+  const { card, index, left, flipped, flip, rate } = useFlashcardSession(cards, cards.length);
   const cardRef = useRef<HTMLButtonElement>(null);
   const focusCardOnNext = useRef(false);
 
@@ -48,10 +55,10 @@ function FlashcardSession({ direction }: { direction: Direction }) {
 
   return (
     <div className={styles.page}>
-      <title>Fiszki · Fliq</title>
+      <title>{deck ? `${deck.name} · Fiszki · Fliq` : 'Fiszki · Fliq'}</title>
 
       <h1 className={styles.title}>
-        Powtórki na dziś <span className={styles.left}>· {left} zostało</span>
+        {deck ? `Fiszki: ${deck.name}` : 'Powtórki na dziś'} <span className={styles.left}>· {left} zostało</span>
       </h1>
 
       {left > 0 ? (

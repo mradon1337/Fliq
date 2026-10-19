@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { MasteryDots } from '@/components/MasteryDots';
 import { RoundSummary } from '@/components/RoundSummary';
@@ -10,6 +11,7 @@ import { useQuizRound } from '@/hooks/useQuizRound';
 import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
+import { deckWords, findDeck, type DeckDefinition } from '@/lib/decks';
 import { isMastered, MASTERY_TARGET, pickNextWord, wordStreak } from '@/lib/mastery';
 import { buildQuizQuestion, findWord, learnableWords } from '@/lib/words';
 import type { Direction, QuizQuestion, RoundAnswer } from '@/types/models';
@@ -22,6 +24,9 @@ function isTypingTarget(target: EventTarget | null): boolean {
 
 export function QuizPage() {
   const { direction } = useDirection();
+  // ?talia=… zawęża quiz do jednej talii
+  const [params] = useSearchParams();
+  const deck = findDeck(params.get('talia'));
   const [round, setRound] = useState(0);
   const [results, setResults] = useState<readonly RoundAnswer[] | null>(null);
 
@@ -36,28 +41,29 @@ export function QuizPage() {
       />
     );
   }
-  // Zmiana kierunku albo nowa runda = świeża sesja od pierwszego pytania
-  return <QuizSession key={`${direction}-${round}`} direction={direction} onFinish={setResults} />;
+  // Zmiana kierunku, talii albo nowa runda = świeża sesja od pierwszego pytania
+  return <QuizSession key={`${direction}-${deck?.id ?? ''}-${round}`} direction={direction} deck={deck} onFinish={setResults} />;
 }
 
 interface QuizSessionProps {
   direction: Direction;
+  deck: DeckDefinition | undefined;
   onFinish: (results: readonly RoundAnswer[]) => void;
 }
 
-function QuizSession({ direction, onFinish }: QuizSessionProps) {
+function QuizSession({ direction, deck, onFinish }: QuizSessionProps) {
   const words = useWords();
   const { progress: wordProgress, record } = useWordProgress();
   const [results, setResults] = useState<readonly RoundAnswer[]>([]);
 
   const nextQuestion = useCallback(
-    (previous: QuizQuestion | null) =>
-      buildQuizQuestion(
-        pickNextWord(learnableWords(words), wordProgress, previous?.id, (id) => findWord(words, id)),
-        words,
-        direction,
-      ),
-    [words, wordProgress, direction],
+    (previous: QuizQuestion | null) => {
+      // W talii tylko jej słowa; poza talią najpierw słowa dodane ręcznie z wyszukiwarki
+      const pool = deck ? deckWords(deck, words) : learnableWords(words);
+      const fromQueue = deck ? undefined : (id: string) => findWord(words, id);
+      return buildQuizQuestion(pickNextWord(pool, wordProgress, previous?.id, fromQueue), words, direction);
+    },
+    [words, wordProgress, direction, deck],
   );
   const onAnswer = useCallback(
     (q: QuizQuestion, correct: boolean) => {
@@ -125,7 +131,14 @@ function QuizSession({ direction, onFinish }: QuizSessionProps) {
 
   return (
     <div className={styles.page}>
-      <title>Quiz · Fliq</title>
+      <title>{deck ? `${deck.name} · Quiz · Fliq` : 'Quiz · Fliq'}</title>
+
+      {deck && (
+        <Link to="/quiz" className={styles.deck} aria-label={`Talia: ${deck.name}. Wyjdź z talii`}>
+          Talia: {deck.name}
+          <span aria-hidden="true">✕</span>
+        </Link>
+      )}
 
       <div className={styles.top}>
         <ProgressBar value={progress} label="Postęp rundy" className={styles.progress} />

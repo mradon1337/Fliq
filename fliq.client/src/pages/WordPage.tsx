@@ -1,6 +1,7 @@
 import { Link, useLocation, useParams } from 'react-router';
 import { MasteryDots } from '@/components/MasteryDots';
 import { SpeakButton } from '@/components/SpeakButton';
+import { readWordLinkState } from '@/lib/wordLink';
 import { Button, Card } from '@/components/ui';
 import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
@@ -10,15 +11,6 @@ import { cefrLevel, findWord, partOfSpeechLabel, relatedWords, translationGroups
 import type { Word } from '@/types/models';
 import styles from './WordPage.module.css';
 
-/** Wyszukiwarka przekazuje zapytanie w stanie nawigacji, żeby „Wróć” prowadziło do tych samych wyników. */
-interface WordLinkState {
-  q?: string;
-}
-
-function readState(state: unknown): WordLinkState {
-  return typeof state === 'object' && state !== null && 'q' in state && typeof state.q === 'string' ? { q: state.q } : {};
-}
-
 /** „2026-10-19” → „19.10.2026”. */
 function formatDay(day: string): string {
   return day.split('-').reverse().join('.');
@@ -27,15 +19,15 @@ function formatDay(day: string): string {
 export function WordPage() {
   const { id = '' } = useParams();
   const location = useLocation();
-  const linkState = readState(location.state);
+  // Wyszukiwarka i talie przekazują, dokąd wrócić — zostaje to samo przy przechodzeniu między słowami
+  const linkState = readWordLinkState(location.state);
   const words = useWords();
   const { progress, enqueue } = useWordProgress();
   const word = findWord(words, id);
 
-  const backTo = linkState.q ? `/slowka?q=${encodeURIComponent(linkState.q)}` : '/slowka';
   const backLink = (
-    <Link to={backTo} className={styles.back}>
-      ← {linkState.q ? 'Wróć do wyników' : 'Wszystkie słówka'}
+    <Link to={linkState?.backTo ?? '/slowka'} className={styles.back}>
+      ← {linkState?.backLabel ?? 'Wszystkie słówka'}
     </Link>
   );
 

@@ -2,6 +2,7 @@ import { createBrowserRouter } from 'react-router';
 import { RouterProvider } from 'react-router/dom';
 import { DirectionProvider } from '@/direction/DirectionProvider';
 import { AppLayout } from '@/layout/AppLayout';
+import { DeckPage } from '@/pages/DeckPage';
 import { DecksPage } from '@/pages/DecksPage';
 import { FlashcardsPage } from '@/pages/FlashcardsPage';
 import { HomePage } from '@/pages/HomePage';
@@ -27,6 +28,7 @@ const router = createBrowserRouter([
       { path: 'slowka', element: <WordsPage /> },
       { path: 'slowka/:id', element: <WordPage /> },
       { path: 'talie', element: <DecksPage /> },
+      { path: 'talie/:id', element: <DeckPage /> },
       { path: 'liga', element: <LeaguePage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

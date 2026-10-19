@@ -1,10 +1,16 @@
 import { DeckCard } from '@/components/DeckCard';
-import { decks } from '@/data/mock';
+import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
+import { deckDefinitions, deckSummary } from '@/lib/decks';
+import { useWordProgress } from '@/progress/useWordProgress';
 import anim from '@/styles/animations.module.css';
 import styles from './DecksPage.module.css';
 
 export function DecksPage() {
+  const words = useWords();
+  const { progress } = useWordProgress();
+  const decks = deckDefinitions.map((deck) => deckSummary(deck, words, progress));
+
   return (
     <div className={styles.page}>
       <title>Talie · Fliq</title>
@@ -13,7 +19,7 @@ export function DecksPage() {
       <ul className={styles.grid}>
         {decks.map((deck, i) => (
           <li key={deck.id} className={styles.item}>
-            <DeckCard deck={deck} to="/fiszki" delay={i * 0.05} />
+            <DeckCard deck={deck} to={`/talie/${deck.id}`} delay={i * 0.05} />
           </li>
         ))}
       </ul>

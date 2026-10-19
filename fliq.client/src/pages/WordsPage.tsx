@@ -1,12 +1,10 @@
 import { useDeferredValue, useId } from 'react';
-import { Link, useSearchParams } from 'react-router';
-import { useWordProgress } from '@/progress/useWordProgress';
+import { useSearchParams } from 'react-router';
+import { WordList } from '@/components/WordList';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
 import { formatNumber, plural } from '@/lib/format';
-import { isMastered } from '@/lib/mastery';
 import { searchWords } from '@/lib/search';
-import { cefrLevel, partOfSpeechLabel } from '@/lib/words';
 import anim from '@/styles/animations.module.css';
 import styles from './WordsPage.module.css';
 
@@ -14,7 +12,6 @@ const RESULT_LIMIT = 50;
 
 export function WordsPage() {
   const words = useWords();
-  const { progress } = useWordProgress();
   const inputId = useId();
 
   // Zapytanie w adresie (?q=…), żeby wynik przetrwał odświeżenie i dało się go podlinkować
@@ -61,36 +58,7 @@ export function WordsPage() {
       </p>
 
       {results.length > 0 && (
-        <ul className={styles.results}>
-          {results.map((word) => {
-            const others = word.plAll.slice(1);
-            return (
-              <li key={word.id}>
-                <Link to={`/slowka/${word.id}`} state={{ q: query }} className={styles.row}>
-                  <span className={styles.main}>
-                    <span className={styles.en} lang="en">
-                      {word.en}
-                    </span>
-                    <span className={styles.pl} lang="pl">
-                      {word.pl}
-                    </span>
-                    {others.length > 0 && (
-                      <span className={styles.others}>
-                        też: <span lang="pl">{others.join(', ')}</span>
-                      </span>
-                    )}
-                  </span>
-                  <span className={styles.meta}>
-                    {isMastered(progress, word.id) && <span className={styles.mastered}>zaliczone</span>}
-                    <span>
-                      {cefrLevel(word)} · {partOfSpeechLabel(word)}
-                    </span>
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
+        <WordList words={results} linkState={{ backTo: `/slowka?q=${encodeURIComponent(query)}`, backLabel: 'Wróć do wyników' }} />
       )}
     </div>
   );
