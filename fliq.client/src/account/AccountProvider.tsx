@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   fetchCurrentUser,
-  isLoginEnabled,
+  fetchLoginConfig,
   loadServerProgress,
   logout,
   saveServerProgress,
@@ -58,6 +58,7 @@ function storeUser(user: AccountUser | null) {
 export function AccountProvider({ children }: { children: ReactNode }) {
   const { progress, replace } = useWordProgress();
   const [enabled, setEnabled] = useState(false);
+  const [testMode, setTestMode] = useState(false);
   const [status, setStatus] = useState<AccountStatus>('signed-out');
   const [user, setUser] = useState<AccountUser | null>(null);
   const [saving, setSaving] = useState(false);
@@ -146,8 +147,10 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     startedRef.current = true;
     const result = takeLoginResult();
     void (async () => {
-      if (!(await isLoginEnabled())) return;
+      const config = await fetchLoginConfig();
+      if (!config.enabled) return;
       setEnabled(true);
+      setTestMode(config.test);
       await connect();
       // Po connect(), bo udane połączenie czyści komunikaty
       if (result && result !== 'ok') setError(LOGIN_MESSAGES[result]);
@@ -201,8 +204,8 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   }, [status, save, endSession, replace]);
 
   const value = useMemo(
-    () => ({ enabled, status, user, saving, lastSavedAt, error, signOut, retry }),
-    [enabled, status, user, saving, lastSavedAt, error, signOut, retry],
+    () => ({ enabled, testMode, status, user, saving, lastSavedAt, error, signOut, retry }),
+    [enabled, testMode, status, user, saving, lastSavedAt, error, signOut, retry],
   );
 
   return <AccountContext.Provider value={value}>{children}</AccountContext.Provider>;

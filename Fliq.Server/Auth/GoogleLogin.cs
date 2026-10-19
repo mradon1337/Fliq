@@ -18,6 +18,9 @@ namespace Fliq.Server.Auth
         /// <summary>Wynik logowania dopisywany do adresu powrotu; frontend pokazuje na jego podstawie komunikat.</summary>
         public const string ResultParameter = "logowanie";
 
+        /// <summary>Dostawca konta w id użytkownika; konta Google go nie mają (domyślnie „google”), testowe — „test”.</summary>
+        public const string ProviderClaim = "fliq:provider";
+
         public static void AddFliqAuthentication(this IServiceCollection services, IConfiguration configuration)
         {
             var authentication = services
@@ -82,13 +85,20 @@ namespace Fliq.Server.Auth
 
         /// <summary>Id konta w bazie: dostawca + identyfikator od Google (stały, w przeciwieństwie do e-maila).</summary>
         public static string UserId(ClaimsPrincipal principal) =>
-            $"google:{principal.FindFirstValue(ClaimTypes.NameIdentifier)}";
+            $"{principal.FindFirstValue(ProviderClaim) ?? "google"}:{principal.FindFirstValue(ClaimTypes.NameIdentifier)}";
+
+        /// <summary>
+        /// Konto testowe zamiast Google — tylko w trybie deweloperskim i tylko gdy Google nie jest skonfigurowany
+        /// (appsettings.Development.json: Auth:TestLogin). Pozwala sprawdzić profil i zapis postępu bez kluczy Google.
+        /// </summary>
+        public static bool IsTestLoginEnabled(IConfiguration configuration, IHostEnvironment environment) =>
+            environment.IsDevelopment() && configuration.GetValue<bool>("Auth:TestLogin");
 
         /// <summary>Tylko ścieżki w obrębie aplikacji — inaczej po logowaniu dałoby się przekierować na obcą stronę.</summary>
         public static string SafeReturnTo(string? returnTo) =>
             returnTo is { Length: > 0 } && returnTo[0] == '/' && !returnTo.StartsWith("//") && !returnTo.StartsWith("/\\") ? returnTo : "/";
 
-        private static string WithResult(string? returnTo, string result)
+        public static string WithResult(string? returnTo, string result)
         {
             var path = SafeReturnTo(returnTo);
             return $"{path}{(path.Contains('?') ? '&' : '?')}{ResultParameter}={result}";

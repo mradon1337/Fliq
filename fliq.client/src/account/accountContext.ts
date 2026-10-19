@@ -12,6 +12,8 @@ export type AccountStatus = 'signed-out' | 'connecting' | 'connected' | 'unavail
 export interface AccountContextValue {
   /** `false`, gdy serwer nie ma skonfigurowanego logowania — przycisk Google jest wtedy nieaktywny. */
   enabled: boolean;
+  /** Serwer deweloperski bez kluczy Google — przycisk loguje na konto testowe. */
+  testMode: boolean;
   status: AccountStatus;
   user: AccountUser | null;
   saving: boolean;

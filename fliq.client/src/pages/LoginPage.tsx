@@ -18,7 +18,7 @@ function readFrom(state: unknown): string {
 }
 
 export function LoginPage() {
-  const { enabled, status, user, error, signOut } = useAccount();
+  const { enabled, testMode, status, user, error, signOut } = useAccount();
   const location = useLocation();
   const from = readFrom(location.state);
   const signedIn = user !== null && status !== 'signed-out';
@@ -72,6 +72,7 @@ export function LoginPage() {
           <div className={styles.google}>
             <GoogleButton returnTo={from} disabled={!enabled} />
             {!enabled && <span className={styles.note}>Logowanie jest chwilowo niedostępne.</span>}
+            {testMode && <span className={styles.note}>Tryb testowy: zalogujesz się na konto testowe, bez Google.</span>}
           </div>
 
           <p className={styles.footnote}>

@@ -23,15 +23,22 @@ export class UnauthorizedError extends Error {
   }
 }
 
-/** Czy serwer ma skonfigurowane logowanie przez Google. Brak serwera = `false`. */
-export async function isLoginEnabled(): Promise<boolean> {
+export interface LoginConfig {
+  /** Czy logowanie działa (Google albo konto testowe). */
+  enabled: boolean;
+  /** Konto testowe zamiast Google — tylko na serwerze deweloperskim bez kluczy Google. */
+  test: boolean;
+}
+
+/** Jak można się zalogować. Brak serwera = logowanie wyłączone. */
+export async function fetchLoginConfig(): Promise<LoginConfig> {
   try {
     const response = await fetch('/api/auth/config');
-    if (!response.ok) return false;
-    const data = (await response.json()) as { enabled?: unknown };
-    return data.enabled === true;
+    if (!response.ok) return { enabled: false, test: false };
+    const data = (await response.json()) as { enabled?: unknown; test?: unknown };
+    return { enabled: data.enabled === true, test: data.test === true };
   } catch {
-    return false;
+    return { enabled: false, test: false };
   }
 }
 
