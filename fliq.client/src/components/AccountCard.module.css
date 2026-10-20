@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 8px;
   border-top: 1px solid var(--br);
-  padding-top: 12px;
+  padding-top: 10px;
 }
 
 .user {

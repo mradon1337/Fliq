@@ -2,9 +2,9 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 52px;
+  min-height: 40px;
   border-top: 1px solid var(--br);
-  padding-top: 12px;
+  padding-top: 10px;
   transition: border-color .4s;
 }
 
@@ -21,7 +21,7 @@
 .settingRow ~ .settingRow {
   border-top: 0;
   padding-top: 0;
-  margin-top: -12px;
+  margin-top: -10px;
 }
 
 .direction {
@@ -29,8 +29,8 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 0 14px;
+  min-height: 32px;
+  padding: 0 12px;
   border: 2px solid var(--br);
   border-radius: var(--radius-pill);
   background: var(--s2);
