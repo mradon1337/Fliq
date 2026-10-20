@@ -8,12 +8,14 @@ RELEASE="${1:?Podaj nazwę wersji (folder w /opt/fliq/releases)}"
 ROOT=/opt/fliq
 NEW="$ROOT/releases/$RELEASE"
 PREVIOUS="$(readlink -f "$ROOT/app" || true)"
+# Adres sprawdzania: domyślnie Caddy-owy port 5000; inny port zapisany w /opt/fliq/health-url (np. Mikrus)
+HEALTH_URL="$(cat "$ROOT/health-url" 2>/dev/null || echo http://127.0.0.1:5000/api/health)"
 
 [ -x "$NEW/Fliq.Server" ] || { echo "Brak $NEW/Fliq.Server"; exit 1; }
 
 healthy() {
   for _ in $(seq 1 20); do
-    if curl -fsS http://127.0.0.1:5000/api/health > /dev/null 2>&1; then return 0; fi
+    if curl -fsS "$HEALTH_URL" > /dev/null 2>&1; then return 0; fi
     sleep 1
   done
   return 1

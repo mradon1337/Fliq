@@ -24,7 +24,13 @@ if (!string.IsNullOrWhiteSpace(keysPath)) dataProtection.PersistKeysToFileSystem
 builder.Services.Configure<ForwardedHeadersOptions>(options =>
 {
     options.ForwardedHeaders = ForwardedHeaders.XForwardedFor | ForwardedHeaders.XForwardedProto;
-    // Domyślnie ufamy tylko proxy z localhost (Caddy przekazuje nagłówek Host bez zmian)
+    // Domyślnie ufamy tylko proxy z localhost (Caddy przekazuje nagłówek Host bez zmian). Gdy HTTPS robi proxy
+    // dostawcy na innym serwerze (np. Mikrus, polecenie `domena`), jego adresów nie znamy — wtedy ForwardedHeaders:TrustAll
+    if (builder.Configuration.GetValue<bool>("ForwardedHeaders:TrustAll"))
+    {
+        options.KnownIPNetworks.Clear();
+        options.KnownProxies.Clear();
+    }
 });
 
 // Ochrona API przed zalewem żądań: 120 na minutę z jednego adresu (aplikacja w normalnym użyciu robi kilka)

@@ -17,6 +17,8 @@ Internet ──https──▶ Caddy (:443) ──http──▶ Fliq.Server (127.
 | `/var/backups/fliq/` | kopie bazy z 30 dni |
 | `/etc/fliq/fliq.env` | klucze Google i domena (tylko na serwerze) |
 
+> **Mikrus (obecny serwer):** zamiast Caddy HTTPS robi proxy Mikrusa — zob. sekcję [Mikrus](#mikrus) na końcu.
+
 ---
 
 ## 1. Serwer i domena
@@ -140,3 +142,28 @@ systemctl start fliq
 - **Zmiany w bazie.** Tabele powstają same przy starcie (Data/ProgressStore.cs). Gdy dojdą nowe kolumny, trzeba dopisać krok dodający je do istniejącej bazy (ALTER TABLE) — nigdy nie kasujemy pliku bazy.
 - **Konto testowe** działa tylko w trybie deweloperskim; na serwerze (`Production`) jest wyłączone.
 - **Pamięć podręczna.** Pliki z `/assets` mają w nazwie skrót treści i są cache'owane na rok, `index.html` — zawsze sprawdzany, więc po wdrożeniu użytkownicy od razu dostają nową wersję.
+
+---
+
+## Mikrus
+
+Obecny serwer: VPS Mikrus (`witold212.mikrus.xyz`, SSH na porcie **10212**, Ubuntu 24.04, 1 GB RAM).
+Strona: **https://open-frog4952.byst.re**
+
+Różnice względem instrukcji wyżej:
+
+- **Bez Caddy.** IPv4 jest za NAT-em (na zewnątrz tylko porty 20212 i 30212), więc HTTPS i certyfikat daje proxy Mikrusa
+  (Cloudflare). Domena przypisana poleceniem na serwerze: `domena 20212` (losowa subdomena) albo
+  `domena mojadomena.pl 20212` (własna — DNS według https://wiki.mikr.us).
+- **Port aplikacji 20212** — w `/etc/fliq/fliq.env`:
+  ```
+  ASPNETCORE_URLS=http://*:20212
+  ForwardedHeaders__TrustAll=true
+  ```
+  `TrustAll`, bo adresów proxy Mikrusa nie znamy — bez tego aplikacja widziałaby http zamiast https.
+- **Sprawdzanie po wdrożeniu** pod innym adresem: `/opt/fliq/health-url` = `http://127.0.0.1:20212/api/health`.
+- **Bez ufw** (kontener LXC) — z IPv4 dostępne są tylko porty przekierowane przez Mikrusa.
+- **SSH z tego komputera:** wpis `Host fliq-vps` w `~/.ssh/config` (klucz `~/.ssh/fliq_vps`), więc ręczne wdrożenie to
+  `DEPLOY_HOST=fliq-vps ./deploy/deploy.sh`.
+- **Sekrety GitHub Actions** (środowisko `production`): `DEPLOY_HOST=witold212.mikrus.xyz`, `DEPLOY_PORT=10212`,
+  `DEPLOY_USER=deploy`, `DEPLOY_SSH_KEY` = zawartość `~/.ssh/fliq_ci`, `DEPLOY_KNOWN_HOSTS` = zawartość `~/.ssh/fliq_known_hosts`.

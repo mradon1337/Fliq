@@ -78,8 +78,10 @@ jobs:
       - name: Wgranie i przełączenie wersji
         env:
           TARGET: ${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}
+          # Port SSH (np. Mikrus: 10212); bez sekretu — 22
+          PORT: ${{ secrets.DEPLOY_PORT || '22' }}
         run: |
           RELEASE="$(date +%Y%m%d-%H%M%S)-${GITHUB_SHA::7}"
           chmod +x publish/Fliq.Server
-          rsync -az --delete publish/ "$TARGET:/opt/fliq/releases/$RELEASE/"
-          ssh "$TARGET" "bash -s -- $RELEASE" < deploy/activate.sh
+          rsync -az --delete -e "ssh -p $PORT" publish/ "$TARGET:/opt/fliq/releases/$RELEASE/"
+          ssh -p "$PORT" "$TARGET" "bash -s -- $RELEASE" < deploy/activate.sh

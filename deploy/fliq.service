@@ -9,11 +9,13 @@ User=fliq
 Group=fliq
 # /opt/fliq/app to dowiązanie do aktualnej wersji w /opt/fliq/releases (podmienia je deploy/activate.sh)
 WorkingDirectory=/opt/fliq/app
-ExecStart=/opt/fliq/app/Fliq.Server --urls http://127.0.0.1:5000
+ExecStart=/opt/fliq/app/Fliq.Server
 Restart=always
 RestartSec=5
 
 Environment=ASPNETCORE_ENVIRONMENT=Production
+# Adres nasłuchu: za Caddy na tym samym serwerze — tylko localhost; inaczej nadpisz w fliq.env (np. Mikrus)
+Environment=ASPNETCORE_URLS=http://127.0.0.1:5000
 Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
 # Baza i klucze sesji poza folderem aplikacji — przetrwają każdą aktualizację
 Environment="ConnectionStrings__Fliq=Data Source=/var/lib/fliq/fliq.db"
