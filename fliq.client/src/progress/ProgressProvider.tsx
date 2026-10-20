@@ -42,8 +42,8 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
     setProgress((p) => recordAnswer(p, wordId, correct));
   }, []);
 
-  const practice = useCallback((correct: boolean) => {
-    setProgress((p) => recordPractice(p, correct));
+  const practice = useCallback((correct: boolean, xp: number) => {
+    setProgress((p) => recordPractice(p, correct, xp));
   }, []);
 
   const miss = useCallback((wordId: string) => {

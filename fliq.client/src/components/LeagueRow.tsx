@@ -16,13 +16,14 @@ export function LeagueRow({ entry, variant = 'full', delay }: LeagueRowProps) {
   const full = variant === 'full';
   return (
     <li
-      className={cx(styles.row, styles[variant], entry.isMe && styles.me, full && anim.rise)}
+      className={cx(styles.row, styles[variant], entry.isMe && styles.me, entry.zone && styles[entry.zone], full && anim.rise)}
       style={delay !== undefined ? { animationDelay: `${delay}s` } : undefined}
       aria-current={entry.isMe ? 'true' : undefined}
     >
       <span className={styles.pos}>
         <span className="sr-only">Miejsce </span>
         {entry.position}
+        {entry.zone && <span className="sr-only">{entry.zone === 'up' ? ', strefa awansu' : ', strefa spadku'}</span>}
       </span>
       {full && (
         <span className={cx(styles.avatar, tones[entry.avatarTone])} aria-hidden="true">

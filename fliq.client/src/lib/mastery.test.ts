@@ -13,6 +13,7 @@ import {
   wordStreak,
   type WordProgress,
 } from '@/lib/mastery';
+import { XP_REWARD } from '@/lib/xp';
 import { word } from '@/test/fixtures';
 
 const DAY = '2026-10-19';
@@ -66,10 +67,12 @@ describe('recordAnswer', () => {
 
 describe('recordPractice i masteredOn', () => {
   it('liczy dobre odpowiedzi z innych trybów i zaliczenia danego dnia', () => {
-    let p = recordPractice(recordPractice(emptyProgress, true, DAY), false, DAY);
+    let p = recordPractice(recordPractice(emptyProgress, true, XP_REWARD.type, DAY), false, XP_REWARD.type, DAY);
     expect(p.activity).toEqual({ [DAY]: 1 });
+    expect(p.xp).toEqual({ [DAY]: XP_REWARD.type });
     p = answer(answer(p, '1', true, true, true), '2', true, true, true);
     expect(masteredOn(p, DAY)).toBe(2);
+    expect(p.xp).toEqual({ [DAY]: XP_REWARD.type + 6 * XP_REWARD.quiz });
     expect(masteredOn(p, '2026-10-18')).toBe(0);
   });
 });
@@ -88,6 +91,7 @@ describe('mergeProgress', () => {
     mastered: { '3': '2026-10-05', '4': '2026-10-10' },
     queued: ['5', '3'],
     activity: { '2026-10-19': 4, '2026-10-01': 12 },
+    xp: { '2026-10-19': 40, '2026-10-01': 120 },
     misses: { '6': 1 },
   };
   const b: WordProgress = {
@@ -95,6 +99,7 @@ describe('mergeProgress', () => {
     mastered: { '3': '2026-10-01', '2': '2026-10-12' },
     queued: ['5', '7'],
     activity: { '2026-10-19': 7 },
+    xp: { '2026-10-19': 85 },
     misses: { '6': 3, '8': 1 },
   };
 
@@ -106,6 +111,7 @@ describe('mergeProgress', () => {
     const merged = mergeProgress(a, b);
     expect(merged.streaks).toEqual({ '1': 2 });
     expect(merged.activity).toEqual({ '2026-10-19': 7, '2026-10-01': 12 });
+    expect(merged.xp).toEqual({ '2026-10-19': 85, '2026-10-01': 120 });
     expect(merged.misses).toEqual({ '6': 3, '8': 1 });
   });
 

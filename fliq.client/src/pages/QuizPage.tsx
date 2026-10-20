@@ -6,6 +6,7 @@ import { RoundSummary } from '@/components/RoundSummary';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Button, Card, OptionButton, ProgressBar } from '@/components/ui';
 import { quizConfig } from '@/data/mock';
+import { XP_REWARD } from '@/lib/xp';
 import { useDirection } from '@/direction/useDirection';
 import { useQuizRound } from '@/hooks/useQuizRound';
 import { useWordProgress } from '@/progress/useWordProgress';
@@ -191,7 +192,7 @@ function QuizSession({ direction, deck, onFinish }: QuizSessionProps) {
         <MasteryDots value={streak} max={MASTERY_TARGET} className={styles.mastery} />
         {answered && isCorrect && (
           <span className={cx(styles.xp, anim.xp)} aria-hidden="true">
-            +{quizConfig.xpPerAnswer} XP
+            +{XP_REWARD.quiz} XP
           </span>
         )}
       </Card>
@@ -223,7 +224,7 @@ function QuizSession({ direction, deck, onFinish }: QuizSessionProps) {
       )}
 
       <p className="sr-only" aria-live="polite">
-        {answered ? `${verdict}${streakStatus}${isCorrect ? `, +${quizConfig.xpPerAnswer} XP` : ''}` : ''}
+        {answered ? `${verdict}${streakStatus}${isCorrect ? `, +${XP_REWARD.quiz} XP` : ''}` : ''}
       </p>
     </div>
   );

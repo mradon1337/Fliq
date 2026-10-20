@@ -1,5 +1,4 @@
 using System.Globalization;
-using Microsoft.Data.Sqlite;
 
 namespace Fliq.Server.Data
 {
@@ -10,51 +9,16 @@ namespace Fliq.Server.Data
     public sealed record StoredProgress(string Data, DateTimeOffset UpdatedAt);
 
     /// <summary>
-    /// Konta i postęp nauki w SQLite — jeden plik (domyślnie fliq.db obok aplikacji), bez osobnego serwera bazy.
-    /// Postęp trzymamy jako JSON: aplikacja i tak czyta go w całości, a format zmienia się razem z frontendem.
+    /// Konta i postęp nauki. Postęp trzymamy jako JSON: aplikacja i tak czyta go w całości, a format zmienia się razem z frontendem.
     /// </summary>
     public sealed class ProgressStore
     {
-        private readonly string connectionString;
+        private readonly FliqDatabase db;
 
-        public ProgressStore(IConfiguration configuration, IHostEnvironment environment)
+        public ProgressStore(FliqDatabase db)
         {
-            connectionString = configuration.GetConnectionString("Fliq")
-                ?? $"Data Source={Path.Combine(environment.ContentRootPath, "fliq.db")}";
-            // Folder bazy (np. /var/lib/fliq) może jeszcze nie istnieć przy pierwszym starcie
-            var directory = Path.GetDirectoryName(new SqliteConnectionStringBuilder(connectionString).DataSource);
-            if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
-            EnsureSchema();
-        }
-
-        /// <summary>Czy baza odpowiada — do /api/health.</summary>
-        public bool IsHealthy()
-        {
-            try
-            {
-                using var connection = Open();
-                using var command = connection.CreateCommand();
-                command.CommandText = "SELECT 1";
-                return command.ExecuteScalar() is 1L;
-            }
-            catch (SqliteException)
-            {
-                return false;
-            }
-        }
-
-        private SqliteConnection Open()
-        {
-            var connection = new SqliteConnection(connectionString);
-            connection.Open();
-            return connection;
-        }
-
-        private void EnsureSchema()
-        {
-            using var connection = Open();
-            using var command = connection.CreateCommand();
-            command.CommandText = """
+            this.db = db;
+            db.Execute("""
                 PRAGMA journal_mode = WAL;
                 CREATE TABLE IF NOT EXISTS users (
                     id            TEXT PRIMARY KEY,
@@ -69,14 +33,13 @@ namespace Fliq.Server.Data
                     data       TEXT NOT NULL,
                     updated_at TEXT NOT NULL
                 );
-                """;
-            command.ExecuteNonQuery();
+                """);
         }
 
         /// <summary>Tworzy konto przy pierwszym logowaniu, przy kolejnych odświeża dane z Google.</summary>
         public async Task UpsertUserAsync(UserAccount user, CancellationToken cancellationToken = default)
         {
-            await using var connection = Open();
+            await using var connection = db.Open();
             await using var command = connection.CreateCommand();
             command.CommandText = """
                 INSERT INTO users (id, email, name, picture, created_at, last_login_at)
@@ -94,7 +57,7 @@ namespace Fliq.Server.Data
 
         public async Task<StoredProgress?> GetProgressAsync(string userId, CancellationToken cancellationToken = default)
         {
-            await using var connection = Open();
+            await using var connection = db.Open();
             await using var command = connection.CreateCommand();
             command.CommandText = "SELECT data, updated_at FROM progress WHERE user_id = $id;";
             command.Parameters.AddWithValue("$id", userId);
@@ -106,7 +69,7 @@ namespace Fliq.Server.Data
         public async Task<DateTimeOffset> SaveProgressAsync(string userId, string data, CancellationToken cancellationToken = default)
         {
             var now = DateTimeOffset.UtcNow;
-            await using var connection = Open();
+            await using var connection = db.Open();
             await using var command = connection.CreateCommand();
             command.CommandText = """
                 INSERT INTO progress (user_id, data, updated_at) VALUES ($id, $data, $now)

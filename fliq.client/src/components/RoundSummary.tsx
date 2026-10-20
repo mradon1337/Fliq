@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
-import { quizConfig } from '@/data/mock';
+import { XP_REWARD } from '@/lib/xp';
 import { cx } from '@/lib/cx';
 import { plural } from '@/lib/format';
 import { goalStatus } from '@/lib/goal';
@@ -99,7 +99,7 @@ export function RoundSummary({ results, onAgain }: RoundSummaryProps) {
 
       <div className={styles.stats}>
         <Card enter="rise" delay={0.1} className={styles.stat}>
-          <span className={styles.statValue}>+{correct * quizConfig.xpPerAnswer}</span>
+          <span className={styles.statValue}>+{correct * XP_REWARD.quiz}</span>
           <span className={styles.statLabel}>XP</span>
         </Card>
         <Card enter="rise" delay={0.15} className={styles.stat}>

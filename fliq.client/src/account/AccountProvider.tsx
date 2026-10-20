@@ -59,8 +59,9 @@ export function AccountProvider({ children }: { children: ReactNode }) {
   const { progress, replace } = useWordProgress();
   const [enabled, setEnabled] = useState(false);
   const [testMode, setTestMode] = useState(false);
-  const [status, setStatus] = useState<AccountStatus>('signed-out');
-  const [user, setUser] = useState<AccountUser | null>(null);
+  // Zapamiętane konto: od pierwszego renderu „łączę”, a nie mignięcie stanu niezalogowanego (np. w Lidze)
+  const [user, setUser] = useState<AccountUser | null>(readStoredUser);
+  const [status, setStatus] = useState<AccountStatus>(() => (user ? 'connecting' : 'signed-out'));
   const [saving, setSaving] = useState(false);
   const [lastSavedAt, setLastSavedAt] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -148,14 +149,17 @@ export function AccountProvider({ children }: { children: ReactNode }) {
     const result = takeLoginResult();
     void (async () => {
       const config = await fetchLoginConfig();
-      if (!config.enabled) return;
+      if (!config.enabled) {
+        endSession(null);
+        return;
+      }
       setEnabled(true);
       setTestMode(config.test);
       await connect();
       // Po connect(), bo udane połączenie czyści komunikaty
       if (result && result !== 'ok') setError(LOGIN_MESSAGES[result]);
     })();
-  }, [connect]);
+  }, [connect, endSession]);
 
   // Serwer chwilowo niedostępny: kolejna próba sama, po chwili
   useEffect(() => {

@@ -1,14 +1,18 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router';
+import { useAccount } from '@/account/useAccount';
 import { GoalPicker } from '@/components/GoalPicker';
 import { LeagueRow } from '@/components/LeagueRow';
 import { ModeCard } from '@/components/ModeCard';
 import { Button, Card, ProgressBar, ProgressRing, type IconName } from '@/components/ui';
-import { league, userStats } from '@/data/mock';
+import { userStats } from '@/data/mock';
+import { useLeague } from '@/hooks/useLeague';
 import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
 import { formatNumber, formatPercent, plural } from '@/lib/format';
 import { goalStatus } from '@/lib/goal';
+import { aroundMe, leagueEntries, tierOf } from '@/lib/league';
 import { isMastered, nextToLearn } from '@/lib/mastery';
 import { cefrLevel, learnableWords } from '@/lib/words';
 import type { ThemedTone } from '@/types/models';
@@ -32,7 +36,8 @@ const modes: readonly Mode[] = [
 export function HomePage() {
   const words = useWords();
   const { progress } = useWordProgress();
-  const miniLeague = league.slice(3, 6);
+  const account = useAccount();
+  const location = useLocation();
 
   const learnable = learnableWords(words);
   const totalWords = learnable.length;
@@ -58,7 +63,14 @@ export function HomePage() {
             {goal.reached ? 'Cel dnia zrobiony!' : `Dziś ${goal.left} ${plural(goal.left, 'słówko', 'słówka', 'słówek')} do celu`}
           </h1>
         </div>
-        <Button to="/quiz">Szybka runda</Button>
+        <div className={styles.actions}>
+          {account.enabled && account.status === 'signed-out' && (
+            <Button variant="outline" to="/logowanie" state={{ from: location.pathname }}>
+              Zaloguj się
+            </Button>
+          )}
+          <Button to="/quiz">Szybka runda</Button>
+        </div>
       </div>
 
       <div className={styles.stats}>
@@ -110,16 +122,7 @@ export function HomePage() {
           />
         </Card>
 
-        <Card as="section" enter="rise" delay={0.15} className={styles.league} aria-labelledby="mini-liga">
-          <h2 id="mini-liga" className={styles.cardTitle}>
-            {userStats.league.name}
-          </h2>
-          <ol className={styles.leagueList}>
-            {miniLeague.map((entry) => (
-              <LeagueRow key={entry.position} entry={entry} variant="mini" />
-            ))}
-          </ol>
-        </Card>
+        <MiniLeague />
       </div>
 
       {choosingGoal && (
@@ -141,5 +144,39 @@ export function HomePage() {
         ))}
       </div>
     </div>
+  );
+}
+
+/** Karta ligi: miejsca wokół użytkownika, a bez logowania — zaproszenie. */
+function MiniLeague() {
+  const league = useLeague();
+  const ready = league.status === 'ready' ? league.standing : null;
+  const entries = ready ? aroundMe(leagueEntries(ready)) : [];
+
+  return (
+    <Card as="section" enter="rise" delay={0.15} className={styles.league} aria-labelledby="mini-liga">
+      <h2 id="mini-liga" className={styles.cardTitle}>
+        <Link to="/liga" className={styles.cardLink}>
+          {ready ? tierOf(ready.tier).name : 'Liga'}
+        </Link>
+      </h2>
+      {entries.length > 0 ? (
+        <ol className={styles.leagueList}>
+          {entries.map((entry) => (
+            <LeagueRow key={entry.position} entry={entry} variant="mini" />
+          ))}
+        </ol>
+      ) : (
+        <p className={styles.muted}>
+          {ready
+            ? 'Zdobądź XP w tym tygodniu, a dołączysz do grupy i rankingu.'
+            : league.status === 'signed-out'
+              ? 'Co tydzień rywalizuj z innymi o XP — liga jest dla zalogowanych.'
+              : league.status === 'loading'
+                ? 'Wczytuję ranking…'
+                : 'Ranking chwilowo niedostępny.'}
+        </p>
+      )}
+    </Card>
   );
 }

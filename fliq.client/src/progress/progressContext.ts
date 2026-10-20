@@ -5,8 +5,8 @@ export interface ProgressContextValue {
   progress: WordProgress;
   /** Odpowiedź w quizie: licznik słowa, zaliczenie i aktywność dnia. */
   record: (wordId: string, correct: boolean) => void;
-  /** Odpowiedź w trybie bez zaliczania słów (np. „Wpisz sam”) — liczy się tylko do serii dni. */
-  practice: (correct: boolean) => void;
+  /** Odpowiedź w trybie bez zaliczania słów (np. „Wpisz sam”) — liczy się do serii dni i XP. */
+  practice: (correct: boolean, xp: number) => void;
   /** Pomyłka poza quizem (np. „Wpisz sam”) — słowo trafia na listę trudnych. */
   miss: (wordId: string) => void;
   enqueue: (wordId: string) => void;

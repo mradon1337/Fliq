@@ -24,8 +24,14 @@ export function PrivacyPage() {
         <p>Żeby ten sam postęp był na każdym urządzeniu, zapisujemy na serwerze Fliq:</p>
         <ul className={styles.list}>
           <li>z konta Google: identyfikator konta, imię i nazwisko, adres e-mail i zdjęcie profilowe,</li>
-          <li>Twój postęp nauki (jak wyżej) oraz datę założenia konta i ostatniego logowania.</li>
+          <li>Twój postęp nauki (jak wyżej) oraz datę założenia konta i ostatniego logowania,</li>
+          <li>Twoją ligę i wyniki z kolejnych tygodni (XP, miejsce w grupie).</li>
         </ul>
+        <p>
+          W lidze pozostałe osoby z Twojej grupy widzą tylko Twoje imię z inicjałem nazwiska (np. „Anna K.”) i XP
+          z bieżącego tygodnia — nigdy adresu e-mail ani zdjęcia. Do grupy trafiasz po pierwszej dobrej odpowiedzi
+          w danym tygodniu.
+        </p>
         <p>
           Nie mamy dostępu do Twojego hasła, poczty, Dysku ani innych danych w Google — logowanie prosi tylko o podstawowe
           informacje o profilu. Dane służą wyłącznie do działania aplikacji: nie sprzedajemy ich, nie wyświetlamy reklam

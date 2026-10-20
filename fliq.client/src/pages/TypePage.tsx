@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { FeedbackPanel } from '@/components/FeedbackPanel';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Button, Card, LetterTile } from '@/components/ui';
-import { typeConfig } from '@/data/mock';
+import { XP_REWARD } from '@/lib/xp';
 import { useDirection } from '@/direction/useDirection';
 import { useTypeAnswer, type AnswerTile } from '@/hooks/useTypeAnswer';
 import { useWords } from '@/hooks/useWords';
@@ -65,7 +65,7 @@ function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
     if (done) return;
     // Dobra odpowiedź liczy się do serii dni (zaliczanie słów 3× z rzędu jest tylko w quizie),
     // pierwsza pomyłka przy słowie — do listy trudnych słów (kolejne próby to już poprawianie tej samej)
-    if (check()) practice(true);
+    if (check()) practice(true, XP_REWARD.type);
     else if (wrongAttempts === 0) miss(task.id);
   };
 
@@ -73,7 +73,7 @@ function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
 
   // Na zmianę dwie klasy z tą samą animacją, żeby potrząsnąć przy każdym kolejnym błędzie
   const shakeClass = wrongAttempts === 0 ? undefined : wrongAttempts % 2 ? anim.bad : anim.badAgain;
-  const status = done ? `Perfekcyjnie! +${typeConfig.xpPerAnswer} XP` : wrongAttempts > 0 ? `Jeszcze nie. Próba ${wrongAttempts}, spróbuj ponownie.` : '';
+  const status = done ? `Perfekcyjnie! +${XP_REWARD.type} XP` : wrongAttempts > 0 ? `Jeszcze nie. Próba ${wrongAttempts}, spróbuj ponownie.` : '';
 
   return (
     <div className={styles.page}>
@@ -132,7 +132,7 @@ function TypeRound({ task, autoFocus, onNext }: TypeRoundProps) {
       {done && (
         <FeedbackPanel
           tone="success"
-          title={`Perfekcyjnie! +${typeConfig.xpPerAnswer} XP`}
+          title={`Perfekcyjnie! +${XP_REWARD.type} XP`}
           detail={
             <>
               <span lang={task.lang}>{task.word}</span> = <span lang={task.answerLang}>{task.answer}</span>

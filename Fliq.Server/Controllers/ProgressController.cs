@@ -13,7 +13,7 @@ namespace Fliq.Server.Controllers
     [ApiController]
     [Authorize]
     [Route("api/progress")]
-    public sealed class ProgressController(ProgressStore store) : ControllerBase
+    public sealed class ProgressController(ProgressStore store, LeagueStore league, TimeProvider time) : ControllerBase
     {
         /// <summary>Postęp po roku codziennej nauki to ok. 200 KB — limit z zapasem chroni bazę przed śmieciami.</summary>
         private const int MaxProgressBytes = 2_000_000;
@@ -32,7 +32,10 @@ namespace Fliq.Server.Controllers
         public async Task<IActionResult> Put([FromBody] JsonElement progress, CancellationToken cancellationToken)
         {
             if (progress.ValueKind != JsonValueKind.Object) return BadRequest();
-            var updatedAt = await store.SaveProgressAsync(GoogleLogin.UserId(User), progress.GetRawText(), cancellationToken);
+            var userId = GoogleLogin.UserId(User);
+            var updatedAt = await store.SaveProgressAsync(userId, progress.GetRawText(), cancellationToken);
+            // XP z tego tygodnia liczy się z zapisanego postępu — ranking jest zawsze zgodny z tym, co jest na koncie
+            await league.RecordProgressAsync(userId, progress, time.GetUtcNow(), cancellationToken);
             return Ok(new { updatedAt });
         }
     }

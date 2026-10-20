@@ -12,6 +12,27 @@
   color: var(--mu);
 }
 
+/* Strefy awansu i spadku: numer miejsca w kolorowym kółku */
+.up .pos,
+.down .pos {
+  flex: none;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.up .pos {
+  background: var(--mint);
+}
+
+.down .pos {
+  background: var(--pink);
+}
+
 .name {
   flex: 1;
   font-weight: 800;
@@ -41,7 +62,7 @@
 }
 
 .full .pos {
-  width: 24px;
+  width: 26px;
 }
 
 /* Wariant kompaktowy (karta na ekranie Start) */
@@ -52,5 +73,11 @@
 }
 
 .mini .pos {
-  width: 20px;
+  width: 22px;
+}
+
+.mini.up .pos,
+.mini.down .pos {
+  height: 22px;
+  font-size: 12px;
 }

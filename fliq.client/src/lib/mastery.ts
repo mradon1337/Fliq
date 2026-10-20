@@ -1,5 +1,6 @@
 import { randomInt } from '@/lib/random';
 import type { Activity } from '@/lib/streak';
+import { XP_REWARD } from '@/lib/xp';
 import type { Word } from '@/types/models';
 
 /** Ile razy z rzędu trzeba trafić słowo, żeby je zaliczyć. */
@@ -25,13 +26,15 @@ export interface WordProgress {
   queued: readonly string[];
   /** Dobre odpowiedzi w poszczególne dni — z tego liczy się seria dni (lib/streak.ts). */
   activity: Activity;
+  /** XP zdobyte w poszczególne dni — z tego serwer liczy miejsce w lidze (lib/xp.ts). */
+  xp: Readonly<Record<string, number>>;
   /** Ile razy pomylono słowo (quiz, „Wpisz sam”) — z tego powstaje lista trudnych słów. */
   misses: Readonly<Record<string, number>>;
   /** Brak = cel domyślny. */
   goal?: DailyGoal;
 }
 
-export const emptyProgress: WordProgress = { streaks: {}, mastered: {}, queued: [], activity: {}, misses: {} };
+export const emptyProgress: WordProgress = { streaks: {}, mastered: {}, queued: [], activity: {}, xp: {}, misses: {} };
 
 /** Dzisiejsza data w strefie użytkownika, np. „2026-10-18”. */
 export function todayKey(date = new Date()): string {
@@ -51,10 +54,14 @@ export function masteredOn(progress: WordProgress, day: string): number {
   return Object.values(progress.mastered).filter((d) => d === day).length;
 }
 
-/** Liczy dobrą odpowiedź do dzisiejszej aktywności (serii dni) — z każdego trybu, nie tylko z quizu. */
-export function recordPractice(progress: WordProgress, correct: boolean, today = todayKey()): WordProgress {
+/** Liczy dobrą odpowiedź do dzisiejszej aktywności (serii dni) i XP — z każdego trybu, nie tylko z quizu. */
+export function recordPractice(progress: WordProgress, correct: boolean, xp: number, today = todayKey()): WordProgress {
   if (!correct) return progress;
-  return { ...progress, activity: { ...progress.activity, [today]: (progress.activity[today] ?? 0) + 1 } };
+  return {
+    ...progress,
+    activity: { ...progress.activity, [today]: (progress.activity[today] ?? 0) + 1 },
+    xp: { ...progress.xp, [today]: (progress.xp[today] ?? 0) + xp },
+  };
 }
 
 export function recordMiss(progress: WordProgress, wordId: string): WordProgress {
@@ -67,7 +74,7 @@ export function missCount(progress: WordProgress, wordId: string): number {
 
 /** Dobra odpowiedź podbija licznik słowa (a na {@link MASTERY_TARGET} je zalicza), błędna go zeruje i liczy się jako pomyłka. */
 export function recordAnswer(progress: WordProgress, wordId: string, correct: boolean, today = todayKey()): WordProgress {
-  const practiced = correct ? recordPractice(progress, correct, today) : recordMiss(progress, wordId);
+  const practiced = correct ? recordPractice(progress, correct, XP_REWARD.quiz, today) : recordMiss(progress, wordId);
   if (isMastered(practiced, wordId)) return practiced;
 
   const { [wordId]: current = 0, ...streaks } = practiced.streaks;
@@ -116,6 +123,7 @@ export function mergeProgress(a: WordProgress, b: WordProgress): WordProgress {
     mastered,
     queued: [...new Set([...a.queued, ...b.queued])].filter((id) => mastered[id] === undefined),
     activity: mergeRecords(a.activity, b.activity, Math.max),
+    xp: mergeRecords(a.xp, b.xp, Math.max),
     misses: mergeRecords(a.misses, b.misses, Math.max),
     // Bez pustego klucza — porównanie zapisów przez JSON (AccountProvider) ma widzieć ten sam kształt
     ...(goal && { goal }),

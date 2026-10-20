@@ -98,6 +98,9 @@ export interface Deck {
   tone: Tone;
 }
 
+/** Strefa w rankingu ligi: awans, spadek albo utrzymanie (brak). */
+export type LeagueZone = 'up' | 'down';
+
 export interface LeagueEntry {
   position: number;
   initials: string;
@@ -105,13 +108,9 @@ export interface LeagueEntry {
   xp: number;
   avatarTone: Tone;
   isMe: boolean;
+  zone?: LeagueZone;
 }
 
 export interface UserStats {
   reviewsDue: number;
-  league: {
-    name: string;
-    endsIn: string;
-    promotionSpots: number;
-  };
 }

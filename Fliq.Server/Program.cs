@@ -10,8 +10,11 @@ builder.Services.AddControllers();
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
-// Konta i postęp w SQLite (Data/ProgressStore.cs), logowanie przez Google z ciasteczkiem sesji (Auth/GoogleLogin.cs)
+// Konta, postęp i liga w SQLite (Data/), logowanie przez Google z ciasteczkiem sesji (Auth/GoogleLogin.cs)
+builder.Services.AddSingleton(TimeProvider.System);
+builder.Services.AddSingleton<FliqDatabase>();
 builder.Services.AddSingleton<ProgressStore>();
+builder.Services.AddSingleton<LeagueStore>();
 builder.Services.AddFliqAuthentication(builder.Configuration);
 
 // Klucze szyfrujące ciasteczka sesji na trwałym dysku — bez tego restart serwera wylogowałby wszystkich
@@ -95,7 +98,7 @@ app.UseAuthorization();
 app.MapControllers().RequireRateLimiting("api");
 
 // Do sprawdzania po wdrożeniu i do monitoringu: serwer działa i baza odpowiada
-app.MapGet("/api/health", (ProgressStore store) => store.IsHealthy() ? Results.Ok(new { status = "ok" }) : Results.StatusCode(503));
+app.MapGet("/api/health", (FliqDatabase db) => db.IsHealthy() ? Results.Ok(new { status = "ok" }) : Results.StatusCode(503));
 
 // Nieznany adres API to 404, a nie strona aplikacji; reszta adresów to trasy Reacta (index.html)
 app.MapFallback("/api/{**rest}", () => Results.NotFound());

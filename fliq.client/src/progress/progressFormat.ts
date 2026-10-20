@@ -27,10 +27,11 @@ export function parseProgress(value: unknown): WordProgress | null {
   if (typeof value !== 'object' || value === null || !('streaks' in value) || !('mastered' in value)) return null;
   const { streaks, mastered } = value;
   if (!isRecordOf(streaks, isNumber) || !isRecordOf(mastered, isString)) return null;
-  // Kolejka, aktywność i pomyłki doszły później — starsze wpisy ich nie mają
+  // Kolejka, aktywność, XP i pomyłki doszły później — starsze wpisy ich nie mają
   const queued = 'queued' in value && Array.isArray(value.queued) ? value.queued.filter(isString) : [];
   const activity = 'activity' in value && isRecordOf(value.activity, isNumber) ? value.activity : {};
+  const xp = 'xp' in value && isRecordOf(value.xp, isNumber) ? value.xp : {};
   const misses = 'misses' in value && isRecordOf(value.misses, isNumber) ? value.misses : {};
   const goal = 'goal' in value && isGoal(value.goal) ? { words: value.goal.words, setAt: value.goal.setAt } : undefined;
-  return { streaks, mastered, queued, activity, misses, ...(goal && { goal }) };
+  return { streaks, mastered, queued, activity, xp, misses, ...(goal && { goal }) };
 }

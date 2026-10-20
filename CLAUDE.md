@@ -14,12 +14,15 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
 - `src/data/words.csv` — słownik (źródło, edytowalny); wtyczka `build/compactWordsCsv.ts` kompaktuje go przy imporcie `?compact`.
   `src/data/categories.ts` — słowa kategorii talii.
 - `src/lib/` — logika bez Reacta: `words` (pytania, kolejność nauki), `mastery` (postęp, zaliczanie 3× z rzędu, `mergeProgress`),
-  `streak`, `goal` (cel dnia), `stats`, `decks`, `search`, `speech`, `accountApi` (`/api/auth`, `/api/progress`).
+  `streak`, `goal` (cel dnia), `stats`, `decks`, `search`, `speech`, `xp` (XP za tryby), `league` (nazwy lig, strefy),
+  `accountApi` (`/api/auth`, `/api/progress`), `leagueApi` (`/api/league`; hook `hooks/useLeague`).
 - Układ: `layout/Sidebar` (≥ 900px) i `layout/MobileNav` (telefon: górny pasek, zakładki na dole, arkusz „Więcej”); wspólne `layout/Settings`.
 - Konteksty: `theme/`, `direction/`, `speech/`, `progress/` (localStorage `fliq-progress-v2`), `account/` (logowanie + synchronizacja).
   Wzorzec: `xContext.ts` + `XProvider.tsx` + `useX.ts`.
 - `Fliq.Server`: `Auth/GoogleLogin.cs` (ciasteczko + Google), `Controllers/AccountController` (`/api/auth`),
-  `ProgressController` (`/api/progress`), `Data/ProgressStore` (SQLite `fliq.db`). Klucze Google: user-secrets `Google:ClientId/ClientSecret`.
+  `ProgressController` (`/api/progress`), `LeagueController` (`/api/league`). `Data/`: `FliqDatabase` (SQLite `fliq.db`), `ProgressStore`,
+  `LeagueStore` + `LeagueRules` (tydzień pn–nd czasu PL, grupy po 30, awanse/spadki rozliczane leniwie; XP liczone z `xp` w postępie).
+  Klucze Google: user-secrets `Google:ClientId/ClientSecret`.
 
 ## Zasady
 - Teksty, komentarze i commity po polsku; kod w stylu otoczenia (zmienne z `src/styles/theme.css`).
