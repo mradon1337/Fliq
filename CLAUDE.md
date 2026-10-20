@@ -13,6 +13,8 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
 ## Mapa
 - `src/data/words.csv` — słownik (źródło, edytowalny); wtyczka `build/compactWordsCsv.ts` kompaktuje go przy imporcie `?compact`.
   `src/data/categories.ts` — słowa kategorii talii.
+- SEO: `src/lib/seo` (adres kanoniczny, strony w indeksie i z `noindex`); `build/seoFiles.ts` zapisuje przy buildzie `sitemap.xml`;
+  `public/robots.txt`; ogólne meta i JSON-LD w `index.html` (`main.tsx` usuwa statyczny `<title>`).
 - `src/lib/` — logika bez Reacta: `words` (pytania, kolejność nauki), `mastery` (postęp, zaliczanie 3× z rzędu, `mergeProgress`),
   `streak`, `goal` (cel dnia), `stats`, `decks`, `search`, `speech`, `xp` (XP za tryby), `league` (nazwy lig, strefy),
   `accountApi` (`/api/auth`, `/api/progress`), `leagueApi` (`/api/league`; hook `hooks/useLeague`).
@@ -23,6 +25,7 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
   Wzorzec: `xContext.ts` + `XProvider.tsx` + `useX.ts`.
 - `Fliq.Server`: `Auth/GoogleLogin.cs` (ciasteczko + Google), `Controllers/AccountController` (`/api/auth`),
   `ProgressController` (`/api/progress`), `LeagueController` (`/api/league`). `Data/`: `FliqDatabase` (SQLite `fliq.db`), `ProgressStore`,
+  `SpaRoutes` (znane trasy Reacta — nieznane dostają 404; dopisz tu nową trasę z `App.tsx`), przekierowanie na `Seo:CanonicalHost`.
   `LeagueStore` + `LeagueRules` (tydzień pn–nd czasu PL, grupy po 30, awanse/spadki rozliczane leniwie; XP liczone z `xp` w postępie).
   Klucze Google: user-secrets `Google:ClientId/ClientSecret`.
 
