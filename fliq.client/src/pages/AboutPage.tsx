@@ -44,6 +44,26 @@ export function AboutPage() {
       </section>
 
       <section className={styles.section}>
+        <h2>Wymowa i przykłady</h2>
+        <p>
+          Przykładowe zdania z tłumaczeniem pochodzą z{' '}
+          <a href="https://tatoeba.org/pl" target="_blank" rel="noreferrer">
+            Tatoeby
+          </a>{' '}
+          — otwartej bazy zdań tłumaczonych przez wolontariuszy (licencja{' '}
+          <a href="https://creativecommons.org/licenses/by/2.0/fr/deed.pl" target="_blank" rel="noreferrer">
+            CC BY 2.0 FR
+          </a>
+          ). Przy każdym słowie pokazujemy tylko zdania, w których polskie tłumaczenie zawiera to samo znaczenie. Zapis
+          wymowy (IPA, wymowa amerykańska) przygotowaliśmy na podstawie{' '}
+          <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">
+            CMU Pronouncing Dictionary
+          </a>
+          .
+        </p>
+      </section>
+
+      <section className={styles.section}>
         <h2>Kontakt</h2>
         <p>
           Znalazłeś błąd w tłumaczeniu, masz pomysł albo pytanie o swoje dane? Napisz na{' '}

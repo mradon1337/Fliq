@@ -1,3 +1,4 @@
+import { trackForUse } from '@/lib/trackPromise';
 import type { PartOfSpeech, Word, WordLevel } from '@/types/models';
 
 /* Słownik 10 000 słów z words.csv. Wtyczka build/compactWordsCsv.ts przy budowaniu sprawdza plik i zostawia tylko
@@ -40,13 +41,8 @@ export function loadWords(): Promise<readonly Word[]> {
         wordsPromise = undefined;
         throw error;
       });
-    // `use()` w React od razu bierze wynik obietnicy ze statusem „fulfilled” — inaczej zawiesza się na jedną klatkę
-    // i po wczytaniu słownika miga „Ładuję słówka…”
-    promise.then(
-      (words) => Object.assign(promise, { status: 'fulfilled', value: words }),
-      () => {},
-    );
-    wordsPromise = promise;
+    // Bez tego po wczytaniu słownika migałoby „Ładuję słówka…” (zob. trackForUse)
+    wordsPromise = trackForUse(promise);
   }
   return wordsPromise;
 }

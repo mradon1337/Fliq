@@ -1,11 +1,25 @@
 /* eslint-disable react-refresh/only-export-components -- plik nie trafia do przeglądarki: generuje HTML przy budowaniu */
 import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { fitText } from '@/lib/fitText';
 import { emptyProgress } from '@/lib/mastery';
 import { deckDefinitions, deckGroups, deckWords } from '@/lib/decks';
 import { formatNumber } from '@/lib/format';
-import { aboutMeta, canonicalUrl, deckMeta, decksMeta, homeMeta, privacyMeta, wordsMeta, SITE_URL, type PageMeta } from '@/lib/seo';
-import { cefrLevel, partOfSpeechLabel } from '@/lib/words';
+import {
+  aboutMeta,
+  canonicalUrl,
+  deckMeta,
+  decksMeta,
+  homeMeta,
+  INDEXED_WORD_RANK,
+  privacyMeta,
+  wordMeta,
+  wordsMeta,
+  SITE_URL,
+  type PageMeta,
+} from '@/lib/seo';
+import { cefrLevel, partOfSpeechLabel, relatedWords, translationGroups } from '@/lib/words';
+import { detailsFile, loadWordDetails, type WordDetails } from '@/data/wordDetails';
 import { XP_REWARD } from '@/lib/xp';
 import { DeckGuide } from '@/components/DeckGuide';
 import { deckGuides } from '@/data/deckGuides';
@@ -25,6 +39,8 @@ export interface StaticPage extends PageMeta {
   html: string;
   /** Dodatkowe dane strukturalne (WebSite i WebApplication są w index.html). */
   jsonLd: object[];
+  /** Moduły z src/data, które strona wczyta od razu (np. „./details/01.tsv”) — w HTML-u jako modulepreload. */
+  preload?: string[];
 }
 
 /** Tyle słów pokazujemy w tabeli talii — resztę zobaczy w aplikacji. */
@@ -268,7 +284,107 @@ function appPage(path: string, meta: PageMeta, page: ReactNode): StaticPage {
 }
 
 /** Wszystkie strony statyczne — te same adresy co w sitemap.xml. */
-export function staticPages(words: readonly Word[]): StaticPage[] {
+function WordLinks({ words }: { words: readonly Word[] }) {
+  return (
+    <ul>
+      {words.map((word) => (
+        <li key={word.id}>
+          <a href={`/slowka/${word.id}`} lang="en">
+            {word.en}
+          </a>{' '}
+          — {word.pl}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function wordPage(word: Word, details: WordDetails, words: readonly Word[]): StaticPage {
+  const path = `/slowka/${word.id}`;
+  const groups = translationGroups(word, words);
+  const related = relatedWords(word, words, groups.flatMap((group) => group.words));
+  const html = (
+    <Layout>
+      <p>
+        <a href="/slowka">← Wszystkie słówka</a>
+      </p>
+      {/* Rozmiar jak w aplikacji (WordPage) — gdyby słowo w aplikacji było większe, Google liczyłby LCP od jej startu */}
+      <h1 lang="en" className="seo-word" style={fitText(word.en)}>
+        {word.en}
+      </h1>
+      <p>
+        <strong>Po polsku:</strong> {word.plAll.join(', ')}
+      </p>
+      <p>
+        {partOfSpeechLabel(word)} · poziom {cefrLevel(word)} · {formatNumber(word.rank)}. miejsce na liście częstości
+        {details.ipa && <> · wymowa (US): {details.ipa}</>}
+      </p>
+      {details.examples.length > 0 && (
+        <>
+          <h2>Przykłady</h2>
+          <ul>
+            {details.examples.map((example) => (
+              <li key={example.tatoebaEn}>
+                <span lang="en">{example.en}</span> — {example.pl}
+              </li>
+            ))}
+          </ul>
+          <p>
+            Zdania z <a href="https://tatoeba.org/pl">Tatoeba</a> (licencja CC BY 2.0 FR).
+          </p>
+        </>
+      )}
+      {groups.map((group) => (
+        <section key={group.pl}>
+          <h2>Inne słowa z tłumaczeniem „{group.pl}”</h2>
+          <WordLinks words={group.words} />
+        </section>
+      ))}
+      {related.length > 0 && (
+        <>
+          <h2>Podobne słowa</h2>
+          <WordLinks words={related} />
+        </>
+      )}
+      <p>
+        <a href="/quiz" className="seo-cta">
+          Ucz się słówek za darmo
+        </a>
+      </p>
+    </Layout>
+  );
+  return {
+    path,
+    ...wordMeta(word, details),
+    html: renderToStaticMarkup(html),
+    preload: [detailsFile(word.rank)],
+    jsonLd: [
+      breadcrumbs([
+        { name: 'Fliq', path: '/' },
+        { name: 'Słówka', path: '/slowka' },
+        { name: word.en, path },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'DefinedTerm',
+        '@id': `${SITE_URL}${path}#haslo`,
+        name: word.en,
+        inLanguage: 'en',
+        description: `Po polsku: ${word.plAll.join(', ')}`,
+        url: canonicalUrl(path),
+        inDefinedTermSet: {
+          '@type': 'DefinedTermSet',
+          name: '10 000 najczęstszych angielskich słów',
+          url: canonicalUrl('/slowka'),
+        },
+      },
+    ],
+  };
+}
+
+export async function staticPages(words: readonly Word[]): Promise<StaticPage[]> {
+  const indexedWords = byRank(words).filter((word) => word.rank <= INDEXED_WORD_RANK);
+  const details = await Promise.all(indexedWords.map((word) => loadWordDetails(word.id)));
   return [
     homePage(words),
     wordsPage(words),
@@ -276,5 +392,6 @@ export function staticPages(words: readonly Word[]): StaticPage[] {
     ...deckDefinitions.map((deck) => deckPage(deck, words)),
     appPage('/o-fliq', aboutMeta, <AboutPage />),
     appPage('/prywatnosc', privacyMeta, <PrivacyPage />),
+    ...indexedWords.map((word, i) => wordPage(word, details[i]!, words)),
   ];
 }

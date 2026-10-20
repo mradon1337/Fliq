@@ -1,6 +1,9 @@
 import { formatNumber } from '@/lib/format';
 import { deckGuides } from '@/data/deckGuides';
+import type { WordDetails } from '@/data/wordDetails';
 import { deckDefinitions } from '@/lib/decks';
+import { cefrLevel, partOfSpeechLabel } from '@/lib/words';
+import type { Word } from '@/types/models';
 
 /*
  * Wyszukiwarki: adres kanoniczny, strony do indeksu (sitemap.xml, generowany przy budowaniu przez build/seoFiles.ts)
@@ -12,20 +15,37 @@ export const SITE_URL = 'https://fliq.fun';
 /** Kontakt na stronie „O Fliq” i w polityce prywatności. */
 export const CONTACT_EMAIL = 'mradon1337@gmail.com';
 
+/**
+ * Strony słów w indeksie: na razie najczęstsze, z wymową i przykładami. Reszta zostaje z `noindex`, dopóki nie
+ * zobaczymy w Search Console, jak Google przyjmuje pierwszą partię — wtedy podniesiemy próg.
+ */
+export const INDEXED_WORD_RANK = 1000;
+
 /** Strony z treścią dla każdego — trafiają do sitemap.xml. */
-export function publicPaths(): string[] {
-  return ['/', '/slowka', '/talie', ...deckDefinitions.map((deck) => `/talie/${deck.id}`), '/o-fliq', '/prywatnosc'];
+export function publicPaths(words: readonly Word[]): string[] {
+  return [
+    '/',
+    '/slowka',
+    '/talie',
+    ...deckDefinitions.map((deck) => `/talie/${deck.id}`),
+    '/o-fliq',
+    '/prywatnosc',
+    ...words.filter((word) => word.rank <= INDEXED_WORD_RANK).map((word) => `/slowka/${word.id}`),
+  ];
 }
 
 /** Ćwiczenia i strony zależne od konta: bez treści dla kogoś z wyszukiwarki, więc poza indeksem. */
 const privatePaths = ['/quiz', '/wpisz', '/fiszki', '/trudne', '/statystyki', '/liga', '/logowanie'];
 
 /**
- * Strony poza indeksem: prywatne oraz — na razie — strony pojedynczych słówek. Same tłumaczenie bez przykładów
- * to „cienka” treść; 10 000 takich stron mogłoby zaszkodzić całej domenie. Wpuścimy je, gdy dostaną przykłady.
+ * Strony poza indeksem: prywatne oraz strony słówek spoza pierwszej partii (INDEXED_WORD_RANK). 10 000 podobnych
+ * stron naraz, wiele bez przykładów, Google mógłby uznać za „cienką” treść i gorzej ocenić całą domenę.
  */
 export function isNoindexPath(pathname: string): boolean {
-  return privatePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`)) || pathname.startsWith('/slowka/');
+  if (privatePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`))) return true;
+  if (!pathname.startsWith('/slowka/')) return false;
+  const rank = /^\/slowka\/(\d+)$/.exec(pathname)?.[1];
+  return rank === undefined || Number(rank) > INDEXED_WORD_RANK;
 }
 
 /** Adres kanoniczny: zawsze https://fliq.fun, bez parametrów i końcowego ukośnika. */
@@ -75,6 +95,20 @@ export const privacyMeta: PageMeta = {
   title: 'Polityka prywatności · Fliq',
   description: 'Jakie dane zapisuje Fliq bez logowania i po zalogowaniu kontem Google, i jak je usunąć.',
 };
+
+/** Strona słowa: pod zapytania „kitchen po polsku”, „kitchen tłumaczenie”, „kitchen wymowa”. */
+export function wordMeta(word: Word, details: WordDetails): PageMeta {
+  const extras = [details.ipa && `Wymowa ${details.ipa}`, details.examples.length > 0 && 'przykładowe zdania z tłumaczeniem']
+    .filter(Boolean)
+    .join(', ');
+  return {
+    title: `${word.en} po polsku — ${word.plAll.slice(0, 2).join(', ')}: tłumaczenie, wymowa · Fliq`,
+    description:
+      `„${word.en}” po polsku to ${word.plAll.join(', ')} (${partOfSpeechLabel(word)}, poziom ${cefrLevel(word)}). ` +
+      (extras ? `${extras.charAt(0).toUpperCase()}${extras.slice(1)}. ` : '') +
+      'Naucz się tego słowa za darmo we Fliq.',
+  };
+}
 
 export function deckMeta(deck: { id: string; name: string; description: string }, wordCount: number): PageMeta {
   const count = formatNumber(wordCount);

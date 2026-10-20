@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { loadWords } from '@/data/words';
 import { deckDefinitions } from '@/lib/decks';
-import { canonicalUrl, isNoindexPath, publicPaths, sitemapXml } from '@/lib/seo';
+import { canonicalUrl, INDEXED_WORD_RANK, isNoindexPath, publicPaths, sitemapXml } from '@/lib/seo';
 
 describe('seo', () => {
   it('adres kanoniczny jest na fliq.fun, bez końcowego ukośnika', () => {
@@ -8,16 +9,21 @@ describe('seo', () => {
     expect(canonicalUrl('/talie/jedzenie/')).toBe('https://fliq.fun/talie/jedzenie');
   });
 
-  it('mapa strony ma każdą talię i żadnej strony spoza indeksu', () => {
-    const paths = publicPaths();
+  it('mapa strony ma każdą talię, pierwszą partię słów i żadnej strony spoza indeksu', async () => {
+    const words = await loadWords();
+    const paths = publicPaths(words);
     for (const deck of deckDefinitions) expect(paths).toContain(`/talie/${deck.id}`);
+    expect(paths.filter((path) => path.startsWith('/slowka/'))).toHaveLength(
+      words.filter((word) => word.rank <= INDEXED_WORD_RANK).length,
+    );
     expect(paths.filter(isNoindexPath)).toEqual([]);
     expect(new Set(paths).size).toBe(paths.length);
   });
 
-  it('ćwiczenia, konto i strony słówek są poza indeksem', () => {
-    expect(['/quiz', '/wpisz', '/fiszki', '/trudne', '/statystyki', '/liga', '/logowanie', '/slowka/12'].every(isNoindexPath)).toBe(true);
-    expect(['/', '/slowka', '/talie', '/talie/a2', '/prywatnosc', '/quizy'].some(isNoindexPath)).toBe(false);
+  it('ćwiczenia, konto i słówka spoza pierwszej partii są poza indeksem', () => {
+    const later = `/slowka/${INDEXED_WORD_RANK + 1}`;
+    expect(['/quiz', '/wpisz', '/fiszki', '/trudne', '/statystyki', '/liga', '/logowanie', later, '/slowka/abc'].every(isNoindexPath)).toBe(true);
+    expect(['/', '/slowka', '/talie', '/talie/a2', '/prywatnosc', '/quizy', '/slowka/12'].some(isNoindexPath)).toBe(false);
   });
 
   it('zapisuje poprawny XML', () => {

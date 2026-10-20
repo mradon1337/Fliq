@@ -4,6 +4,7 @@ import './styles/fonts.css';
 import './styles/theme.css';
 import './styles/global.css';
 import { App } from './App';
+import { loadWordDetails } from './data/wordDetails';
 import { loadWords } from './data/words';
 
 const root = document.getElementById('root');
@@ -27,10 +28,11 @@ function start(container: HTMLElement) {
   );
 }
 
-// Strona statyczna zostaje na ekranie, aż wczyta się słownik — bez mignięcia „Ładuję słówka…” między nią a aplikacją.
-// Błąd wczytywania pokaże już aplikacja.
+// Strona statyczna zostaje na ekranie, aż wczyta się słownik (a na stronie słowa — też jego wymowa i przykłady),
+// bez mignięcia „Ładuję słówka…” między nią a aplikacją. Błąd wczytywania pokaże już aplikacja.
 if (root.childElementCount > 0) {
-  loadWords().then(
+  const wordId = /^\/slowka\/(\d+)\/?$/.exec(location.pathname)?.[1];
+  Promise.all([loadWords(), wordId && loadWordDetails(wordId)]).then(
     () => start(root),
     () => start(root),
   );

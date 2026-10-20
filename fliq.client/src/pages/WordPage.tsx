@@ -1,6 +1,11 @@
+import { use } from 'react';
 import { Link, useLocation, useParams } from 'react-router';
 import { MasteryDots } from '@/components/MasteryDots';
+import { SeoMeta } from '@/components/SeoMeta';
 import { SpeakButton } from '@/components/SpeakButton';
+import { loadWordDetails } from '@/data/wordDetails';
+import { highlightWord } from '@/lib/examples';
+import { wordMeta } from '@/lib/seo';
 import { readWordLinkState } from '@/lib/wordLink';
 import { Button, Card } from '@/components/ui';
 import { useWordProgress } from '@/progress/useWordProgress';
@@ -23,6 +28,7 @@ export function WordPage() {
   // Wyszukiwarka i talie przekazują, dokąd wrócić — zostaje to samo przy przechodzeniu między słowami
   const linkState = readWordLinkState(location.state);
   const words = useWords();
+  const details = use(loadWordDetails(id));
   const { progress, enqueue } = useWordProgress();
   const word = findWord(words, id);
 
@@ -36,6 +42,7 @@ export function WordPage() {
     return (
       <div className={styles.page}>
         <title>Nie znaleziono · Fliq</title>
+        <meta name="robots" content="noindex" />
         {backLink}
         <Card enter="cardIn" className={styles.section}>
           <h1 className={styles.sectionTitle}>Nie ma takiego słowa</h1>
@@ -78,7 +85,7 @@ export function WordPage() {
 
   return (
     <div className={styles.page}>
-      <title>{`${word.en} — ${word.pl} · Fliq`}</title>
+      <SeoMeta meta={wordMeta(word, details)} />
       {backLink}
 
       <Card key={word.id} tone="p3" enter="cardIn" className={styles.hero}>
@@ -91,6 +98,11 @@ export function WordPage() {
           </h1>
           <SpeakButton text={word.en} label="Posłuchaj" />
         </div>
+        {details.ipa && (
+          <span className={styles.ipa} title="Wymowa amerykańska (IPA)">
+            {details.ipa} <span className={styles.ipaNote}>US</span>
+          </span>
+        )}
         <span className={styles.translation} lang="pl">
           {word.pl}
         </span>
@@ -122,6 +134,40 @@ export function WordPage() {
         {queued && <p className={styles.muted}>Słowo pojawi się w quizie przed kolejnymi z listy, aż trafisz je {MASTERY_TARGET} razy z rzędu.</p>}
       </Card>
 
+      {details.examples.length > 0 && (
+        <Card as="section" className={styles.section} aria-labelledby="przyklady">
+          <h2 id="przyklady" className={styles.sectionTitle}>
+            Przykłady
+          </h2>
+          <ul className={styles.examples}>
+            {details.examples.map((example) => (
+              <li key={example.tatoebaEn} className={styles.example}>
+                <span className={styles.exampleEn} lang="en">
+                  {highlightWord(example.en, word.en, word.pos).map((part, i) =>
+                    part.match ? <b key={i}>{part.text}</b> : part.text,
+                  )}{' '}
+                  <SpeakButton text={example.en} className={styles.exampleSpeak} />
+                </span>
+                <span className={styles.examplePl} lang="pl">
+                  {example.pl}
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.source}>
+            Zdania z{' '}
+            <a href="https://tatoeba.org/pl" target="_blank" rel="noreferrer">
+              Tatoeba
+            </a>{' '}
+            (licencja{' '}
+            <a href="https://creativecommons.org/licenses/by/2.0/fr/deed.pl" target="_blank" rel="noreferrer">
+              CC BY 2.0 FR
+            </a>
+            ).
+          </p>
+        </Card>
+      )}
+
       {groups.length > 0 && (
         <Card as="section" className={styles.section} aria-labelledby="tlumaczenia">
           <h2 id="tlumaczenia" className={styles.sectionTitle}>
@@ -148,7 +194,7 @@ export function WordPage() {
       )}
 
       <p className={styles.external}>
-        Przykłady użycia:{' '}
+        Więcej przykładów:{' '}
         <a href={`https://www.diki.pl/slownik-angielskiego?q=${encodeURIComponent(word.en)}`} target="_blank" rel="noreferrer">
           Diki
         </a>{' '}

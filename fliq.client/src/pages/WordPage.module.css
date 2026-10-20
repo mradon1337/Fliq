@@ -49,6 +49,21 @@
   min-width: 0;
 }
 
+.ipa {
+  font-size: 19px;
+  font-weight: 700;
+  /* Znaki IPA (ə, ɪ, ʃ…) spoza Nunito — font systemowy, żeby nie mieszać krojów w jednym zapisie */
+  font-family: system-ui, sans-serif;
+}
+
+.ipaNote {
+  font-family: var(--font);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  opacity: .7;
+}
+
 .translation {
   font-weight: 900;
   font-size: 30px;
@@ -56,6 +71,53 @@
 
 .others {
   font-size: 17px;
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.example {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.exampleEn {
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.exampleEn b {
+  font-weight: 900;
+  color: var(--acc);
+}
+
+.exampleEn .exampleSpeak {
+  width: 32px;
+  height: 32px;
+  margin-left: 2px;
+  vertical-align: middle;
+}
+
+.exampleEn .exampleSpeak svg {
+  width: 16px;
+  height: 16px;
+}
+
+.examplePl {
+  color: var(--mu);
+}
+
+.source {
+  font-size: 13px;
+  color: var(--mu);
+}
+
+.source a {
+  color: inherit;
 }
 
 .section {

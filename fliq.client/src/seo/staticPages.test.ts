@@ -4,10 +4,11 @@ import { publicPaths } from '@/lib/seo';
 import { staticPages } from '@/seo/staticPages';
 
 describe('strony statyczne', async () => {
-  const pages = staticPages(await loadWords());
+  const words = await loadWords();
+  const pages = await staticPages(words);
 
   it('są dla każdej strony z mapy strony i tylko dla nich', () => {
-    expect(pages.map((page) => page.path).sort()).toEqual(publicPaths().sort());
+    expect(pages.map((page) => page.path).sort()).toEqual(publicPaths(words).sort());
   });
 
   it('każda ma własny tytuł, opis i jeden nagłówek h1', () => {
@@ -23,5 +24,15 @@ describe('strony statyczne', async () => {
     const food = pages.find((page) => page.path === '/talie/jedzenie');
     expect(food?.html).toContain('<td lang="en"><a href="/slowka/');
     expect(food?.html).toContain('href="/quiz?talia=jedzenie"');
+  });
+
+  it('strona słowa ma tłumaczenie, wymowę, przykłady ze źródłem i dane strukturalne', () => {
+    const page = pages.find((p) => p.path === '/slowka/9');
+    expect(page?.title).toContain('have po polsku');
+    expect(page?.html).toMatch(/<h1 lang="en"[^>]*>have<\/h1>/);
+    expect(page?.html).toContain('/hæv/');
+    expect(page?.html).toContain('<h2>Przykłady</h2>');
+    expect(page?.html).toContain('tatoeba.org');
+    expect(page?.jsonLd.some((item) => (item as { '@type': string })['@type'] === 'DefinedTerm')).toBe(true);
   });
 });
