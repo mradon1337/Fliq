@@ -1,4 +1,5 @@
 .page {
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -21,12 +22,33 @@
   font-size: 20px;
 }
 
+/* Stała liczba kolumn (4, 2 albo 1), żeby grupy po 4 i 8 talii wypełniały wiersze równo */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
+}
+
+@container (max-width: 760px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 420px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .item {
   display: flex;
+}
+
+.featured {
+  grid-column: 1 / -1;
+}
+
+.featured > a {
+  min-height: 0;
 }

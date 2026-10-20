@@ -18,7 +18,7 @@ export function DecksPage() {
 
       <h1 className={cx(styles.title, anim.rise)}>Talie</h1>
       {deckGroups.map((group, g) => {
-        const decks = deckDefinitions.filter((deck) => deck.group === group.id).map((deck) => deckSummary(deck, words, progress));
+        const decks = deckDefinitions.filter((deck) => deck.group === group.id);
         return (
           <section key={group.id} className={styles.group} aria-labelledby={`talie-${group.id}`}>
             <h2 id={`talie-${group.id}`} className={cx(styles.groupTitle, anim.rise)} style={{ animationDelay: `${g * 0.1}s` }}>
@@ -26,8 +26,13 @@ export function DecksPage() {
             </h2>
             <ul className={styles.grid}>
               {decks.map((deck, i) => (
-                <li key={deck.id} className={styles.item}>
-                  <DeckCard deck={deck} to={`/talie/${deck.id}`} delay={g * 0.1 + i * 0.04} />
+                <li key={deck.id} className={cx(styles.item, deck.featured && styles.featured)}>
+                  <DeckCard
+                    deck={deckSummary(deck, words, progress)}
+                    to={`/talie/${deck.id}`}
+                    delay={g * 0.1 + i * 0.04}
+                    description={deck.featured ? deck.description : undefined}
+                  />
                 </li>
               ))}
             </ul>

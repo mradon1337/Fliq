@@ -11,9 +11,11 @@ interface DeckCardProps {
   deck: Deck;
   to: string;
   delay?: number;
+  /** Opis pod nazwą — dla wyróżnionej talii na całą szerokość. */
+  description?: string;
 }
 
-export function DeckCard({ deck, to, delay = 0 }: DeckCardProps) {
+export function DeckCard({ deck, to, delay = 0, description }: DeckCardProps) {
   return (
     <Link
       to={to}
@@ -27,6 +29,7 @@ export function DeckCard({ deck, to, delay = 0 }: DeckCardProps) {
         </span>
       </span>
       <span className={styles.name}>{deck.name}</span>
+      {description && <span className={styles.description}>{description}</span>}
       <ProgressBar value={deck.progress} height={8} trackColor="var(--ink-15)" fillColor="var(--ink)" />
       <span className="sr-only">{formatPercent(deck.progress)} opanowane</span>
     </Link>

@@ -28,3 +28,10 @@
   font-weight: 900;
   font-size: 22px;
 }
+
+.description {
+  margin-top: -8px;
+  font-weight: 700;
+  font-size: 14px;
+  opacity: .8;
+}

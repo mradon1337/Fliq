@@ -9,6 +9,8 @@ interface DeckInfo {
   levelLabel: string;
   description: string;
   tone: Tone;
+  /** Na liście talii zajmuje cały wiersz nad resztą grupy, żeby pozostałe układały się równo po cztery. */
+  featured?: boolean;
 }
 
 /**
@@ -72,7 +74,7 @@ function category(id: CategoryId, name: string, description: string, tone: Tone)
 }
 
 export const deckDefinitions: ReadonlyArray<DeckDefinition & { group: DeckGroup }> = [
-  { id: '100-najczestszych', group: 'poziom', name: '100 najczęstszych', levelLabel: 'A2', description: 'Sto najczęściej używanych słów — na sam początek.', tone: 'mint', includes: (w) => w.rank <= TOP_100_LAST_RANK },
+  { id: '100-najczestszych', group: 'poziom', name: '100 najczęstszych', levelLabel: 'A2', description: 'Sto najczęściej używanych słów — na sam początek.', tone: 'mint', featured: true, includes: (w) => w.rank <= TOP_100_LAST_RANK },
   { id: 'a2', group: 'poziom', name: 'Podstawy', levelLabel: 'A2', description: 'Najczęstsze słowa — pierwszy tysiąc z listy.', tone: 'butter', includes: (w) => w.level === 1 },
   { id: 'b1', group: 'poziom', name: 'Średni poziom', levelLabel: 'B1', description: 'Słowa z miejsc 1001–3000 na liście częstości.', tone: 'sky', includes: (w) => w.level === 2 },
   { id: 'b2', group: 'poziom', name: 'Wyższy średni', levelLabel: 'B2', description: 'Słowa z miejsc 3001–6000 na liście częstości.', tone: 'pink', includes: (w) => w.level === 3 },

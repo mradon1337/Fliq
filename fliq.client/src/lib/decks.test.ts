@@ -29,6 +29,12 @@ describe('talie stałe', () => {
     expect([count('poziom'), count('czesc-mowy'), count('kategoria')]).toEqual([5, 4, 8]);
   });
 
+  it('bez wyróżnionych talii każda grupa wypełnia wiersze po cztery', () => {
+    for (const group of new Set(deckDefinitions.map((d) => d.group))) {
+      expect(deckDefinitions.filter((d) => d.group === group && !d.featured).length % 4).toBe(0);
+    }
+  });
+
   it('podsumowanie liczy zaliczone słowa i postęp', () => {
     let p = emptyProgress;
     for (let i = 0; i < 3; i++) p = recordAnswer(p, '101', true);
