@@ -32,12 +32,21 @@ let wordsPromise: Promise<readonly Word[]> | undefined;
 
 /** Wczytuje słownik raz i zwraca tę samą obietnicę przy kolejnych wywołaniach (pod `use()` w React). */
 export function loadWords(): Promise<readonly Word[]> {
-  wordsPromise ??= import('./words.csv?compact')
-    .then((module) => parseWords(module.default))
-    .catch((error: unknown) => {
-      // Pozwól spróbować ponownie, np. po chwilowym braku sieci
-      wordsPromise = undefined;
-      throw error;
-    });
+  if (!wordsPromise) {
+    const promise = import('./words.csv?compact')
+      .then((module) => parseWords(module.default))
+      .catch((error: unknown) => {
+        // Pozwól spróbować ponownie, np. po chwilowym braku sieci
+        wordsPromise = undefined;
+        throw error;
+      });
+    // `use()` w React od razu bierze wynik obietnicy ze statusem „fulfilled” — inaczej zawiesza się na jedną klatkę
+    // i po wczytaniu słownika miga „Ładuję słówka…”
+    promise.then(
+      (words) => Object.assign(promise, { status: 'fulfilled', value: words }),
+      () => {},
+    );
+    wordsPromise = promise;
+  }
   return wordsPromise;
 }

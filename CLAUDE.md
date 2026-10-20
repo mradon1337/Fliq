@@ -18,6 +18,8 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
   przy buildzie jako `dist/<trasa>/index.html` razem z `sitemap.xml`, a pustą powłokę dla reszty tras jako `dist/app.html`.
   Ogólne meta i JSON-LD w `index.html`; `main.tsx` usuwa statyczne `<title>`/opis/canonical, React podmienia treść `#root`.
   `public/robots.txt`. Serwer podaje stronę statyczną, gdy jest, inaczej `app.html` (nieznana trasa: 404).
+  `build/preloadAssets.ts` dopisuje do HTML-a preload fontów i słownika; `main.tsx` czeka ze startem na słownik, gdy
+  w `#root` jest strona statyczna (bez mignięcia). Font zastępczy dopasowany do Nunito w `styles/fonts.css` (mniej CLS).
 - `src/lib/` — logika bez Reacta: `words` (pytania, kolejność nauki), `mastery` (postęp, zaliczanie 3× z rzędu, `mergeProgress`),
   `streak`, `goal` (cel dnia), `stats`, `decks`, `search`, `speech`, `xp` (XP za tryby), `league` (nazwy lig, strefy),
   `accountApi` (`/api/auth`, `/api/progress`), `leagueApi` (`/api/league`; hook `hooks/useLeague`).

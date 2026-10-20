@@ -29,7 +29,8 @@
   height: 340px;
   background: var(--blob2);
   opacity: .4;
-  bottom: -80px;
+  /* Od góry, a nie od dołu treści — inaczej plama przeskakuje, gdy strona rośnie (CLS) */
+  top: calc(100vh - 260px);
   left: 20%;
 }
 

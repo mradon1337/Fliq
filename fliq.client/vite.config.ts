@@ -7,6 +7,7 @@ import path from 'path';
 import child_process from 'child_process';
 import { env } from 'process';
 import { compactWordsCsv } from './build/compactWordsCsv.ts';
+import { preloadAssets } from './build/preloadAssets.ts';
 import { seoFiles } from './build/seoFiles.ts';
 
 const target = env.ASPNETCORE_HTTPS_PORT ? `https://localhost:${env.ASPNETCORE_HTTPS_PORT}` :
@@ -49,7 +50,7 @@ function devCertificate(): ServerOptions['https'] {
 
 // https://vitejs.dev/config/
 export default defineConfig(({ command }) => ({
-    plugins: [compactWordsCsv(), plugin(), seoFiles()],
+    plugins: [compactWordsCsv(), plugin(), preloadAssets(), seoFiles()],
     build: {
         rolldownOptions: {
             output: {
