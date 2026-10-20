@@ -148,19 +148,37 @@ systemctl start fliq
 ## Mikrus
 
 Obecny serwer: VPS Mikrus (`witold212.mikrus.xyz`, SSH na porcie **10212**, Ubuntu 24.04, 1 GB RAM).
-Strona: **https://open-frog4952.byst.re**
+Strona: **https://fliq.fun** (domena w Cloudflare) i zapasowo https://open-frog4952.byst.re (subdomena Mikrusa).
+
+### fliq.fun przez Cloudflare (IPv6)
+
+Cloudflare łączy się z serwerem po **IPv6** (Mikrus daje publiczny adres IPv6, IPv4 jest za NAT-em), a użytkownikom
+podaje stronę po IPv4 i IPv6 z własnym certyfikatem.
+
+- DNS w Cloudflare: `AAAA @ → 2a01:4f9:6a:14ae::212` i `AAAA www → 2a01:4f9:6a:14ae::212`, oba **Proxied** (pomarańczowa chmurka).
+- SSL/TLS: tryb **Full**, „Always Use HTTPS” włączone.
+- Na serwerze Kestrel słucha też `https://[::]:443` z certyfikatem `/etc/fliq/origin.crt` + `origin.key`
+  (samopodpisany na 10 lat — tryb Full go akceptuje; do trybu Full (strict) można go zamienić na certyfikat Cloudflare Origin CA).
+- Port 443 bez roota: `/etc/systemd/system/fliq.service.d/port443.conf` z `AmbientCapabilities=CAP_NET_BIND_SERVICE`.
+- `/etc/fliq/fliq.env` (bez kluczy):
+  ```
+  Kestrel__Endpoints__Http__Url=http://*:20212
+  Kestrel__Endpoints__Https__Url=https://[::]:443
+  Kestrel__Endpoints__Https__Certificate__Path=/etc/fliq/origin.crt
+  Kestrel__Endpoints__Https__Certificate__KeyPath=/etc/fliq/origin.key
+  ForwardedHeaders__TrustAll=true
+  AllowedHosts=fliq.fun;www.fliq.fun;open-frog4952.byst.re;witold212.mikrus.xyz;localhost;127.0.0.1
+  ```
+
+### Subdomena Mikrusa
 
 Różnice względem instrukcji wyżej:
 
 - **Bez Caddy.** IPv4 jest za NAT-em (na zewnątrz tylko porty 20212 i 30212), więc HTTPS i certyfikat daje proxy Mikrusa
   (Cloudflare). Domena przypisana poleceniem na serwerze: `domena 20212` (losowa subdomena) albo
   `domena mojadomena.pl 20212` (własna — DNS według https://wiki.mikr.us).
-- **Port aplikacji 20212** — w `/etc/fliq/fliq.env`:
-  ```
-  ASPNETCORE_URLS=http://*:20212
-  ForwardedHeaders__TrustAll=true
-  ```
-  `TrustAll`, bo adresów proxy Mikrusa nie znamy — bez tego aplikacja widziałaby http zamiast https.
+- **Port aplikacji 20212** (http) — w `/etc/fliq/fliq.env` jako `Kestrel__Endpoints__Http__Url`, z `ForwardedHeaders__TrustAll=true`,
+  bo adresów proxy Mikrusa i Cloudflare nie znamy — bez tego aplikacja widziałaby http zamiast https.
 - **Sprawdzanie po wdrożeniu** pod innym adresem: `/opt/fliq/health-url` = `http://127.0.0.1:20212/api/health`.
 - **Bez ufw** (kontener LXC) — z IPv4 dostępne są tylko porty przekierowane przez Mikrusa.
 - **SSH z tego komputera:** wpis `Host fliq-vps` w `~/.ssh/config` (klucz `~/.ssh/fliq_vps`), więc ręczne wdrożenie to
