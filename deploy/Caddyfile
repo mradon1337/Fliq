@@ -1,0 +1,6 @@
+# /etc/caddy/Caddyfile — Caddy sam wystawia i odnawia certyfikat HTTPS (Let's Encrypt) i przekierowuje http → https.
+# Zmień domenę na swoją; jej rekord DNS (A/AAAA) musi wskazywać na ten serwer.
+fliq.example.pl {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:5000
+}

@@ -1,0 +1,32 @@
+# /etc/systemd/system/fliq.service — Fliq.Server jako usługa (start z systemem, restart po awarii)
+[Unit]
+Description=Fliq — nauka 10 000 słówek
+After=network.target
+
+[Service]
+Type=simple
+User=fliq
+Group=fliq
+# /opt/fliq/app to dowiązanie do aktualnej wersji w /opt/fliq/releases (podmienia je deploy/activate.sh)
+WorkingDirectory=/opt/fliq/app
+ExecStart=/opt/fliq/app/Fliq.Server --urls http://127.0.0.1:5000
+Restart=always
+RestartSec=5
+
+Environment=ASPNETCORE_ENVIRONMENT=Production
+Environment=DOTNET_PRINT_TELEMETRY_MESSAGE=false
+# Baza i klucze sesji poza folderem aplikacji — przetrwają każdą aktualizację
+Environment="ConnectionStrings__Fliq=Data Source=/var/lib/fliq/fliq.db"
+Environment=DataProtection__KeysPath=/var/lib/fliq/keys
+# Klucze Google i domena (AllowedHosts) — plik tylko na serwerze, nie w repozytorium
+EnvironmentFile=/etc/fliq/fliq.env
+
+# Usługa może pisać tylko do swojego folderu danych
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/var/lib/fliq
+
+[Install]
+WantedBy=multi-user.target

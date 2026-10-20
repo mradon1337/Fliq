@@ -1,0 +1,8 @@
+# /etc/systemd/system/fliq-backup.service — jednorazowa kopia bazy (uruchamiana przez fliq-backup.timer)
+[Unit]
+Description=Kopia zapasowa bazy Fliq
+
+[Service]
+Type=oneshot
+User=fliq
+ExecStart=/opt/fliq/backup.sh

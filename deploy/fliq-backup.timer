@@ -1,0 +1,10 @@
+# /etc/systemd/system/fliq-backup.timer — kopia bazy codziennie o 3:30 (nadrabiana po wyłączeniu serwera)
+[Unit]
+Description=Codzienna kopia zapasowa bazy Fliq
+
+[Timer]
+OnCalendar=*-*-* 03:30:00
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -21,7 +21,26 @@ namespace Fliq.Server.Data
         {
             connectionString = configuration.GetConnectionString("Fliq")
                 ?? $"Data Source={Path.Combine(environment.ContentRootPath, "fliq.db")}";
+            // Folder bazy (np. /var/lib/fliq) może jeszcze nie istnieć przy pierwszym starcie
+            var directory = Path.GetDirectoryName(new SqliteConnectionStringBuilder(connectionString).DataSource);
+            if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
             EnsureSchema();
+        }
+
+        /// <summary>Czy baza odpowiada — do /api/health.</summary>
+        public bool IsHealthy()
+        {
+            try
+            {
+                using var connection = Open();
+                using var command = connection.CreateCommand();
+                command.CommandText = "SELECT 1";
+                return command.ExecuteScalar() is 1L;
+            }
+            catch (SqliteException)
+            {
+                return false;
+            }
         }
 
         private SqliteConnection Open()

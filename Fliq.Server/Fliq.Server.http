@@ -1,6 +1,11 @@
-@Fliq.Server_HostAddress = http://localhost:5197
+@Fliq.Server_HostAddress = https://localhost:7111
 
-GET {{Fliq.Server_HostAddress}}/weatherforecast/
+GET {{Fliq.Server_HostAddress}}/api/health
+Accept: application/json
+
+###
+
+GET {{Fliq.Server_HostAddress}}/api/auth/config
 Accept: application/json
 
 ###
