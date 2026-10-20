@@ -15,17 +15,31 @@
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:title" content="Fliq — 10 000 angielskich słówek za darmo" />
     <meta property="og:description" content="Krótkie codzienne rundy: quiz, fiszki i wpisywanie. Za darmo, bez rejestracji." />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content="https://fliq.fun/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Fliq — 10 000 angielskich słówek za darmo" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@graph": [
           {
+            "@type": "Organization",
+            "@id": "https://fliq.fun/#organizacja",
+            "name": "Fliq",
+            "url": "https://fliq.fun/",
+            "logo": "https://fliq.fun/logo.png",
+            "email": "mradon1337@gmail.com",
+            "description": "Darmowa aplikacja do nauki 10 000 najczęstszych angielskich słów, po polsku."
+          },
+          {
             "@type": "WebSite",
             "@id": "https://fliq.fun/#website",
             "name": "Fliq",
             "url": "https://fliq.fun/",
-            "inLanguage": "pl-PL"
+            "inLanguage": "pl-PL",
+            "publisher": { "@id": "https://fliq.fun/#organizacja" }
           },
           {
             "@type": "WebApplication",
@@ -37,7 +51,9 @@
             "operatingSystem": "Web",
             "inLanguage": "pl-PL",
             "isAccessibleForFree": true,
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" }
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+            "image": "https://fliq.fun/og.png",
+            "publisher": { "@id": "https://fliq.fun/#organizacja" }
           }
         ]
       }
