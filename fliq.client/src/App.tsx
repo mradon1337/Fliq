@@ -11,6 +11,7 @@ import { HomePage } from '@/pages/HomePage';
 import { LeaguePage } from '@/pages/LeaguePage';
 import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { PrivacyPage } from '@/pages/PrivacyPage';
 import { QuizPage } from '@/pages/QuizPage';
 import { StatsPage } from '@/pages/StatsPage';
 import { TypePage } from '@/pages/TypePage';
@@ -37,6 +38,7 @@ const router = createBrowserRouter([
       { path: 'statystyki', element: <StatsPage /> },
       { path: 'liga', element: <LeaguePage /> },
       { path: 'logowanie', element: <LoginPage /> },
+      { path: 'prywatnosc', element: <PrivacyPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

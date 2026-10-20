@@ -1,4 +1,4 @@
-import { useLocation } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useAccount } from '@/account/useAccount';
 import { GoogleButton } from '@/components/GoogleButton';
 import { Button, Card, Icon, type IconName } from '@/components/ui';
@@ -77,7 +77,7 @@ export function LoginPage() {
 
           <p className={styles.footnote}>
             Bez logowania postęp zapisuje się tylko w tej przeglądarce. Z konta Google zapisujemy wyłącznie imię, e-mail
-            i zdjęcie profilowe — do tego Twój postęp nauki.
+            i zdjęcie profilowe — do tego Twój postęp nauki. <Link to="/prywatnosc">Polityka prywatności</Link>
           </p>
         </Card>
       )}
