@@ -10,9 +10,12 @@ if (!root) {
   throw new Error('Brak elementu #root w index.html.');
 }
 
-// Tytuł z index.html jest dla wyszukiwarek bez JavaScriptu — dalej każda strona ustawia własny <title>,
-// a dwa tytuły w <head> to błąd dla wyszukiwarek (React nie usuwa tego z HTML-a sam)
-document.head.querySelectorAll('title').forEach((title) => title.remove());
+// Tytuł, opis i adres kanoniczny z HTML-a (index.html albo strona statyczna z build/seoFiles.ts) są dla wyszukiwarek
+// bez JavaScriptu. Dalej ustawia je aplikacja — przy każdej zmianie strony — a podwójne znaczniki to błąd dla
+// wyszukiwarek (React nie usuwa tych z HTML-a sam). Treść statyczną w #root React podmienia sam.
+document.head
+  .querySelectorAll('title, meta[name="description"], link[rel="canonical"], style[data-seo-static]')
+  .forEach((element) => element.remove());
 
 createRoot(root).render(
   <StrictMode>

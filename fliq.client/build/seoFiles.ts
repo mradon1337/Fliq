@@ -1,17 +1,81 @@
-import { writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
+import plugin from '@vitejs/plugin-react';
 import { createServer, type Plugin } from 'vite';
 import { compactWordsCsv } from './compactWordsCsv.ts';
 
-/** To, czego potrzebujemy z src/lib/seo.ts (bez importu typów — ten projekt TS nie zna aliasu `@`). */
+/* Moduły aplikacji wczytywane przy budowaniu — opisane tu, bo ten projekt TS nie zna aliasu `@` (bez importu typów). */
+
+interface StaticPage {
+  path: string;
+  title: string;
+  description: string;
+  html: string;
+  jsonLd: object[];
+}
+
 interface SeoModule {
   publicPaths: () => string[];
   sitemapXml: (paths: readonly string[], lastModified: string) => string;
+  canonicalUrl: (pathname: string) => string;
+}
+
+/** Wygląd treści statycznej, zanim aplikacja ją podmieni (zmienne z theme.css są już w arkuszu aplikacji). */
+const STATIC_CSS = `
+.seo-static{max-width:960px;margin:0 auto;padding:24px 20px 48px;font-family:var(--font);color:var(--tx);line-height:1.55}
+.seo-static nav{display:flex;flex-wrap:wrap;align-items:baseline;gap:16px;margin-bottom:20px}
+.seo-static a{color:var(--acc)}
+.seo-static .seo-logo{font-weight:900;font-size:26px;color:var(--tx);text-decoration:none}
+.seo-static h1{font-weight:900;font-size:clamp(30px,5vw,44px);letter-spacing:-1px;line-height:1.1;margin:8px 0 12px}
+.seo-static h2{font-weight:900;font-size:24px;margin:28px 0 8px}
+.seo-static h3{font-weight:900;font-size:18px;margin:16px 0 6px}
+.seo-static p,.seo-static li{margin:6px 0}
+.seo-static ul{list-style:disc;padding-left:22px}
+.seo-static ol{list-style:decimal;padding-left:22px}
+.seo-static table{border-collapse:collapse;width:100%;margin:12px 0;font-size:15px}
+.seo-static caption{text-align:left;font-weight:800;margin-bottom:6px}
+.seo-static th,.seo-static td{border-bottom:1px solid var(--br);padding:6px 8px;text-align:left;vertical-align:top}
+.seo-static .seo-cta{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--cta);color:var(--cta-fg);font-weight:900;text-decoration:none}
+.seo-static footer{margin-top:32px;font-size:14px}`;
+
+const escapeAttr = (text: string) => text.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+// JSON w <script>: bez „</script>” w środku
+const jsonScript = (data: object) => `<script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
+/** Zamienia dokładnie jedno wystąpienie — zmiana w index.html, której to nie przewiduje, zatrzymuje budowanie. */
+function replaceOnce(html: string, pattern: RegExp, replacement: string, what: string): string {
+  const matches = html.match(new RegExp(pattern.source, 'g'));
+  if (matches?.length !== 1) throw new Error(`seoFiles: w index.html ${what} występuje ${matches?.length ?? 0} razy zamiast raz.`);
+  return html.replace(pattern, () => replacement);
+}
+
+export function renderStaticPage(template: string, page: StaticPage, canonical: string): string {
+  let html = template;
+  html = replaceOnce(html, /<title>[^<]*<\/title>/, `<title>${escapeAttr(page.title)}</title>`, '<title>');
+  html = replaceOnce(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escapeAttr(page.description)}" />`, 'opis');
+  html = replaceOnce(html, /<meta property="og:title" content="[^"]*" \/>/, `<meta property="og:title" content="${escapeAttr(page.title)}" />`, 'og:title');
+  html = replaceOnce(
+    html,
+    /<meta property="og:description" content="[^"]*" \/>/,
+    `<meta property="og:description" content="${escapeAttr(page.description)}" />`,
+    'og:description',
+  );
+  const head = [
+    `<link rel="canonical" href="${escapeAttr(canonical)}" />`,
+    `<meta property="og:url" content="${escapeAttr(canonical)}" />`,
+    ...page.jsonLd.map(jsonScript),
+    `<style data-seo-static>${STATIC_CSS}</style>`,
+  ].join('\n    ');
+  html = replaceOnce(html, /<\/head>/, `    ${head}\n  </head>`, '</head>');
+  return replaceOnce(html, /<div id="root"><\/div>/, `<div id="root">${page.html}</div>`, '#root');
 }
 
 /**
- * Po zbudowaniu aplikacji zapisuje sitemap.xml w folderze wyjściowym. Listę stron bierze z kodu aplikacji
- * (src/lib/seo.ts), wczytanego przez Vite w trybie SSR — nowa talia trafia do mapy strony sama.
+ * Po zbudowaniu aplikacji:
+ * - sitemap.xml z listą stron z kodu aplikacji (src/lib/seo.ts) — nowa talia trafia do mapy strony sama,
+ * - statyczny HTML stron w indeksie (src/seo/staticPages.tsx): dist/talie/jedzenie/index.html itd.,
+ *   a dist/index.html staje się stroną główną; pustą powłokę dla pozostałych tras serwer bierze z dist/app.html.
+ * Kod aplikacji wczytuje Vite w trybie SSR.
  */
 export function seoFiles(): Plugin {
   let root = '';
@@ -31,12 +95,29 @@ export function seoFiles(): Plugin {
         appType: 'custom',
         server: { middlewareMode: true, hmr: false, ws: false },
         resolve: { alias: { '@': path.join(root, 'src') } },
-        plugins: [compactWordsCsv()],
+        plugins: [compactWordsCsv(), plugin()],
       });
       try {
         const seo = (await server.ssrLoadModule('/src/lib/seo.ts')) as SeoModule;
+        const { loadWords } = (await server.ssrLoadModule('/src/data/words.ts')) as { loadWords: () => Promise<unknown> };
+        const { staticPages } = (await server.ssrLoadModule('/src/seo/staticPages.tsx')) as {
+          staticPages: (words: unknown) => StaticPage[];
+        };
+
         const today = new Date().toISOString().slice(0, 10);
         writeFileSync(path.join(outDir, 'sitemap.xml'), seo.sitemapXml(seo.publicPaths(), today));
+
+        const indexFile = path.join(outDir, 'index.html');
+        const template = readFileSync(indexFile, 'utf8');
+        copyFileSync(indexFile, path.join(outDir, 'app.html'));
+        const pages = staticPages(await loadWords());
+        const missing = seo.publicPaths().filter((p) => !pages.some((page) => page.path === p));
+        if (missing.length > 0) throw new Error(`seoFiles: brak statycznej strony dla ${missing.join(', ')}.`);
+        for (const page of pages) {
+          const dir = path.join(outDir, page.path);
+          mkdirSync(dir, { recursive: true });
+          writeFileSync(path.join(dir, 'index.html'), renderStaticPage(template, page, seo.canonicalUrl(page.path)));
+        }
       } finally {
         await server.close();
       }

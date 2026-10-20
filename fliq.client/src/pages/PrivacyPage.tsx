@@ -1,4 +1,6 @@
+import { SeoMeta } from '@/components/SeoMeta';
 import { Card } from '@/components/ui';
+import { privacyMeta } from '@/lib/seo';
 import styles from './PrivacyPage.module.css';
 
 const UPDATED = '20 października 2026';
@@ -7,7 +9,7 @@ const UPDATED = '20 października 2026';
 export function PrivacyPage() {
   return (
     <Card as="article" enter="cardIn" className={styles.card}>
-      <title>Polityka prywatności · Fliq</title>
+      <SeoMeta meta={privacyMeta} />
       <h1 className={styles.title}>Polityka prywatności</h1>
       <p className={styles.muted}>Ostatnia zmiana: {UPDATED}</p>
 

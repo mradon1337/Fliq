@@ -13,13 +13,14 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
 ## Mapa
 - `src/data/words.csv` — słownik (źródło, edytowalny); wtyczka `build/compactWordsCsv.ts` kompaktuje go przy imporcie `?compact`.
   `src/data/categories.ts` — słowa kategorii talii.
-- SEO: `src/lib/seo` (adres kanoniczny, strony w indeksie i z `noindex`); `build/seoFiles.ts` zapisuje przy buildzie `sitemap.xml`;
-  `public/robots.txt`; ogólne meta i JSON-LD w `index.html` (`main.tsx` usuwa statyczny `<title>`).
+- SEO: `src/lib/seo` (adres kanoniczny, strony w indeksie i z `noindex`, tytuły i opisy stron — komponent `SeoMeta`);
+  `src/seo/staticPages.tsx` — statyczny HTML stron z mapy (strona główna, słownik, talie, polityka): `build/seoFiles.ts` zapisuje go
+  przy buildzie jako `dist/<trasa>/index.html` razem z `sitemap.xml`, a pustą powłokę dla reszty tras jako `dist/app.html`.
+  Ogólne meta i JSON-LD w `index.html`; `main.tsx` usuwa statyczne `<title>`/opis/canonical, React podmienia treść `#root`.
+  `public/robots.txt`. Serwer podaje stronę statyczną, gdy jest, inaczej `app.html` (nieznana trasa: 404).
 - `src/lib/` — logika bez Reacta: `words` (pytania, kolejność nauki), `mastery` (postęp, zaliczanie 3× z rzędu, `mergeProgress`),
   `streak`, `goal` (cel dnia), `stats`, `decks`, `search`, `speech`, `xp` (XP za tryby), `league` (nazwy lig, strefy),
   `accountApi` (`/api/auth`, `/api/progress`), `leagueApi` (`/api/league`; hook `hooks/useLeague`).
-- SEO: `lib/seo` (adres kanoniczny, strony do indeksu / `noindex`), `build/seoFiles.ts` (sitemap.xml przy buildzie), `public/robots.txt`,
-  metadane i JSON-LD w `index.html`. Serwer: `SpaRoutes.cs` (nieznana trasa → 404), przekierowanie 301 na `Seo:CanonicalHost`.
 - Układ: `layout/Sidebar` (≥ 900px) i `layout/MobileNav` (telefon: górny pasek, zakładki na dole, arkusz „Więcej”); wspólne `layout/Settings`.
 - Konteksty: `theme/`, `direction/`, `speech/`, `progress/` (localStorage `fliq-progress-v2`), `account/` (logowanie + synchronizacja).
   Wzorzec: `xContext.ts` + `XProvider.tsx` + `useX.ts`.

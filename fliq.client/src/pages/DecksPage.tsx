@@ -1,7 +1,9 @@
 import { DeckCard } from '@/components/DeckCard';
+import { SeoMeta } from '@/components/SeoMeta';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
 import { deckDefinitions, deckGroups, deckSummary } from '@/lib/decks';
+import { decksMeta } from '@/lib/seo';
 import { useWordProgress } from '@/progress/useWordProgress';
 import anim from '@/styles/animations.module.css';
 import styles from './DecksPage.module.css';
@@ -12,7 +14,7 @@ export function DecksPage() {
 
   return (
     <div className={styles.page}>
-      <title>Talie · Fliq</title>
+      <SeoMeta meta={decksMeta} />
 
       <h1 className={cx(styles.title, anim.rise)}>Talie</h1>
       {deckGroups.map((group, g) => {

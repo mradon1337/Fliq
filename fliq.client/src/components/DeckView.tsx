@@ -1,11 +1,13 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { WordList } from '@/components/WordList';
+import { SeoMeta } from './SeoMeta';
 import { Button, Card, ProgressBar } from '@/components/ui';
 import { useWords } from '@/hooks/useWords';
 import { deckPage, deckSummary, deckWords, isDynamicDeck, type DeckDefinition } from '@/lib/decks';
 import { formatNumber, formatPercent, plural } from '@/lib/format';
 import { missCount } from '@/lib/mastery';
+import { deckMeta } from '@/lib/seo';
 import { useWordProgress } from '@/progress/useWordProgress';
 import type { Word } from '@/types/models';
 import styles from './DeckView.module.css';
@@ -56,7 +58,7 @@ export function DeckView({ deck, back }: DeckViewProps) {
 
   return (
     <div className={styles.page}>
-      <title>{`${deck.name} · Fliq`}</title>
+      {dynamic ? <title>{`${deck.name} · Fliq`}</title> : <SeoMeta meta={deckMeta(deck, wordCount)} />}
       {backLink}
 
       <Card tone={deck.tone} enter="cardIn" className={styles.hero}>

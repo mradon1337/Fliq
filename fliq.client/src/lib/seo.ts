@@ -1,3 +1,4 @@
+import { formatNumber } from '@/lib/format';
 import { deckDefinitions } from '@/lib/decks';
 
 /*
@@ -34,4 +35,42 @@ const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&
 export function sitemapXml(paths: readonly string[], lastModified: string): string {
   const urls = paths.map((path) => `  <url>\n    <loc>${escapeXml(canonicalUrl(path))}</loc>\n    <lastmod>${lastModified}</lastmod>\n  </url>`);
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
+}
+
+export interface PageMeta {
+  title: string;
+  description: string;
+}
+
+/* Tytuły i opisy stron w indeksie — te same w aplikacji (React) i w statycznym HTML-u (src/seo/staticPages.tsx). */
+
+export const homeMeta: PageMeta = {
+  title: 'Fliq — 10 000 angielskich słówek za darmo',
+  description:
+    'Naucz się 10 000 najczęstszych angielskich słówek w krótkich codziennych rundach: quiz, fiszki i wpisywanie. Za darmo, bez rejestracji, po polsku.',
+};
+
+export const wordsMeta: PageMeta = {
+  title: 'Słownik: 10 000 najczęstszych angielskich słów z tłumaczeniem · Fliq',
+  description:
+    'Najczęstsze angielskie słowa z polskim tłumaczeniem, częścią mowy i poziomem od A2 do C1. Wyszukaj słowo i dodaj je do nauki.',
+};
+
+export const decksMeta: PageMeta = {
+  title: 'Talie angielskich słówek: poziomy, części mowy i tematy · Fliq',
+  description:
+    'Talie słówek od podstaw A2 do zaawansowanych C1, rzeczowniki i czasowniki oraz tematy: jedzenie, podróże, praca, zdrowie. Ucz się za darmo.',
+};
+
+export const privacyMeta: PageMeta = {
+  title: 'Polityka prywatności · Fliq',
+  description: 'Jakie dane zapisuje Fliq bez logowania i po zalogowaniu kontem Google, i jak je usunąć.',
+};
+
+export function deckMeta(deck: { name: string; description: string }, wordCount: number): PageMeta {
+  const count = formatNumber(wordCount);
+  return {
+    title: `${deck.name}: ${count} angielskich słówek z tłumaczeniem · Fliq`,
+    description: `${deck.description} ${count} słów z polskim tłumaczeniem — ucz się ich za darmo w quizie, na fiszkach i wpisując.`,
+  };
 }

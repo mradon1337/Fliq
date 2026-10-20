@@ -1,10 +1,12 @@
 import { useDeferredValue, useId } from 'react';
 import { useSearchParams } from 'react-router';
+import { SeoMeta } from '@/components/SeoMeta';
 import { WordList } from '@/components/WordList';
 import { useWords } from '@/hooks/useWords';
 import { cx } from '@/lib/cx';
 import { formatNumber, plural } from '@/lib/format';
 import { searchWords } from '@/lib/search';
+import { wordsMeta } from '@/lib/seo';
 import anim from '@/styles/animations.module.css';
 import styles from './WordsPage.module.css';
 
@@ -31,7 +33,7 @@ export function WordsPage() {
 
   return (
     <div className={styles.page}>
-      <title>Słówka · Fliq</title>
+      <SeoMeta meta={wordsMeta} />
 
       <h1 className={cx(styles.title, anim.rise)}>Słówka</h1>
 

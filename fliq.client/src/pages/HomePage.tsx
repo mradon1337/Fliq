@@ -4,6 +4,7 @@ import { useAccount } from '@/account/useAccount';
 import { GoalPicker } from '@/components/GoalPicker';
 import { LeagueRow } from '@/components/LeagueRow';
 import { ModeCard } from '@/components/ModeCard';
+import { SeoMeta } from '@/components/SeoMeta';
 import { Button, Card, ProgressBar, ProgressRing, type IconName } from '@/components/ui';
 import { userStats } from '@/data/mock';
 import { useLeague } from '@/hooks/useLeague';
@@ -14,6 +15,7 @@ import { formatNumber, formatPercent, plural } from '@/lib/format';
 import { goalStatus } from '@/lib/goal';
 import { aroundMe, leagueEntries, tierOf } from '@/lib/league';
 import { isMastered, nextToLearn } from '@/lib/mastery';
+import { homeMeta } from '@/lib/seo';
 import { cefrLevel, learnableWords } from '@/lib/words';
 import type { ThemedTone } from '@/types/models';
 import anim from '@/styles/animations.module.css';
@@ -51,27 +53,59 @@ export function HomePage() {
   const goal = goalStatus(progress);
   const [choosingGoal, setChoosingGoal] = useState(false);
   const wordsLeft = totalWords - learnedWords;
+  // Pierwsza wizyta (także z wyszukiwarki): zamiast panelu powitanie z tym, czym jest Fliq i jak działa
+  const newVisitor = learnedWords === 0 && Object.keys(progress.activity).length === 0;
+  const loginButton = account.enabled && account.status === 'signed-out' && (
+    <Button variant="outline" to="/logowanie" state={{ from: location.pathname }}>
+      Zaloguj się
+    </Button>
+  );
 
   return (
     <div className={styles.page}>
-      <title>Fliq — 10 000 angielskich słówek za darmo</title>
+      <SeoMeta meta={homeMeta} />
 
-      <div className={cx(styles.header, anim.rise)}>
-        <div className={styles.greeting}>
-          <span className={styles.hello}>Hej, gotowy na rundę?</span>
-          <h1 className={styles.title}>
-            {goal.reached ? 'Cel dnia zrobiony!' : `Dziś ${goal.left} ${plural(goal.left, 'słówko', 'słówka', 'słówek')} do celu`}
+      {newVisitor ? (
+        <Card as="section" enter="rise" className={styles.welcome} aria-labelledby="powitanie">
+          <h1 id="powitanie" className={styles.title}>
+            {formatNumber(totalWords)} angielskich słówek za darmo
           </h1>
-        </div>
-        <div className={styles.actions}>
-          {account.enabled && account.status === 'signed-out' && (
-            <Button variant="outline" to="/logowanie" state={{ from: location.pathname }}>
-              Zaloguj się
+          <p className={styles.welcomeLead}>
+            Krótkie codzienne rundy po polsku: quiz, fiszki i wpisywanie. Bez rejestracji — postęp zapisuje się w tej
+            przeglądarce.
+          </p>
+          <ol className={styles.steps} aria-label="Jak to działa">
+            <li>
+              <strong>Graj krótkie rundy</strong> — wybierz tłumaczenie z czterech albo wpisz je sam.
+            </li>
+            <li>
+              <strong>Trafiaj 3 razy z rzędu</strong> — wtedy słowo jest zaliczone, a błąd zeruje licznik.
+            </li>
+            <li>
+              <strong>Idź w górę listy</strong> — od najczęstszych słów (A2) do zaawansowanych (C1).
+            </li>
+          </ol>
+          <div className={styles.actions}>
+            <Button to="/quiz" size="lg">
+              Zacznij — bez rejestracji
             </Button>
-          )}
-          <Button to="/quiz">Szybka runda</Button>
+            {loginButton}
+          </div>
+        </Card>
+      ) : (
+        <div className={cx(styles.header, anim.rise)}>
+          <div className={styles.greeting}>
+            <span className={styles.hello}>Hej, gotowy na rundę?</span>
+            <h1 className={styles.title}>
+              {goal.reached ? 'Cel dnia zrobiony!' : `Dziś ${goal.left} ${plural(goal.left, 'słówko', 'słówka', 'słówek')} do celu`}
+            </h1>
+          </div>
+          <div className={styles.actions}>
+            {loginButton}
+            <Button to="/quiz">Szybka runda</Button>
+          </div>
         </div>
-      </div>
+      )}
 
       <div className={styles.stats}>
         <Card as="section" enter="rise" delay={0.05} className={styles.collection} aria-label="Kolekcja">

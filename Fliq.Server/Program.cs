@@ -128,20 +128,30 @@ app.MapControllers().RequireRateLimiting("api");
 // Do sprawdzania po wdrożeniu i do monitoringu: serwer działa i baza odpowiada
 app.MapGet("/api/health", (FliqDatabase db) => db.IsHealthy() ? Results.Ok(new { status = "ok" }) : Results.StatusCode(503));
 
-// Nieznany adres API to 404, a nie strona aplikacji; reszta adresów to trasy Reacta (index.html) —
-// z kodem 404, gdy takiej trasy nie ma (SpaRoutes), żeby wyszukiwarki nie brały ich za strony
+// Nieznany adres API to 404, a nie strona aplikacji. Reszta to trasy Reacta:
+// - strony w indeksie mają gotowy HTML z treścią (build/seoFiles.ts we fliq.client): talie/jedzenie/index.html,
+// - pozostałe dostają pustą powłokę aplikacji (app.html; starsze wydania — index.html),
+// - adres, którego aplikacja nie zna, tę samą powłokę z kodem 404 (SpaRoutes), żeby wyszukiwarki nie brały go za stronę.
 app.MapFallback("/api/{**rest}", () => Results.NotFound());
 app.MapFallback(async (HttpContext context, IWebHostEnvironment environment) =>
 {
-    var index = environment.WebRootFileProvider.GetFileInfo("index.html");
-    if (!index.Exists)
+    var files = environment.WebRootFileProvider;
+    var known = SpaRoutes.IsKnown(context.Request.Path);
+    var relative = (context.Request.Path.Value ?? "").Trim('/');
+    var page = known ? files.GetFileInfo(relative.Length == 0 ? "index.html" : $"{relative}/index.html") : null;
+    if (page is not { Exists: true })
+    {
+        page = files.GetFileInfo("app.html");
+        if (!page.Exists) page = files.GetFileInfo("index.html");
+    }
+    if (!page.Exists)
     {
         context.Response.StatusCode = StatusCodes.Status404NotFound;
         return;
     }
-    context.Response.StatusCode = SpaRoutes.IsKnown(context.Request.Path) ? StatusCodes.Status200OK : StatusCodes.Status404NotFound;
+    context.Response.StatusCode = known ? StatusCodes.Status200OK : StatusCodes.Status404NotFound;
     context.Response.ContentType = "text/html; charset=utf-8";
-    await context.Response.SendFileAsync(index);
+    await context.Response.SendFileAsync(page);
 });
 
 app.Run();

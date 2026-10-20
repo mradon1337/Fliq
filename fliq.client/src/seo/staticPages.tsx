@@ -1,0 +1,273 @@
+/* eslint-disable react-refresh/only-export-components -- plik nie trafia do przeglądarki: generuje HTML przy budowaniu */
+import type { ReactNode } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { emptyProgress } from '@/lib/mastery';
+import { deckDefinitions, deckGroups, deckWords } from '@/lib/decks';
+import { formatNumber } from '@/lib/format';
+import { canonicalUrl, deckMeta, decksMeta, homeMeta, privacyMeta, wordsMeta, SITE_URL, type PageMeta } from '@/lib/seo';
+import { cefrLevel, partOfSpeechLabel } from '@/lib/words';
+import { XP_REWARD } from '@/lib/xp';
+import { PrivacyPage } from '@/pages/PrivacyPage';
+import type { Word } from '@/types/models';
+
+/*
+ * Statyczny HTML stron w indeksie, generowany przy budowaniu (build/seoFiles.ts) — dla wyszukiwarek i botów AI,
+ * które nie uruchamiają JavaScriptu, i na pierwszy widok, zanim wczyta się aplikacja. React po starcie podmienia
+ * zawartość #root na aplikację, więc treść musi mówić to samo co strony w aplikacji, tylko prościej.
+ */
+
+export interface StaticPage extends PageMeta {
+  path: string;
+  /** Treść do wstawienia w #root. */
+  html: string;
+  /** Dodatkowe dane strukturalne (WebSite i WebApplication są w index.html). */
+  jsonLd: object[];
+}
+
+/** Tyle słów pokazujemy w tabeli talii — resztę zobaczy w aplikacji. */
+const TABLE_LIMIT = 300;
+
+const byRank = (words: readonly Word[]) => [...words].sort((a, b) => a.rank - b.rank);
+
+function breadcrumbs(items: ReadonlyArray<{ name: string; path: string }>): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({ '@type': 'ListItem', position: i + 1, name: item.name, item: canonicalUrl(item.path) })),
+  };
+}
+
+function Layout({ children }: { children: ReactNode }) {
+  return (
+    <div className="seo-static">
+      <nav aria-label="Główna nawigacja">
+        <a href="/" className="seo-logo">
+          fliq.
+        </a>{' '}
+        <a href="/talie">Talie</a> <a href="/slowka">Słówka</a> <a href="/quiz">Quiz</a> <a href="/fiszki">Fiszki</a>
+      </nav>
+      <main>{children}</main>
+      <footer>
+        <a href="/prywatnosc">Polityka prywatności</a>
+      </footer>
+    </div>
+  );
+}
+
+function WordTable({ words, caption }: { words: readonly Word[]; caption: string }) {
+  return (
+    <table>
+      <caption>{caption}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Angielski</th>
+          <th scope="col">Polski</th>
+          <th scope="col">Część mowy</th>
+          <th scope="col">Poziom</th>
+        </tr>
+      </thead>
+      <tbody>
+        {words.map((word) => (
+          <tr key={word.id}>
+            <td lang="en">
+              <a href={`/slowka/${word.id}`}>{word.en}</a>
+            </td>
+            <td>{word.plAll.join(', ')}</td>
+            <td>{partOfSpeechLabel(word)}</td>
+            <td>{cefrLevel(word)}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function HowItWorks() {
+  return (
+    <>
+      <h2>Jak to działa</h2>
+      <ol>
+        <li>Grasz krótką rundę: wybierasz tłumaczenie z czterech, wpisujesz je sam albo przeglądasz fiszki.</li>
+        <li>Słowo jest zaliczone, gdy trafisz je 3 razy z rzędu — błąd zeruje licznik, więc zostaje tylko to, co umiesz.</li>
+        <li>
+          Zaczynasz od najczęstszych słów i idziesz w górę listy, od poziomu A2 do C1. Cel dnia, seria dni i statystyki
+          pilnują regularności.
+        </li>
+      </ol>
+    </>
+  );
+}
+
+function deckCount(deck: (typeof deckDefinitions)[number], words: readonly Word[]) {
+  return deckWords(deck, words, emptyProgress).length;
+}
+
+function DeckLinks({ words }: { words: readonly Word[] }) {
+  return (
+    <>
+      {deckGroups.map((group) => (
+        <section key={group.id}>
+          <h3>{group.title}</h3>
+          <ul>
+            {deckDefinitions
+              .filter((deck) => deck.group === group.id)
+              .map((deck) => (
+                <li key={deck.id}>
+                  <a href={`/talie/${deck.id}`}>{deck.name}</a> ({deck.levelLabel}, {formatNumber(deckCount(deck, words))} słów) —{' '}
+                  {deck.description}
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
+    </>
+  );
+}
+
+function homePage(words: readonly Word[]): StaticPage {
+  const html = (
+    <Layout>
+      <h1>10 000 angielskich słówek za darmo</h1>
+      <p>
+        Fliq to darmowa aplikacja do nauki {formatNumber(words.length)} najczęstszych angielskich słów, po polsku. Krótkie
+        codzienne rundy, bez rejestracji — postęp zapisuje się w przeglądarce, a po zalogowaniu kontem Google także na
+        koncie.
+      </p>
+      <p>
+        <a href="/quiz" className="seo-cta">
+          Zacznij — bez rejestracji
+        </a>
+      </p>
+      <HowItWorks />
+      <h2>Tryby nauki</h2>
+      <ul>
+        <li>
+          <a href="/quiz">Szybki wybór</a> — cztery odpowiedzi, {XP_REWARD.quiz} XP za trafienie.
+        </li>
+        <li>
+          <a href="/wpisz">Wpisz sam</a> — tłumaczenie wpisujesz z klawiatury, {XP_REWARD.type} XP za trafienie.
+        </li>
+        <li>
+          <a href="/fiszki">Fiszki</a> — szybki przegląd słów bez oceniania.
+        </li>
+      </ul>
+      <h2>Talie słówek</h2>
+      <DeckLinks words={words} />
+      <p>
+        Całą listę przejrzysz w <a href="/slowka">słowniku</a>.
+      </p>
+    </Layout>
+  );
+  return { path: '/', ...homeMeta, html: renderToStaticMarkup(html), jsonLd: [] };
+}
+
+function wordsPage(words: readonly Word[]): StaticPage {
+  const top = byRank(words).slice(0, TABLE_LIMIT);
+  const html = (
+    <Layout>
+      <h1>Słówka</h1>
+      <p>
+        {formatNumber(words.length)} najczęstszych angielskich słów z polskim tłumaczeniem, częścią mowy i poziomem. W
+        aplikacji wyszukasz każde z nich po angielsku albo po polsku i dodasz do nauki.
+      </p>
+      <WordTable words={top} caption={`${TABLE_LIMIT} najczęstszych angielskich słów`} />
+    </Layout>
+  );
+  return {
+    path: '/slowka',
+    ...wordsMeta,
+    html: renderToStaticMarkup(html),
+    jsonLd: [breadcrumbs([{ name: 'Fliq', path: '/' }, { name: 'Słówka', path: '/slowka' }])],
+  };
+}
+
+function decksPage(words: readonly Word[]): StaticPage {
+  const html = (
+    <Layout>
+      <h1>Talie</h1>
+      <p>
+        Talia to wycinek słownika: poziom trudności, część mowy albo temat. Każdą możesz ćwiczyć osobno w quizie, na
+        fiszkach i wpisując tłumaczenia.
+      </p>
+      <DeckLinks words={words} />
+    </Layout>
+  );
+  return {
+    path: '/talie',
+    ...decksMeta,
+    html: renderToStaticMarkup(html),
+    jsonLd: [breadcrumbs([{ name: 'Fliq', path: '/' }, { name: 'Talie', path: '/talie' }])],
+  };
+}
+
+function deckPage(deck: (typeof deckDefinitions)[number], words: readonly Word[]): StaticPage {
+  const list = byRank(deckWords(deck, words, emptyProgress));
+  const shown = list.slice(0, TABLE_LIMIT);
+  const meta = deckMeta(deck, list.length);
+  const path = `/talie/${deck.id}`;
+  const html = (
+    <Layout>
+      <p>
+        <a href="/talie">← Wszystkie talie</a>
+      </p>
+      <h1>{deck.name}</h1>
+      <p>{deck.description}</p>
+      <p>
+        Talia ma {formatNumber(list.length)} angielskich słów ({deck.levelLabel}). Ćwiczysz je w quizie, wpisując
+        tłumaczenie albo na fiszkach — słowo jest zaliczone po trzech dobrych odpowiedziach z rzędu.{' '}
+        <a href={`/quiz?talia=${deck.id}`}>Ucz się tej talii</a>
+      </p>
+      <WordTable
+        words={shown}
+        caption={
+          list.length > shown.length
+            ? `${shown.length} najczęstszych z ${formatNumber(list.length)} słów talii`
+            : `Wszystkie słowa talii (${list.length})`
+        }
+      />
+    </Layout>
+  );
+  return {
+    path,
+    ...meta,
+    html: renderToStaticMarkup(html),
+    jsonLd: [
+      breadcrumbs([
+        { name: 'Fliq', path: '/' },
+        { name: 'Talie', path: '/talie' },
+        { name: deck.name, path },
+      ]),
+      {
+        '@context': 'https://schema.org',
+        '@type': 'DefinedTermSet',
+        '@id': `${SITE_URL}${path}#slowa`,
+        name: `${deck.name} — angielskie słówka`,
+        url: canonicalUrl(path),
+        inLanguage: 'pl-PL',
+        hasDefinedTerm: shown.slice(0, 50).map((word) => ({
+          '@type': 'DefinedTerm',
+          name: word.en,
+          inLanguage: 'en',
+          description: word.plAll.join(', '),
+        })),
+      },
+    ],
+  };
+}
+
+function privacyPage(): StaticPage {
+  // Ta sama strona co w aplikacji; jej <title> trafia do <head> osobno
+  const html = renderToStaticMarkup(
+    <Layout>
+      <PrivacyPage />
+    </Layout>,
+  )
+    .replace(/<title>.*?<\/title>/, '')
+    .replace(/<meta name="description"[^>]*>/, '');
+  return { path: '/prywatnosc', ...privacyMeta, html, jsonLd: [] };
+}
+
+/** Wszystkie strony statyczne — te same adresy co w sitemap.xml. */
+export function staticPages(words: readonly Word[]): StaticPage[] {
+  return [homePage(words), wordsPage(words), decksPage(words), ...deckDefinitions.map((deck) => deckPage(deck, words)), privacyPage()];
+}
