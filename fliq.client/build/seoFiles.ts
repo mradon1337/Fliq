@@ -88,9 +88,14 @@ export function seoFiles(): Plugin {
       outDir = path.resolve(config.root, config.build.outDir);
     },
     async closeBundle() {
+      // Własny katalog podręczny i bez optymalizacji zależności dla przeglądarki: build działa w trybie produkcyjnym,
+      // więc ten serwer nadpisałby wspólne node_modules/.vite produkcyjnym Reactem, a działający `vite` (np. z VS)
+      // podałby go przeglądarce — „_jsxDEV is not a function” na każdej stronie.
       const server = await createServer({
         configFile: false,
         root,
+        cacheDir: path.join(root, 'node_modules/.vite-seo'),
+        optimizeDeps: { noDiscovery: true, include: [] },
         logLevel: 'error',
         appType: 'custom',
         server: { middlewareMode: true, hmr: false, ws: false },
