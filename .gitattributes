@@ -61,3 +61,7 @@
 #*.PDF   diff=astextplain
 #*.rtf   diff=astextplain
 #*.RTF   diff=astextplain
+# Skrypty i pliki konfiguracyjne serwera zawsze z końcami linii LF (bash i systemd nie znoszą CRLF)
+*.sh text eol=lf
+deploy/* text eol=lf
+.github/** text eol=lf
