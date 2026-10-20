@@ -108,17 +108,23 @@ export const privacyMeta: PageMeta = {
 
 /** Strona słowa: pod zapytania „kitchen po polsku”, „kitchen tłumaczenie”, „kitchen wymowa”. */
 export function wordMeta(word: Word, details: WordDetails): PageMeta {
-  const extras = [details.ipa && `Wymowa ${details.ipa}`, details.examples.length > 0 && 'przykładowe zdania z tłumaczeniem']
-    .filter(Boolean)
-    .join(', ');
+  const intro = `„${word.en}” po polsku to ${word.plAll.join(', ')} (${partOfSpeechLabel(word)}, poziom ${cefrLevel(word)}).`;
+  const ipa = details.ipa ? ` Wymowa ${details.ipa}.` : '';
+  // Przykład zamiast stałego zdania na końcu — każdy opis inny, a od razu widać słowo w użyciu
+  const example = details.examples[0];
+  const withTranslation = example && ` Przykład: „${example.en}” — ${example.pl}`;
+  const exampleOnly = example && ` Przykład: „${example.en}”`;
+  const ending =
+    [withTranslation, exampleOnly].find((text) => text && (intro + ipa + text).length <= DESCRIPTION_LIMIT) ??
+    ' Naucz się tego słowa za darmo we Fliq.';
   return {
     title: `${word.en} po polsku — ${word.plAll.slice(0, 2).join(', ')}: tłumaczenie, wymowa · Fliq`,
-    description:
-      `„${word.en}” po polsku to ${word.plAll.join(', ')} (${partOfSpeechLabel(word)}, poziom ${cefrLevel(word)}). ` +
-      (extras ? `${extras.charAt(0).toUpperCase()}${extras.slice(1)}. ` : '') +
-      'Naucz się tego słowa za darmo we Fliq.',
+    description: intro + ipa + ending,
   };
 }
+
+/** Mniej więcej tyle znaków opisu pokazuje Google w wynikach. */
+const DESCRIPTION_LIMIT = 170;
 
 export function deckMeta(deck: { id: string; name: string; description: string }, wordCount: number): PageMeta {
   const count = formatNumber(wordCount);

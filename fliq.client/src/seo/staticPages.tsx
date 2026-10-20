@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { fitText } from '@/lib/fitText';
 import { emptyProgress } from '@/lib/mastery';
-import { deckDefinitions, deckGroups, deckWords } from '@/lib/decks';
+import { deckDefinitions, deckGroups, deckWords, decksWith } from '@/lib/decks';
 import { formatNumber } from '@/lib/format';
 import {
   aboutMeta,
@@ -19,7 +19,7 @@ import {
   SITE_URL,
   type PageMeta,
 } from '@/lib/seo';
-import { cefrLevel, partOfSpeechLabel, relatedWords, translationGroups, wordPath } from '@/lib/words';
+import { cefrLevel, neighborWords, partOfSpeechLabel, relatedWords, translationGroups, wordPath } from '@/lib/words';
 import { detailsFile, loadWordDetails, type WordDetails } from '@/data/wordDetails';
 import { XP_REWARD } from '@/lib/xp';
 import { DeckGuide } from '@/components/DeckGuide';
@@ -182,7 +182,8 @@ function homePage(words: readonly Word[]): StaticPage {
 }
 
 function wordsPage(words: readonly Word[]): StaticPage {
-  const top = byRank(words).slice(0, TABLE_LIMIT);
+  // Cała pierwsza partia stron słów — inaczej część z nich byłaby osiągalna tylko z mapy strony
+  const top = byRank(words).filter((word) => word.rank <= INDEXED_WORD_RANK);
   const html = (
     <Layout>
       <h1>Słówka</h1>
@@ -190,7 +191,7 @@ function wordsPage(words: readonly Word[]): StaticPage {
         {formatNumber(words.length)} najczęstszych angielskich słów z polskim tłumaczeniem, częścią mowy i poziomem. W
         aplikacji wyszukasz każde z nich po angielsku albo po polsku i dodasz do nauki.
       </p>
-      <WordTable words={top} caption={`${TABLE_LIMIT} najczęstszych angielskich słów`} />
+      <WordTable words={top} caption={`${formatNumber(INDEXED_WORD_RANK)} najczęstszych angielskich słów`} />
     </Layout>
   );
   return {
@@ -237,6 +238,8 @@ function deckPage(deck: (typeof deckDefinitions)[number], words: readonly Word[]
         tłumaczenie albo na fiszkach — słowo jest zaliczone po trzech dobrych odpowiedziach z rzędu.{' '}
         <a href={`/quiz?talia=${deck.id}`}>Ucz się tej talii</a>
       </p>
+      {/* Opis przed tabelą: treść do przeczytania (i zacytowania) od razu, a nie pod 300 wierszami */}
+      {deckGuides[deck.id] && <DeckGuide name={deck.name} guide={deckGuides[deck.id]!} />}
       <WordTable
         words={shown}
         caption={
@@ -245,7 +248,6 @@ function deckPage(deck: (typeof deckDefinitions)[number], words: readonly Word[]
             : `Wszystkie słowa talii (${list.length})`
         }
       />
-      {deckGuides[deck.id] && <DeckGuide name={deck.name} guide={deckGuides[deck.id]!} />}
     </Layout>
   );
   return {
@@ -304,6 +306,8 @@ function wordPage(word: Word, details: WordDetails, words: readonly Word[]): Sta
   const path = wordPath(word);
   const groups = translationGroups(word, words);
   const related = relatedWords(word, words, groups.flatMap((group) => group.words));
+  const decks = decksWith(word);
+  const { previous, next } = neighborWords(word, words);
   const html = (
     <Layout>
       <p>
@@ -347,6 +351,30 @@ function wordPage(word: Word, details: WordDetails, words: readonly Word[]): Sta
           <WordLinks words={related} />
         </>
       )}
+      {decks.length > 0 && (
+        <>
+          <h2>W taliach</h2>
+          <ul>
+            {decks.map((deck) => (
+              <li key={deck.id}>
+                <a href={`/talie/${deck.id}`}>{deck.name}</a> ({deck.levelLabel})
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+      <p>
+        {previous && (
+          <>
+            Poprzednie słowo: <a href={wordPath(previous)}>{previous.en}</a> ({previous.pl}).{' '}
+          </>
+        )}
+        {next && (
+          <>
+            Następne słowo: <a href={wordPath(next)}>{next.en}</a> ({next.pl}).
+          </>
+        )}
+      </p>
       <p>
         <a href="/quiz" className="seo-cta">
           Ucz się słówek za darmo

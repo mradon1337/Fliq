@@ -12,7 +12,18 @@ import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { formatNumber, plural } from '@/lib/format';
 import { isMastered, isQueued, MASTERY_TARGET, missCount, wordStreak } from '@/lib/mastery';
-import { cefrLevel, findWord, findWordBySlug, partOfSpeechLabel, relatedWords, translationGroups, wordPath } from '@/lib/words';
+import { cx } from '@/lib/cx';
+import { decksWith } from '@/lib/decks';
+import {
+  cefrLevel,
+  findWord,
+  findWordBySlug,
+  neighborWords,
+  partOfSpeechLabel,
+  relatedWords,
+  translationGroups,
+  wordPath,
+} from '@/lib/words';
 import type { Word } from '@/types/models';
 import styles from './WordPage.module.css';
 import { fitText } from '@/lib/fitText';
@@ -59,6 +70,8 @@ export function WordPage() {
   const others = word.plAll.slice(1);
   const groups = translationGroups(word, words);
   const related = relatedWords(word, words, groups.flatMap((group) => group.words));
+  const decks = decksWith(word);
+  const { previous, next } = neighborWords(word, words);
   const streak = wordStreak(progress, word.id);
   const masteredDay = progress.mastered[word.id];
   const queued = isQueued(progress, word.id);
@@ -197,6 +210,36 @@ export function WordPage() {
           {wordList(related)}
         </Card>
       )}
+
+      {decks.length > 0 && (
+        <Card as="section" className={styles.section} aria-labelledby="talie">
+          <h2 id="talie" className={styles.sectionTitle}>
+            W taliach
+          </h2>
+          <ul className={styles.chips}>
+            {decks.map((deck) => (
+              <li key={deck.id}>
+                <Link to={`/talie/${deck.id}`} className={styles.chip}>
+                  <b>{deck.name}</b> <span>{deck.levelLabel}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+
+      <nav className={styles.neighbors} aria-label="Sąsiednie słowa na liście częstości">
+        {previous && (
+          <Link to={wordPath(previous)} state={linkState} className={styles.neighbor}>
+            ← <b lang="en">{previous.en}</b> <span lang="pl">{previous.pl}</span>
+          </Link>
+        )}
+        {next && (
+          <Link to={wordPath(next)} state={linkState} className={cx(styles.neighbor, styles.neighborNext)}>
+            <b lang="en">{next.en}</b> <span lang="pl">{next.pl}</span> →
+          </Link>
+        )}
+      </nav>
 
       <p className={styles.external}>
         Więcej przykładów:{' '}

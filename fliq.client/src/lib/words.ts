@@ -51,6 +51,11 @@ interface WordIndex {
   byPl: Map<string, Word[]>;
   byId: Map<string, Word>;
   bySlug: Map<string, Word>;
+  /** Hasła od najczęstszego i miejsce każdego na tej liście (sąsiednie słowa). */
+  ranked: Word[];
+  position: Map<string, number>;
+  /** Angielskie hasła małymi literami (słowa złożone: room → roommate). */
+  english: Set<string>;
 }
 
 const indexes = new WeakMap<readonly Word[], WordIndex>();
@@ -64,7 +69,17 @@ function addTo(map: Map<string, Word[]>, key: string, word: Word) {
 function indexOf(words: readonly Word[]): WordIndex {
   let index = indexes.get(words);
   if (!index) {
-    index = { byPos: new Map(), byPosLevel: new Map(), byPl: new Map(), byId: new Map(), bySlug: new Map() };
+    const ranked = [...words].sort((a, b) => a.rank - b.rank);
+    index = {
+      byPos: new Map(),
+      byPosLevel: new Map(),
+      byPl: new Map(),
+      byId: new Map(),
+      bySlug: new Map(),
+      ranked,
+      position: new Map(ranked.map((word, i) => [word.id, i])),
+      english: new Set(words.map((word) => word.en.toLowerCase())),
+    };
     for (const word of words) {
       index.byId.set(word.id, word);
       index.bySlug.set(wordSlug(word), word);
@@ -118,27 +133,76 @@ export interface TranslationGroup {
  */
 export function translationGroups(word: Word, words: readonly Word[], perGroup = 8): TranslationGroup[] {
   const { byPl } = indexOf(words);
+  // Słowo z kilkoma wspólnymi tłumaczeniami (robić, zrobić → make) tylko w pierwszej grupie
+  const shown = new Set([word.id]);
   return word.plAll
-    .map((pl) => ({
-      pl,
-      words: (byPl.get(normalizeAnswer(pl)) ?? []).filter((other) => other.id !== word.id).sort(byRank).slice(0, perGroup),
-    }))
+    .map((pl) => {
+      const list = (byPl.get(normalizeAnswer(pl)) ?? []).filter((other) => !shown.has(other.id)).sort(byRank).slice(0, perGroup);
+      for (const other of list) shown.add(other.id);
+      return { pl, words: list };
+    })
     .filter((group) => group.words.length > 0);
 }
 
-/** Słowa o podobnej pisowni po angielsku: room → bedroom, roommate; traveller → travel. */
+const SUFFIXES = new Set(
+  's es ed d ing er ers r est ly ily ness ment ments ful less able ible al ally ion ions tion ation ity ous ive ise ize y ist ism ship hood ance ence ant ent ic ical ward wards en ery age ish or ee'.split(' '),
+);
+const PREFIXES = new Set('un re dis in im il ir mis over under pre non out up co de anti inter sub super self'.split(' '));
+
+/**
+ * Czy dłuższe słowo powstało z krótszego: końcówka (travel → traveller, happy → happiness), przedrostek
+ * (happy → unhappy) albo złożenie z innym słowem ze słownika (room → bedroom; na końcu co najmniej 4 litery,
+ * bo car + pet to nie rodzina słów).
+ * Reguły są proste i czasem coś przepuszczą (cent → center) — ważniejsze, żeby nie łączyć słów przypadkowych.
+ */
+function derivedFrom(longer: string, shorter: string, isWord: (en: string) => boolean): boolean {
+  const last = shorter.at(-1);
+  if (longer.startsWith(shorter)) {
+    const rest = longer.slice(shorter.length);
+    if (rest === 'd' || rest === 'r') return last === 'e'; // use → used, user (ale nie car → card)
+    if (SUFFIXES.has(rest) || (rest.length >= 4 && isWord(rest))) return true;
+    // Podwojona spółgłoska przed końcówką od samogłoski: stop → stopped, travel → traveller (ale nie car → carry)
+    const ending = rest.slice(1);
+    if (rest[0] === last && /^[aeiou]/.test(ending) && SUFFIXES.has(ending)) return true;
+  }
+  if ((last === 'e' || last === 'y') && shorter.length >= 4) {
+    const rest = longer.startsWith(shorter.slice(0, -1)) ? longer.slice(shorter.length - 1) : '';
+    // e znika przed samogłoską (make → making), y przechodzi w i (happy → happiness; ale nie happy → happen)
+    if (last === 'e' && /^[aeiou]/.test(rest) && SUFFIXES.has(rest)) return true;
+    if (last === 'y' && rest.startsWith('i') && SUFFIXES.has(rest.slice(1))) return true;
+  }
+  if (longer.endsWith(shorter)) {
+    const head = longer.slice(0, -shorter.length);
+    // Przedrostek dopiero przy dłuższych słowach — przy krótkich to zwykle przypadek (cent → decent)
+    if ((shorter.length >= 5 && PREFIXES.has(head)) || (head.length >= 3 && isWord(head))) return true;
+  }
+  return false;
+}
+
+/** Słowa z tej samej rodziny: travel → traveller, travelling; happy → happiness, unhappy. */
 export function relatedWords(word: Word, words: readonly Word[], exclude: readonly Word[] = [], limit = 12): Word[] {
   const en = word.en.toLowerCase();
   if (en.length < 3) return [];
+  const { english } = indexOf(words);
+  const isWord = (candidate: string) => english.has(candidate);
   const skip = new Set([word.id, ...exclude.map((w) => w.id)]);
   return words
     .filter((other) => {
       if (skip.has(other.id)) return false;
       const otherEn = other.en.toLowerCase();
-      return otherEn.includes(en) || (otherEn.length >= 4 && en.includes(otherEn));
+      if (otherEn.length > en.length) return derivedFrom(otherEn, en, isWord);
+      return otherEn.length >= 3 && otherEn.length < en.length && derivedFrom(en, otherEn, isWord);
     })
     .sort(byRank)
     .slice(0, limit);
+}
+
+/** Poprzednie i następne słowo na liście częstości — linki między stronami słów. */
+export function neighborWords(word: Word, words: readonly Word[]): { previous?: Word; next?: Word } {
+  const { ranked, position } = indexOf(words);
+  const i = position.get(word.id);
+  if (i === undefined) return {};
+  return { previous: ranked[i - 1], next: ranked[i + 1] };
 }
 
 const isEnToPl = (direction: Direction) => direction === 'en-pl';

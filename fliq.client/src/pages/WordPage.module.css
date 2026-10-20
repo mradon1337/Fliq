@@ -7,6 +7,9 @@
 
 .back {
   align-self: flex-start;
+  /* Cel dotyku co najmniej 44 px wysokości */
+  padding: 11px 0;
+  margin: -11px 0;
   color: var(--mu);
   font-weight: 800;
   text-decoration: none;
@@ -96,15 +99,15 @@
 }
 
 .exampleEn .exampleSpeak {
-  width: 32px;
-  height: 32px;
-  margin-left: 2px;
+  width: 44px;
+  height: 44px;
+  margin: -6px 0 -6px 2px;
   vertical-align: middle;
 }
 
 .exampleEn .exampleSpeak svg {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
 }
 
 .examplePl {
@@ -178,7 +181,8 @@
 .chip {
   display: inline-flex;
   gap: 6px;
-  padding: 8px 14px;
+  /* 44 px wysokości — wygodny cel dotyku */
+  padding: 9px 14px;
   border-radius: var(--radius-pill);
   border: 2px solid var(--br);
   background: var(--s2);
@@ -194,6 +198,39 @@
 
 .chip span {
   color: var(--mu);
+}
+
+.neighbors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.neighbor {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--br);
+  background: var(--s2);
+  color: var(--tx);
+  text-decoration: none;
+}
+
+.neighbor:hover {
+  border-color: var(--acc);
+  color: var(--tx);
+}
+
+.neighbor span {
+  color: var(--mu);
+}
+
+.neighborNext {
+  margin-left: auto;
 }
 
 .external {

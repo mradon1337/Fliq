@@ -96,7 +96,35 @@ describe('translationGroups i relatedWords', () => {
     ]);
   });
 
-  it('znajduje słowa o podobnej pisowni', () => {
-    expect(relatedWords(room, words).map((w) => w.en)).toEqual(['bedroom']);
+  it('znajduje słowa z tej samej rodziny', () => {
+    // bedroom = bed + room: złożenie, gdy oba człony są w słowniku
+    expect(relatedWords(room, [...words, word('110', 'bed', 'łóżko')]).map((w) => w.en)).toEqual(['bedroom']);
+    expect(relatedWords(room, words).map((w) => w.en)).toEqual([]);
+    const family = [
+      word('201', 'happy', 'szczęśliwy', 'adj'),
+      word('202', 'happiness', 'szczęście'),
+      word('203', 'unhappy', 'nieszczęśliwy', 'adj'),
+      word('204', 'happen', 'zdarzyć się', 'verb'),
+      word('205', 'recent', 'niedawny', 'adj'),
+      word('206', 'recently', 'niedawno', 'adv'),
+      word('207', 'cent', 'cent'),
+      word('208', 'car', 'samochód'),
+      word('209', 'card', 'karta'),
+      word('210', 'pet', 'zwierzę domowe'),
+      word('211', 'carpet', 'dywan'),
+      word('212', 'travel', 'podróżować', 'verb'),
+      word('213', 'traveller', 'podróżnik'),
+    ];
+    const related = (en: string) => relatedWords(family.find((w) => w.en === en)!, family).map((w) => w.en);
+    expect(related('happy')).toEqual(['happiness', 'unhappy']);
+    expect(related('recently')).toEqual(['recent']);
+    expect(related('car')).toEqual([]);
+    expect(related('travel')).toEqual(['traveller']);
+  });
+
+  it('słowo z kilkoma wspólnymi tłumaczeniami jest tylko w pierwszej grupie', () => {
+    const make = word('301', 'make', 'robić|zrobić', 'verb');
+    const doWord = word('302', 'do', 'robić|zrobić', 'verb');
+    expect(translationGroups(make, [make, doWord]).map((g) => [g.pl, g.words.map((w) => w.en)])).toEqual([['robić', ['do']]]);
   });
 });

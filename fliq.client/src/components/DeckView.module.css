@@ -7,6 +7,9 @@
 
 .back {
   align-self: flex-start;
+  /* Cel dotyku co najmniej 44 px wysokości */
+  padding: 11px 0;
+  margin: -11px 0;
   color: var(--mu);
   font-weight: 800;
   text-decoration: none;

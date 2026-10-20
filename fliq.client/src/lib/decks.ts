@@ -95,6 +95,11 @@ export const deckDefinitions: ReadonlyArray<DeckDefinition & { group: DeckGroup 
   category('zdrowie', 'Ciało i zdrowie', 'Części ciała, choroby, leczenie i forma.', 'peach'),
 ];
 
+/** Stałe talie, w których jest słowo — linki ze strony słowa. */
+export function decksWith(word: Word): Array<DeckDefinition & { group: DeckGroup }> {
+  return deckDefinitions.filter((deck) => 'includes' in deck && deck.includes(word));
+}
+
 export function findDeck(id: string | null | undefined): DeckDefinition | undefined {
   return id === hardWordsDeck.id ? hardWordsDeck : deckDefinitions.find((deck) => deck.id === id);
 }
