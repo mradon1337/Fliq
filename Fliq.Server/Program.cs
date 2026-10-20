@@ -1,4 +1,6 @@
+using System.Net;
 using System.Threading.RateLimiting;
+using Fliq.Server;
 using Fliq.Server.Auth;
 using Fliq.Server.Data;
 using Microsoft.AspNetCore.DataProtection;
@@ -36,6 +38,9 @@ builder.Services.Configure<ForwardedHeadersOptions>(options =>
     }
 });
 
+// HSTS na rok (domyślnie 30 dni): przeglądarka nie spróbuje już łączyć się z fliq.fun przez http
+builder.Services.AddHsts(options => options.MaxAge = TimeSpan.FromDays(365));
+
 // Ochrona API przed zalewem żądań: 120 na minutę z jednego adresu (aplikacja w normalnym użyciu robi kilka)
 builder.Services.AddRateLimiter(options =>
 {
@@ -48,6 +53,29 @@ builder.Services.AddRateLimiter(options =>
 var app = builder.Build();
 
 app.UseForwardedHeaders();
+
+// Jeden adres strony dla wyszukiwarek: www.fliq.fun i zapasowe domeny (np. subdomena Mikrusa) przekierowują na
+// Seo:CanonicalHost. Bez localhost i adresów IP (sprawdzanie po wdrożeniu) i bez /api (logowanie, zapis postępu).
+var canonicalHost = app.Configuration["Seo:CanonicalHost"];
+if (!string.IsNullOrWhiteSpace(canonicalHost))
+{
+    app.Use(async (context, next) =>
+    {
+        var request = context.Request;
+        var host = request.Host.Host;
+        var redirect = (HttpMethods.IsGet(request.Method) || HttpMethods.IsHead(request.Method))
+            && !request.Path.StartsWithSegments("/api")
+            && !string.Equals(host, canonicalHost, StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase)
+            && !IPAddress.TryParse(host, out _);
+        if (redirect)
+        {
+            context.Response.Redirect($"https://{canonicalHost}{request.PathBase}{request.Path}{request.QueryString}", permanent: true);
+            return;
+        }
+        await next();
+    });
+}
 
 if (!app.Environment.IsDevelopment())
 {
@@ -100,8 +128,20 @@ app.MapControllers().RequireRateLimiting("api");
 // Do sprawdzania po wdrożeniu i do monitoringu: serwer działa i baza odpowiada
 app.MapGet("/api/health", (FliqDatabase db) => db.IsHealthy() ? Results.Ok(new { status = "ok" }) : Results.StatusCode(503));
 
-// Nieznany adres API to 404, a nie strona aplikacji; reszta adresów to trasy Reacta (index.html)
+// Nieznany adres API to 404, a nie strona aplikacji; reszta adresów to trasy Reacta (index.html) —
+// z kodem 404, gdy takiej trasy nie ma (SpaRoutes), żeby wyszukiwarki nie brały ich za strony
 app.MapFallback("/api/{**rest}", () => Results.NotFound());
-app.MapFallbackToFile("/index.html");
+app.MapFallback(async (HttpContext context, IWebHostEnvironment environment) =>
+{
+    var index = environment.WebRootFileProvider.GetFileInfo("index.html");
+    if (!index.Exists)
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    context.Response.StatusCode = SpaRoutes.IsKnown(context.Request.Path) ? StatusCodes.Status200OK : StatusCodes.Status404NotFound;
+    context.Response.ContentType = "text/html; charset=utf-8";
+    await context.Response.SendFileAsync(index);
+});
 
 app.Run();

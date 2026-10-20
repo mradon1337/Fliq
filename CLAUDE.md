@@ -16,6 +16,8 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
 - `src/lib/` — logika bez Reacta: `words` (pytania, kolejność nauki), `mastery` (postęp, zaliczanie 3× z rzędu, `mergeProgress`),
   `streak`, `goal` (cel dnia), `stats`, `decks`, `search`, `speech`, `xp` (XP za tryby), `league` (nazwy lig, strefy),
   `accountApi` (`/api/auth`, `/api/progress`), `leagueApi` (`/api/league`; hook `hooks/useLeague`).
+- SEO: `lib/seo` (adres kanoniczny, strony do indeksu / `noindex`), `build/seoFiles.ts` (sitemap.xml przy buildzie), `public/robots.txt`,
+  metadane i JSON-LD w `index.html`. Serwer: `SpaRoutes.cs` (nieznana trasa → 404), przekierowanie 301 na `Seo:CanonicalHost`.
 - Układ: `layout/Sidebar` (≥ 900px) i `layout/MobileNav` (telefon: górny pasek, zakładki na dole, arkusz „Więcej”); wspólne `layout/Settings`.
 - Konteksty: `theme/`, `direction/`, `speech/`, `progress/` (localStorage `fliq-progress-v2`), `account/` (logowanie + synchronizacja).
   Wzorzec: `xContext.ts` + `XProvider.tsx` + `useX.ts`.

@@ -54,7 +54,7 @@ export function HomePage() {
 
   return (
     <div className={styles.page}>
-      <title>Start · Fliq</title>
+      <title>Fliq — 10 000 angielskich słówek za darmo</title>
 
       <div className={cx(styles.header, anim.rise)}>
         <div className={styles.greeting}>
