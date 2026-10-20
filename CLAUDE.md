@@ -12,7 +12,7 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
 
 ## Mapa
 - `src/data/words.csv` — słownik (źródło, edytowalny); wtyczka `build/compactWordsCsv.ts` kompaktuje go przy imporcie `?compact`.
-  `src/data/categories.ts` — słowa kategorii talii.
+  `src/data/categories.ts` — słowa kategorii talii. `src/data/deckGuides.ts` — opisy talii (zwroty, pułapki); każda talia musi mieć opis (test).
 - SEO: `src/lib/seo` (adres kanoniczny, strony w indeksie i z `noindex`, tytuły i opisy stron — komponent `SeoMeta`);
   `src/seo/staticPages.tsx` — statyczny HTML stron z mapy (strona główna, słownik, talie, polityka): `build/seoFiles.ts` zapisuje go
   przy buildzie jako `dist/<trasa>/index.html` razem z `sitemap.xml`, a pustą powłokę dla reszty tras jako `dist/app.html`.

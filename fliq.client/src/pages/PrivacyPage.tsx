@@ -1,6 +1,6 @@
 import { SeoMeta } from '@/components/SeoMeta';
 import { Card } from '@/components/ui';
-import { privacyMeta } from '@/lib/seo';
+import { CONTACT_EMAIL, privacyMeta } from '@/lib/seo';
 import styles from './PrivacyPage.module.css';
 
 const UPDATED = '20 października 2026';
@@ -60,8 +60,9 @@ export function PrivacyPage() {
       <section className={styles.section}>
         <h2>Usunięcie danych</h2>
         <p>
-          Wylogowanie usuwa postęp z tej przeglądarki. Jeśli chcesz usunąć konto i wszystkie dane z serwera, napisz do nas
-          z adresu powiązanego z kontem — usuniemy je bez zbędnej zwłoki. Dostęp Fliq do konta Google możesz też w każdej
+          Wylogowanie usuwa postęp z tej przeglądarki. Jeśli chcesz usunąć konto i wszystkie dane z serwera, napisz na{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> z adresu powiązanego z kontem — usuniemy je bez zbędnej
+          zwłoki. Dostęp Fliq do konta Google możesz też w każdej
           chwili cofnąć w ustawieniach konta Google (Bezpieczeństwo → Połączenia z aplikacjami i usługami).
         </p>
       </section>

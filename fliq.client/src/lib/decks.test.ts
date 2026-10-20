@@ -23,10 +23,10 @@ describe('talie stałe', () => {
     expect(deckWords(findDeck('codziennosc')!, words, emptyProgress).map((w) => w.en)).toContain('kitchen');
   });
 
-  it('mają unikalne id i są w trzech grupach po 4 lub 8', () => {
+  it('mają unikalne id i są w trzech grupach', () => {
     expect(new Set(deckDefinitions.map((d) => d.id)).size).toBe(deckDefinitions.length);
     const count = (group: string) => deckDefinitions.filter((d) => d.group === group).length;
-    expect([count('poziom'), count('czesc-mowy'), count('kategoria')]).toEqual([4, 4, 8]);
+    expect([count('poziom'), count('czesc-mowy'), count('kategoria')]).toEqual([5, 4, 8]);
   });
 
   it('podsumowanie liczy zaliczone słowa i postęp', () => {

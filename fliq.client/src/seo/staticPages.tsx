@@ -4,9 +4,12 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { emptyProgress } from '@/lib/mastery';
 import { deckDefinitions, deckGroups, deckWords } from '@/lib/decks';
 import { formatNumber } from '@/lib/format';
-import { canonicalUrl, deckMeta, decksMeta, homeMeta, privacyMeta, wordsMeta, SITE_URL, type PageMeta } from '@/lib/seo';
+import { aboutMeta, canonicalUrl, deckMeta, decksMeta, homeMeta, privacyMeta, wordsMeta, SITE_URL, type PageMeta } from '@/lib/seo';
 import { cefrLevel, partOfSpeechLabel } from '@/lib/words';
 import { XP_REWARD } from '@/lib/xp';
+import { DeckGuide } from '@/components/DeckGuide';
+import { deckGuides } from '@/data/deckGuides';
+import { AboutPage } from '@/pages/AboutPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
 import type { Word } from '@/types/models';
 
@@ -48,7 +51,7 @@ function Layout({ children }: { children: ReactNode }) {
       </nav>
       <main>{children}</main>
       <footer>
-        <a href="/prywatnosc">Polityka prywatności</a>
+        <a href="/o-fliq">O Fliq</a> · <a href="/prywatnosc">Polityka prywatności</a>
       </footer>
     </div>
   );
@@ -225,6 +228,7 @@ function deckPage(deck: (typeof deckDefinitions)[number], words: readonly Word[]
             : `Wszystkie słowa talii (${list.length})`
         }
       />
+      {deckGuides[deck.id] && <DeckGuide name={deck.name} guide={deckGuides[deck.id]!} />}
     </Layout>
   );
   return {
@@ -255,19 +259,22 @@ function deckPage(deck: (typeof deckDefinitions)[number], words: readonly Word[]
   };
 }
 
-function privacyPage(): StaticPage {
-  // Ta sama strona co w aplikacji; jej <title> trafia do <head> osobno
-  const html = renderToStaticMarkup(
-    <Layout>
-      <PrivacyPage />
-    </Layout>,
-  )
+/** Ta sama strona co w aplikacji; jej tytuł i opis trafiają do <head> osobno. */
+function appPage(path: string, meta: PageMeta, page: ReactNode): StaticPage {
+  const html = renderToStaticMarkup(<Layout>{page}</Layout>)
     .replace(/<title>.*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '');
-  return { path: '/prywatnosc', ...privacyMeta, html, jsonLd: [] };
+  return { path, ...meta, html, jsonLd: [] };
 }
 
 /** Wszystkie strony statyczne — te same adresy co w sitemap.xml. */
 export function staticPages(words: readonly Word[]): StaticPage[] {
-  return [homePage(words), wordsPage(words), decksPage(words), ...deckDefinitions.map((deck) => deckPage(deck, words)), privacyPage()];
+  return [
+    homePage(words),
+    wordsPage(words),
+    decksPage(words),
+    ...deckDefinitions.map((deck) => deckPage(deck, words)),
+    appPage('/o-fliq', aboutMeta, <AboutPage />),
+    appPage('/prywatnosc', privacyMeta, <PrivacyPage />),
+  ];
 }

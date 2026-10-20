@@ -4,6 +4,7 @@ import { StreakCard } from '@/components/StreakCard';
 import { Icon } from '@/components/ui';
 import { cx } from '@/lib/cx';
 import tones from '@/styles/tones.module.css';
+import { FooterLinks } from './FooterLinks';
 import { navItems } from './navItems';
 import { Settings } from './Settings';
 import styles from './Sidebar.module.css';
@@ -35,6 +36,7 @@ export function Sidebar() {
       <StreakCard />
       <Settings />
       <AccountCard />
+      <FooterLinks />
     </aside>
   );
 }

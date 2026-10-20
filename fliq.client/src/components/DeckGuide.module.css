@@ -1,0 +1,55 @@
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  line-height: 1.55;
+}
+
+.title {
+  font-weight: 900;
+  font-size: 22px;
+}
+
+.subtitle {
+  font-weight: 900;
+  font-size: 17px;
+  margin-top: 8px;
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 4px 16px;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--s2);
+}
+
+.example dt {
+  font-weight: 800;
+}
+
+.example dd {
+  color: var(--mu);
+}
+
+.pitfalls {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: disc;
+  padding-left: 22px;
+}
+
+@media (max-width: 560px) {
+  .example {
+    grid-template-columns: 1fr;
+  }
+}

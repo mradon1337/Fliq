@@ -9,7 +9,7 @@ namespace Fliq.Server
     {
         private static readonly HashSet<string> Pages = new(StringComparer.OrdinalIgnoreCase)
         {
-            "", "quiz", "wpisz", "fiszki", "slowka", "trudne", "talie", "statystyki", "liga", "logowanie", "prywatnosc",
+            "", "quiz", "wpisz", "fiszki", "slowka", "trudne", "talie", "statystyki", "liga", "logowanie", "o-fliq", "prywatnosc",
         };
 
         /// <summary>Strony z jednym parametrem: /slowka/:id, /talie/:id.</summary>

@@ -1,0 +1,17 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.links a {
+  color: var(--mu);
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: var(--tx);
+  text-decoration: underline;
+}

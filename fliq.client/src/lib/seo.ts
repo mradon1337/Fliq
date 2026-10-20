@@ -1,4 +1,5 @@
 import { formatNumber } from '@/lib/format';
+import { deckGuides } from '@/data/deckGuides';
 import { deckDefinitions } from '@/lib/decks';
 
 /*
@@ -8,9 +9,12 @@ import { deckDefinitions } from '@/lib/decks';
 
 export const SITE_URL = 'https://fliq.fun';
 
+/** Kontakt na stronie „O Fliq” i w polityce prywatności. */
+export const CONTACT_EMAIL = 'mradon1337@gmail.com';
+
 /** Strony z treścią dla każdego — trafiają do sitemap.xml. */
 export function publicPaths(): string[] {
-  return ['/', '/slowka', '/talie', ...deckDefinitions.map((deck) => `/talie/${deck.id}`), '/prywatnosc'];
+  return ['/', '/slowka', '/talie', ...deckDefinitions.map((deck) => `/talie/${deck.id}`), '/o-fliq', '/prywatnosc'];
 }
 
 /** Ćwiczenia i strony zależne od konta: bez treści dla kogoś z wyszukiwarki, więc poza indeksem. */
@@ -62,15 +66,20 @@ export const decksMeta: PageMeta = {
     'Talie słówek od podstaw A2 do zaawansowanych C1, rzeczowniki i czasowniki oraz tematy: jedzenie, podróże, praca, zdrowie. Ucz się za darmo.',
 };
 
+export const aboutMeta: PageMeta = {
+  title: 'O Fliq — darmowa nauka angielskich słówek · Fliq',
+  description: 'Czym jest Fliq, skąd pochodzi lista 10 000 słów, jak działa nauka i jak się z nami skontaktować.',
+};
+
 export const privacyMeta: PageMeta = {
   title: 'Polityka prywatności · Fliq',
   description: 'Jakie dane zapisuje Fliq bez logowania i po zalogowaniu kontem Google, i jak je usunąć.',
 };
 
-export function deckMeta(deck: { name: string; description: string }, wordCount: number): PageMeta {
+export function deckMeta(deck: { id: string; name: string; description: string }, wordCount: number): PageMeta {
   const count = formatNumber(wordCount);
   return {
-    title: `${deck.name}: ${count} angielskich słówek z tłumaczeniem · Fliq`,
+    title: deckGuides[deck.id]?.seoTitle ?? `${deck.name}: ${count} angielskich słówek z tłumaczeniem · Fliq`,
     description: `${deck.description} ${count} słów z polskim tłumaczeniem — ucz się ich za darmo w quizie, na fiszkach i wpisując.`,
   };
 }

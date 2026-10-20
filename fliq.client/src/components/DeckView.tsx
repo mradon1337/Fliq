@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { WordList } from '@/components/WordList';
+import { deckGuides } from '@/data/deckGuides';
+import { DeckGuide } from './DeckGuide';
 import { SeoMeta } from './SeoMeta';
 import { Button, Card, ProgressBar } from '@/components/ui';
 import { useWords } from '@/hooks/useWords';
@@ -101,6 +103,8 @@ export function DeckView({ deck, back }: DeckViewProps) {
           Pokaż więcej ({formatNumber(list.length - shown)} {plural(list.length - shown, 'zostało', 'zostały', 'zostało')})
         </Button>
       )}
+
+      {deckGuides[deck.id] && <DeckGuide name={deck.name} guide={deckGuides[deck.id]!} />}
     </div>
   );
 }

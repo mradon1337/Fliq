@@ -3,6 +3,7 @@ import { RouterProvider } from 'react-router/dom';
 import { AccountProvider } from '@/account/AccountProvider';
 import { DirectionProvider } from '@/direction/DirectionProvider';
 import { AppLayout } from '@/layout/AppLayout';
+import { AboutPage } from '@/pages/AboutPage';
 import { DeckPage } from '@/pages/DeckPage';
 import { DecksPage } from '@/pages/DecksPage';
 import { FlashcardsPage } from '@/pages/FlashcardsPage';
@@ -38,6 +39,7 @@ const router = createBrowserRouter([
       { path: 'statystyki', element: <StatsPage /> },
       { path: 'liga', element: <LeaguePage /> },
       { path: 'logowanie', element: <LoginPage /> },
+      { path: 'o-fliq', element: <AboutPage /> },
       { path: 'prywatnosc', element: <PrivacyPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],

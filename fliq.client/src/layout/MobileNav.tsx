@@ -9,6 +9,7 @@ import { currentStreak } from '@/lib/streak';
 import { useWordProgress } from '@/progress/useWordProgress';
 import tones from '@/styles/tones.module.css';
 import { navItems } from './navItems';
+import { FooterLinks } from './FooterLinks';
 import { DirectionButton, Settings } from './Settings';
 import styles from './MobileNav.module.css';
 
@@ -104,6 +105,7 @@ export function MobileNav() {
           <StreakCard />
           <Settings />
           <AccountCard />
+          <FooterLinks />
         </div>
       </dialog>
     </>
