@@ -34,7 +34,8 @@ export function detailsFile(rank: number): string {
 
 export function parseWordDetails(text: string): Map<string, WordDetails> {
   const details = new Map<string, WordDetails>();
-  for (const line of text.split('\n')) {
+  // \r\n po checkoucie na Windows (core.autocrlf) — bez \r na końcu wymowy
+  for (const line of text.split(/\r?\n/)) {
     if (line === '') continue;
     const [id, ipa = '', ...rest] = line.split('\t');
     if (!id || rest.length % 3 !== 0) throw new Error(`details: niepoprawna linia „${line}”.`);

@@ -13,8 +13,11 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
 ## Mapa
 - `src/data/words.csv` — słownik (źródło, edytowalny); wtyczka `build/compactWordsCsv.ts` kompaktuje go przy imporcie `?compact`.
   `src/data/categories.ts` — słowa kategorii talii. `src/data/deckGuides.ts` — opisy talii (zwroty, pułapki); każda talia musi mieć opis (test).
-- SEO: `src/lib/seo` (adres kanoniczny, strony w indeksie i z `noindex`, tytuły i opisy stron — komponent `SeoMeta`);
-  `src/seo/staticPages.tsx` — statyczny HTML stron z mapy (strona główna, słownik, talie, polityka): `build/seoFiles.ts` zapisuje go
+  `src/data/details/NN.tsv` — wymowa (IPA z CMUdict) i przykłady EN–PL (Tatoeba, CC BY — źródło przy przykładach), po 250 słów
+  w pliku, wczytywane leniwie przez `src/data/wordDetails.ts`. Generuje je `tools/word_details.py` (nie edytuj ręcznie).
+- SEO: `src/lib/seo` (adres kanoniczny, strony w indeksie i z `noindex`, tytuły i opisy stron — komponent `SeoMeta`;
+  strony słów w indeksie do miejsca `INDEXED_WORD_RANK`, dalsze z `noindex` — próg podnosimy partiami);
+  `src/seo/staticPages.tsx` — statyczny HTML stron z mapy (strona główna, słownik, talie, słowa, polityka): `build/seoFiles.ts` zapisuje go
   przy buildzie jako `dist/<trasa>/index.html` razem z `sitemap.xml`, a pustą powłokę dla reszty tras jako `dist/app.html`.
   Ogólne meta i JSON-LD w `index.html`; `main.tsx` usuwa statyczne `<title>`/opis/canonical, React podmienia treść `#root`.
   `public/robots.txt`. Serwer podaje stronę statyczną, gdy jest, inaczej `app.html` (nieznana trasa: 404).
