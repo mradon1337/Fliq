@@ -17,6 +17,7 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<FliqDatabase>();
 builder.Services.AddSingleton<ProgressStore>();
 builder.Services.AddSingleton<LeagueStore>();
+builder.Services.AddSingleton<SpaRoutes>();
 builder.Services.AddFliqAuthentication(builder.Configuration);
 
 // Klucze szyfrujące ciasteczka sesji na trwałym dysku — bez tego restart serwera wylogowałby wszystkich
@@ -105,6 +106,32 @@ app.Use(async (context, next) =>
     await next();
 });
 
+// Jeden adres na stronę (wyszukiwarki liczyłyby inaczej duplikaty): bez końcowego „/” i bez „/index.html” — 301,
+// a pusta powłoka aplikacji /app.html nie jest stroną (404)
+app.Use(async (context, next) =>
+{
+    var path = context.Request.Path.Value ?? "";
+    if (context.Request.Path.StartsWithSegments("/api"))
+    {
+        await next();
+        return;
+    }
+    if (path.Equals("/app.html", StringComparison.OrdinalIgnoreCase))
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        return;
+    }
+    var target = path.EndsWith("/index.html", StringComparison.OrdinalIgnoreCase) ? path[..^"index.html".Length] : path;
+    if (target.Length > 1 && target.EndsWith('/')) target = target.TrimEnd('/');
+    if (target.Length == 0) target = "/";
+    if (target != path)
+    {
+        context.Response.Redirect($"{context.Request.PathBase}{target}{context.Request.QueryString}", permanent: true);
+        return;
+    }
+    await next();
+});
+
 app.UseDefaultFiles();
 app.MapStaticAssets();
 
@@ -130,17 +157,26 @@ app.MapGet("/api/health", (FliqDatabase db) => db.IsHealthy() ? Results.Ok(new {
 
 // Nieznany adres API to 404, a nie strona aplikacji. Reszta to trasy Reacta:
 // - strony w indeksie mają gotowy HTML z treścią (build/seoFiles.ts we fliq.client): talie/jedzenie/index.html,
-// - pozostałe dostają pustą powłokę aplikacji (app.html; starsze wydania — index.html),
-// - adres, którego aplikacja nie zna, tę samą powłokę z kodem 404 (SpaRoutes), żeby wyszukiwarki nie brały go za stronę.
+// - pozostałe dostają pustą powłokę aplikacji (app.html; starsze wydania — index.html) z nagłówkiem noindex:
+//   to ćwiczenia, konto i słowa spoza indeksu — wyszukiwarka wie to bez uruchamiania JavaScriptu,
+// - adres, którego aplikacja nie zna, tę samą powłokę z kodem 404 (SpaRoutes), żeby wyszukiwarki nie brały go za stronę,
+// - stary adres słowa z numerem — przekierowanie 301 na adres ze słowem.
 app.MapFallback("/api/{**rest}", () => Results.NotFound());
-app.MapFallback(async (HttpContext context, IWebHostEnvironment environment) =>
+app.MapFallback(async (HttpContext context, IWebHostEnvironment environment, SpaRoutes routes) =>
 {
+    var route = routes.Match(context.Request.Path);
+    if (route.RedirectTo is not null)
+    {
+        context.Response.Redirect($"{context.Request.PathBase}{route.RedirectTo}{context.Request.QueryString}", permanent: true);
+        return;
+    }
     var files = environment.WebRootFileProvider;
-    var known = SpaRoutes.IsKnown(context.Request.Path);
+    var known = route.Known;
     var relative = (context.Request.Path.Value ?? "").Trim('/');
     var page = known ? files.GetFileInfo(relative.Length == 0 ? "index.html" : $"{relative}/index.html") : null;
     if (page is not { Exists: true })
     {
+        context.Response.Headers["X-Robots-Tag"] = "noindex";
         page = files.GetFileInfo("app.html");
         if (!page.Exists) page = files.GetFileInfo("index.html");
     }

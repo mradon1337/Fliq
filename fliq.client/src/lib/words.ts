@@ -50,6 +50,7 @@ interface WordIndex {
   /** Znormalizowane polskie tłumaczenie → wszystkie hasła, które je mają. */
   byPl: Map<string, Word[]>;
   byId: Map<string, Word>;
+  bySlug: Map<string, Word>;
 }
 
 const indexes = new WeakMap<readonly Word[], WordIndex>();
@@ -63,9 +64,10 @@ function addTo(map: Map<string, Word[]>, key: string, word: Word) {
 function indexOf(words: readonly Word[]): WordIndex {
   let index = indexes.get(words);
   if (!index) {
-    index = { byPos: new Map(), byPosLevel: new Map(), byPl: new Map(), byId: new Map() };
+    index = { byPos: new Map(), byPosLevel: new Map(), byPl: new Map(), byId: new Map(), bySlug: new Map() };
     for (const word of words) {
       index.byId.set(word.id, word);
+      index.bySlug.set(wordSlug(word), word);
       addTo(index.byPos, word.pos, word);
       addTo(index.byPosLevel, `${word.pos}:${word.level}`, word);
       for (const pl of new Set(word.plAll.map(normalizeAnswer))) addTo(index.byPl, pl, word);
@@ -84,6 +86,23 @@ function englishFor(word: Word, words: readonly Word[]): string[] {
 
 export function findWord(words: readonly Word[], id: string): Word | undefined {
   return indexOf(words).byId.get(id);
+}
+
+/**
+ * Część adresu strony słowa: samo słowo małymi literami (/slowka/good). Pisownia haseł jest unikalna (test),
+ * a numer z listy częstości w adresie nic nie mówi ani ludziom, ani wyszukiwarkom. Stare adresy z numerem
+ * przekierowuje serwer (SpaRoutes) i WordPage.
+ */
+export function wordSlug(word: Word): string {
+  return word.en.toLowerCase();
+}
+
+export function wordPath(word: Word): string {
+  return `/slowka/${wordSlug(word)}`;
+}
+
+export function findWordBySlug(words: readonly Word[], slug: string): Word | undefined {
+  return indexOf(words).bySlug.get(slug.toLowerCase());
 }
 
 const byRank = (a: Word, b: Word) => a.rank - b.rank;

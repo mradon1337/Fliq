@@ -98,14 +98,16 @@ def to_ipa(phones: list[str]) -> str:
 
 def pronunciation(variants: list[list[str]], pos: str) -> list[str]:
     """Z kilku wymów: rzeczownik i przymiotnik z akcentem jak najwcześniej (a record), czasownik — jak najpóźniej
-    (to record). Inne części mowy: pierwsza z CMUdict."""
+    (to record). Inne części mowy: pierwsza z CMUdict. Formy bez akcentu (good: G IH0 D — zredukowana w szybkiej
+    mowie) odpadają, gdy jest wariant z akcentem głównym."""
+    stressed = [v for v in variants if any(p.endswith('1') for p in v)] or variants
     def stress_at(phones):
-        return next(i for i, p in enumerate(phones) if p.endswith('1')) if any(p.endswith('1') for p in phones) else 0
+        return next((i for i, p in enumerate(phones) if p.endswith('1')), 0)
     if pos in ('noun', 'adj'):
-        return min(variants, key=stress_at)
+        return min(stressed, key=stress_at)
     if pos == 'verb':
-        return max(variants, key=stress_at)
-    return variants[0]
+        return max(stressed, key=stress_at)
+    return stressed[0]
 
 
 def load_sentences(path: pathlib.Path) -> dict[int, str]:

@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { isMastered } from '@/lib/mastery';
 import type { WordLinkState } from '@/lib/wordLink';
-import { cefrLevel, partOfSpeechLabel } from '@/lib/words';
+import { cefrLevel, partOfSpeechLabel, wordPath } from '@/lib/words';
 import { useWordProgress } from '@/progress/useWordProgress';
 import type { Word } from '@/types/models';
 import styles from './WordList.module.css';
@@ -24,7 +24,7 @@ export function WordList({ words, linkState, extra }: WordListProps) {
         const others = word.plAll.slice(1);
         return (
           <li key={word.id}>
-            <Link to={`/slowka/${word.id}`} state={linkState} className={styles.row}>
+            <Link to={wordPath(word)} state={linkState} className={styles.row}>
               <span className={styles.main}>
                 <span className={styles.en} lang="en">
                   {word.en}

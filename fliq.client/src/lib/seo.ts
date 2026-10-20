@@ -2,7 +2,7 @@ import { formatNumber } from '@/lib/format';
 import { deckGuides } from '@/data/deckGuides';
 import type { WordDetails } from '@/data/wordDetails';
 import { deckDefinitions } from '@/lib/decks';
-import { cefrLevel, partOfSpeechLabel } from '@/lib/words';
+import { cefrLevel, partOfSpeechLabel, wordPath } from '@/lib/words';
 import type { Word } from '@/types/models';
 
 /*
@@ -16,13 +16,17 @@ export const SITE_URL = 'https://fliq.fun';
 export const CONTACT_EMAIL = 'mradon1337@gmail.com';
 
 /**
- * Strony słów w indeksie: na razie najczęstsze, z wymową i przykładami. Reszta zostaje z `noindex`, dopóki nie
- * zobaczymy w Search Console, jak Google przyjmuje pierwszą partię — wtedy podniesiemy próg.
+ * Strony słów w indeksie: na razie najczęstsze i tylko z przykładami (samo tłumaczenie to za mało treści).
+ * Reszta zostaje z `noindex`, dopóki nie zobaczymy w Search Console, jak Google przyjmuje pierwszą partię.
  */
 export const INDEXED_WORD_RANK = 1000;
 
-/** Strony z treścią dla każdego — trafiają do sitemap.xml. */
-export function publicPaths(words: readonly Word[]): string[] {
+export function isIndexedWord(word: Word, details: WordDetails): boolean {
+  return word.rank <= INDEXED_WORD_RANK && details.examples.length > 0;
+}
+
+/** Strony z treścią dla każdego — trafiają do sitemap.xml. `indexedWords` — słowa, dla których isIndexedWord. */
+export function publicPaths(indexedWords: readonly Word[]): string[] {
   return [
     '/',
     '/slowka',
@@ -30,7 +34,7 @@ export function publicPaths(words: readonly Word[]): string[] {
     ...deckDefinitions.map((deck) => `/talie/${deck.id}`),
     '/o-fliq',
     '/prywatnosc',
-    ...words.filter((word) => word.rank <= INDEXED_WORD_RANK).map((word) => `/slowka/${word.id}`),
+    ...indexedWords.map(wordPath),
   ];
 }
 
@@ -38,14 +42,20 @@ export function publicPaths(words: readonly Word[]): string[] {
 const privatePaths = ['/quiz', '/wpisz', '/fiszki', '/trudne', '/statystyki', '/liga', '/logowanie'];
 
 /**
- * Strony poza indeksem: prywatne oraz strony słówek spoza pierwszej partii (INDEXED_WORD_RANK). 10 000 podobnych
- * stron naraz, wiele bez przykładów, Google mógłby uznać za „cienką” treść i gorzej ocenić całą domenę.
+ * Strony poza indeksem (po samym adresie): prywatne. O stronie słowa decyduje WordPage (isIndexedWord), bo zależy
+ * to od słowa i jego przykładów — 10 000 podobnych stron naraz, wiele bez przykładów, Google mógłby uznać za
+ * „cienką” treść i gorzej ocenić całą domenę.
  */
 export function isNoindexPath(pathname: string): boolean {
-  if (privatePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`))) return true;
-  if (!pathname.startsWith('/slowka/')) return false;
-  const rank = /^\/slowka\/(\d+)$/.exec(pathname)?.[1];
-  return rank === undefined || Number(rank) > INDEXED_WORD_RANK;
+  return privatePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+}
+
+/** Znane adresy dla serwera (Fliq.Server/SpaRoutes): słowa (numer → słowo, do przekierowań) i talie. */
+export function spaRoutes(words: readonly Word[]): { words: Record<string, string>; decks: string[] } {
+  return {
+    words: Object.fromEntries(words.map((word) => [word.id, wordPath(word).slice('/slowka/'.length)])),
+    decks: deckDefinitions.map((deck) => deck.id),
+  };
 }
 
 /** Adres kanoniczny: zawsze https://fliq.fun, bez parametrów i końcowego ukośnika. */

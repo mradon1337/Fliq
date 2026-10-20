@@ -1,11 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router';
+import { useWords } from '@/hooks/useWords';
 import { XP_REWARD } from '@/lib/xp';
 import { cx } from '@/lib/cx';
 import { plural } from '@/lib/format';
 import { goalStatus } from '@/lib/goal';
 import { todayKey } from '@/lib/mastery';
 import { correctOn, currentStreak, isActiveDay, STREAK_MIN_CORRECT } from '@/lib/streak';
+import { findWord, wordPath } from '@/lib/words';
 import { useWordProgress } from '@/progress/useWordProgress';
 import type { RoundAnswer } from '@/types/models';
 import anim from '@/styles/animations.module.css';
@@ -44,6 +46,7 @@ function unique(results: readonly RoundAnswer[]): RoundAnswer[] {
 /** Podsumowanie po rundzie quizu (makieta design/project/Result). */
 export function RoundSummary({ results, onAgain }: RoundSummaryProps) {
   const { progress } = useWordProgress();
+  const words = useWords();
   const { activity } = progress;
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -70,11 +73,15 @@ export function RoundSummary({ results, onAgain }: RoundSummaryProps) {
     ? `Cel dnia zrobiony: ${goal.done} ${plural(goal.done, 'słowo', 'słowa', 'słów')} zaliczone dzisiaj`
     : `Do celu dnia: jeszcze ${goal.left} ${plural(goal.left, 'słowo', 'słowa', 'słów')} (${goal.done}/${goal.target})`;
 
+  const pathOf = (id: string) => {
+    const word = findWord(words, id);
+    return word ? wordPath(word) : '/slowka';
+  };
   const wordChips = (list: readonly RoundAnswer[]) => (
     <ul className={styles.chips}>
       {list.map((r) => (
         <li key={r.id}>
-          <Link to={`/slowka/${r.id}`} className={styles.chip}>
+          <Link to={pathOf(r.id)} className={styles.chip}>
             <b lang={r.lang}>{r.prompt}</b> <span lang={r.answerLang}>{r.answer}</span>
           </Link>
         </li>

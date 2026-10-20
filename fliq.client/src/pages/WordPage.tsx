@@ -1,18 +1,18 @@
 import { use } from 'react';
-import { Link, useLocation, useParams } from 'react-router';
+import { Link, Navigate, useLocation, useParams } from 'react-router';
 import { MasteryDots } from '@/components/MasteryDots';
 import { SeoMeta } from '@/components/SeoMeta';
 import { SpeakButton } from '@/components/SpeakButton';
 import { loadWordDetails } from '@/data/wordDetails';
 import { highlightWord } from '@/lib/examples';
-import { wordMeta } from '@/lib/seo';
+import { isIndexedWord, wordMeta } from '@/lib/seo';
 import { readWordLinkState } from '@/lib/wordLink';
 import { Button, Card } from '@/components/ui';
 import { useWordProgress } from '@/progress/useWordProgress';
 import { useWords } from '@/hooks/useWords';
 import { formatNumber, plural } from '@/lib/format';
 import { isMastered, isQueued, MASTERY_TARGET, missCount, wordStreak } from '@/lib/mastery';
-import { cefrLevel, findWord, partOfSpeechLabel, relatedWords, translationGroups } from '@/lib/words';
+import { cefrLevel, findWord, findWordBySlug, partOfSpeechLabel, relatedWords, translationGroups, wordPath } from '@/lib/words';
 import type { Word } from '@/types/models';
 import styles from './WordPage.module.css';
 import { fitText } from '@/lib/fitText';
@@ -23,20 +23,24 @@ function formatDay(day: string): string {
 }
 
 export function WordPage() {
-  const { id = '' } = useParams();
+  const { slug = '' } = useParams();
   const location = useLocation();
   // Wyszukiwarka i talie przekazują, dokąd wrócić — zostaje to samo przy przechodzeniu między słowami
   const linkState = readWordLinkState(location.state);
   const words = useWords();
-  const details = use(loadWordDetails(id));
   const { progress, enqueue } = useWordProgress();
-  const word = findWord(words, id);
+  const word = findWordBySlug(words, slug);
+  const details = use(loadWordDetails(word?.id ?? ''));
+  // Stary adres z numerem z listy częstości (/slowka/40) → /slowka/good
+  const byOldId = word ? undefined : findWord(words, slug);
 
   const backLink = (
     <Link to={linkState?.backTo ?? '/slowka'} className={styles.back}>
       ← {linkState?.backLabel ?? 'Wszystkie słówka'}
     </Link>
   );
+
+  if (byOldId) return <Navigate to={wordPath(byOldId)} state={location.state} replace />;
 
   if (!word) {
     return (
@@ -75,7 +79,7 @@ export function WordPage() {
     <ul className={styles.chips}>
       {list.map((other) => (
         <li key={other.id}>
-          <Link to={`/slowka/${other.id}`} state={linkState} className={styles.chip}>
+          <Link to={wordPath(other)} state={linkState} className={styles.chip}>
             <b lang="en">{other.en}</b> <span lang="pl">{other.pl}</span>
           </Link>
         </li>
@@ -86,6 +90,7 @@ export function WordPage() {
   return (
     <div className={styles.page}>
       <SeoMeta meta={wordMeta(word, details)} />
+      {!isIndexedWord(word, details) && <meta name="robots" content="noindex" />}
       {backLink}
 
       <Card key={word.id} tone="p3" enter="cardIn" className={styles.hero}>

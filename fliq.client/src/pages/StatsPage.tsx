@@ -6,6 +6,7 @@ import { Button, Card, ProgressBar, Segmented } from '@/components/ui';
 import { useWords } from '@/hooks/useWords';
 import { deckWords, hardWordsDeck } from '@/lib/decks';
 import { formatNumber, formatPercent, plural } from '@/lib/format';
+import { wordPath } from '@/lib/words';
 import { dailyGoal } from '@/lib/goal';
 import { missCount } from '@/lib/mastery';
 import { dailySeries, goalDays, levelProgress, totals } from '@/lib/stats';
@@ -155,7 +156,7 @@ export function StatsPage() {
                   const misses = missCount(progress, word.id);
                   return (
                     <li key={word.id}>
-                      <Link to={`/slowka/${word.id}`} className={styles.hardWord}>
+                      <Link to={wordPath(word)} className={styles.hardWord}>
                         <span>
                           <b lang="en">{word.en}</b> <span lang="pl">{word.pl}</span>
                         </span>

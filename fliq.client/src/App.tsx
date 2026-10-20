@@ -32,7 +32,7 @@ const router = createBrowserRouter([
       { path: 'wpisz', element: <TypePage /> },
       { path: 'fiszki', element: <FlashcardsPage /> },
       { path: 'slowka', element: <WordsPage /> },
-      { path: 'slowka/:id', element: <WordPage /> },
+      { path: 'slowka/:slug', element: <WordPage /> },
       { path: 'trudne', element: <HardWordsPage /> },
       { path: 'talie', element: <DecksPage /> },
       { path: 'talie/:id', element: <DeckPage /> },

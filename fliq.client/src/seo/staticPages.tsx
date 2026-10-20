@@ -12,13 +12,14 @@ import {
   decksMeta,
   homeMeta,
   INDEXED_WORD_RANK,
+  isIndexedWord,
   privacyMeta,
   wordMeta,
   wordsMeta,
   SITE_URL,
   type PageMeta,
 } from '@/lib/seo';
-import { cefrLevel, partOfSpeechLabel, relatedWords, translationGroups } from '@/lib/words';
+import { cefrLevel, partOfSpeechLabel, relatedWords, translationGroups, wordPath } from '@/lib/words';
 import { detailsFile, loadWordDetails, type WordDetails } from '@/data/wordDetails';
 import { XP_REWARD } from '@/lib/xp';
 import { DeckGuide } from '@/components/DeckGuide';
@@ -89,7 +90,7 @@ function WordTable({ words, caption }: { words: readonly Word[]; caption: string
         {words.map((word) => (
           <tr key={word.id}>
             <td lang="en">
-              <a href={`/slowka/${word.id}`}>{word.en}</a>
+              <a href={wordPath(word)}>{word.en}</a>
             </td>
             <td>{word.plAll.join(', ')}</td>
             <td>{partOfSpeechLabel(word)}</td>
@@ -289,7 +290,7 @@ function WordLinks({ words }: { words: readonly Word[] }) {
     <ul>
       {words.map((word) => (
         <li key={word.id}>
-          <a href={`/slowka/${word.id}`} lang="en">
+          <a href={wordPath(word)} lang="en">
             {word.en}
           </a>{' '}
           — {word.pl}
@@ -300,7 +301,7 @@ function WordLinks({ words }: { words: readonly Word[] }) {
 }
 
 function wordPage(word: Word, details: WordDetails, words: readonly Word[]): StaticPage {
-  const path = `/slowka/${word.id}`;
+  const path = wordPath(word);
   const groups = translationGroups(word, words);
   const related = relatedWords(word, words, groups.flatMap((group) => group.words));
   const html = (
@@ -382,9 +383,15 @@ function wordPage(word: Word, details: WordDetails, words: readonly Word[]): Sta
   };
 }
 
+/** Słowa w indeksie (isIndexedWord) z wymową i przykładami, od najczęstszego. */
+export async function indexedWords(words: readonly Word[]): Promise<Array<{ word: Word; details: WordDetails }>> {
+  const candidates = byRank(words).filter((word) => word.rank <= INDEXED_WORD_RANK);
+  const details = await Promise.all(candidates.map((word) => loadWordDetails(word.id)));
+  return candidates.map((word, i) => ({ word, details: details[i]! })).filter((entry) => isIndexedWord(entry.word, entry.details));
+}
+
 export async function staticPages(words: readonly Word[]): Promise<StaticPage[]> {
-  const indexedWords = byRank(words).filter((word) => word.rank <= INDEXED_WORD_RANK);
-  const details = await Promise.all(indexedWords.map((word) => loadWordDetails(word.id)));
+  const indexed = await indexedWords(words);
   return [
     homePage(words),
     wordsPage(words),
@@ -392,6 +399,6 @@ export async function staticPages(words: readonly Word[]): Promise<StaticPage[]>
     ...deckDefinitions.map((deck) => deckPage(deck, words)),
     appPage('/o-fliq', aboutMeta, <AboutPage />),
     appPage('/prywatnosc', privacyMeta, <PrivacyPage />),
-    ...indexedWords.map((word, i) => wordPage(word, details[i]!, words)),
+    ...indexed.map(({ word, details }) => wordPage(word, details, words)),
   ];
 }
