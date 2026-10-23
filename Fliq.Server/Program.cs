@@ -126,7 +126,8 @@ app.Use(async (context, next) =>
     if (target.Length == 0) target = "/";
     if (target != path)
     {
-        context.Response.Redirect($"{context.Request.PathBase}{target}{context.Request.QueryString}", permanent: true);
+        // PathString koduje polskie znaki (/po-angielsku/pok%C3%B3j) — nagłówek Location ich wprost nie przyjmie
+        context.Response.Redirect($"{context.Request.PathBase}{new PathString(target)}{context.Request.QueryString}", permanent: true);
         return;
     }
     await next();
@@ -160,14 +161,14 @@ app.MapGet("/api/health", (FliqDatabase db) => db.IsHealthy() ? Results.Ok(new {
 // - pozostałe dostają pustą powłokę aplikacji (app.html; starsze wydania — index.html) z nagłówkiem noindex:
 //   to ćwiczenia, konto i słowa spoza indeksu — wyszukiwarka wie to bez uruchamiania JavaScriptu,
 // - adres, którego aplikacja nie zna, tę samą powłokę z kodem 404 (SpaRoutes), żeby wyszukiwarki nie brały go za stronę,
-// - stary adres słowa z numerem — przekierowanie 301 na adres ze słowem.
+// - stary adres słowa z numerem i polskie słowo bez polskich znaków — przekierowanie 301 na właściwy adres.
 app.MapFallback("/api/{**rest}", () => Results.NotFound());
 app.MapFallback(async (HttpContext context, IWebHostEnvironment environment, SpaRoutes routes) =>
 {
     var route = routes.Match(context.Request.Path);
     if (route.RedirectTo is not null)
     {
-        context.Response.Redirect($"{context.Request.PathBase}{route.RedirectTo}{context.Request.QueryString}", permanent: true);
+        context.Response.Redirect($"{context.Request.PathBase}{new PathString(route.RedirectTo)}{context.Request.QueryString}", permanent: true);
         return;
     }
     var files = environment.WebRootFileProvider;

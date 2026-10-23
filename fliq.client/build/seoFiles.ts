@@ -16,7 +16,7 @@ interface StaticPage {
 }
 
 interface SeoModule {
-  publicPaths: (indexedWords: unknown[]) => string[];
+  publicPaths: (indexedWords: unknown[], indexedPolish: unknown[]) => string[];
   spaRoutes: (words: unknown) => object;
   sitemapXml: (paths: readonly string[], lastModified: string) => string;
   canonicalUrl: (pathname: string) => string;
@@ -123,13 +123,17 @@ export function seoFiles(): Plugin {
       try {
         const seo = (await server.ssrLoadModule('/src/lib/seo.ts')) as SeoModule;
         const { loadWords } = (await server.ssrLoadModule('/src/data/words.ts')) as { loadWords: () => Promise<unknown> };
-        const { staticPages, indexedWords } = (await server.ssrLoadModule('/src/seo/staticPages.tsx')) as {
+        const { staticPages, indexedWords, indexedPolish } = (await server.ssrLoadModule('/src/seo/staticPages.tsx')) as {
           staticPages: (words: unknown) => Promise<StaticPage[]>;
           indexedWords: (words: unknown) => Promise<Array<{ word: unknown }>>;
+          indexedPolish: (words: unknown) => Promise<Array<{ entry: unknown }>>;
         };
 
         const words = await loadWords();
-        const publicPaths = seo.publicPaths((await indexedWords(words)).map((entry) => entry.word));
+        const publicPaths = seo.publicPaths(
+          (await indexedWords(words)).map((item) => item.word),
+          (await indexedPolish(words)).map((item) => item.entry),
+        );
         // Dla serwera: nieznane słowo albo talia to 404, a stary adres z numerem słowa — przekierowanie
         writeFileSync(path.join(outDir, 'spa-routes.json'), JSON.stringify(seo.spaRoutes(words)));
         const today = new Date().toISOString().slice(0, 10);

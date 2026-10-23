@@ -20,6 +20,7 @@ import {
   findWordBySlug,
   neighborWords,
   partOfSpeechLabel,
+  polishPath,
   relatedWords,
   translationGroups,
   wordPath,
@@ -121,12 +122,21 @@ export function WordPage() {
             {details.ipa} <span className={styles.ipaNote}>US</span>
           </span>
         )}
-        <span className={styles.translation} lang="pl">
+        {/* Tłumaczenia prowadzą do stron „pokój po angielsku” — inne angielskie słowa o tym znaczeniu */}
+        <Link to={polishPath(word.pl)} className={styles.translation} lang="pl">
           {word.pl}
-        </span>
+        </Link>
         {others.length > 0 && (
           <span className={styles.others}>
-            też: <span lang="pl">{others.join(', ')}</span>
+            też:{' '}
+            {others.map((pl, i) => (
+              <span key={pl}>
+                {i > 0 && ', '}
+                <Link to={polishPath(pl)} className={styles.plLink} lang="pl">
+                  {pl}
+                </Link>
+              </span>
+            ))}
           </span>
         )}
       </Card>
@@ -193,9 +203,9 @@ export function WordPage() {
           </h2>
           {groups.map((group) => (
             <div key={group.pl} className={styles.group}>
-              <span className={styles.groupLabel} lang="pl">
-                {group.pl}
-              </span>
+              <Link to={polishPath(group.pl)} className={styles.groupLabel} lang="pl">
+                {group.pl} po angielsku →
+              </Link>
               {wordList(group.words)}
             </div>
           ))}

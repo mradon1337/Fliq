@@ -2,7 +2,7 @@ import { formatNumber } from '@/lib/format';
 import { deckGuides } from '@/data/deckGuides';
 import type { WordDetails } from '@/data/wordDetails';
 import { deckDefinitions } from '@/lib/decks';
-import { cefrLevel, partOfSpeechLabel, wordPath } from '@/lib/words';
+import { cefrLevel, partOfSpeechLabel, polishPath, polishRoutes, polishSlug, wordPath, type PolishEntry } from '@/lib/words';
 import type { Word } from '@/types/models';
 
 /*
@@ -25,8 +25,28 @@ export function isIndexedWord(word: Word, details: WordDetails): boolean {
   return word.rank <= INDEXED_WORD_RANK && details.examples.length > 0;
 }
 
-/** Strony z treścią dla każdego — trafiają do sitemap.xml. `indexedWords` — słowa, dla których isIndexedWord. */
-export function publicPaths(indexedWords: readonly Word[]): string[] {
+/** Tyle angielskich słów pokazuje strona „pokój po angielsku” (z wymową i przykładem). */
+export const POLISH_WORDS_SHOWN = 6;
+
+/**
+ * Strona „pokój po angielsku” w indeksie, gdy ma co porównać (co najmniej dwa angielskie słowa — z jednym byłaby
+ * kopią strony tego słowa) i gdy to główne tłumaczenie słowa z indeksu (isIndexedWord). `details` — szczegóły
+ * pokazanych słów, w tej samej kolejności.
+ */
+export function isIndexedPolish(entry: PolishEntry, details: readonly WordDetails[]): boolean {
+  return (
+    entry.words.length >= 2 &&
+    entry.words
+      .slice(0, POLISH_WORDS_SHOWN)
+      .some((word, i) => polishSlug(word.pl) === entry.slug && details[i] !== undefined && isIndexedWord(word, details[i]))
+  );
+}
+
+/**
+ * Strony z treścią dla każdego — trafiają do sitemap.xml. `indexedWords` — słowa, dla których isIndexedWord,
+ * `indexedPolish` — polskie słowa, dla których isIndexedPolish.
+ */
+export function publicPaths(indexedWords: readonly Word[], indexedPolish: readonly PolishEntry[] = []): string[] {
   return [
     '/',
     '/slowka',
@@ -35,6 +55,7 @@ export function publicPaths(indexedWords: readonly Word[]): string[] {
     '/o-fliq',
     '/prywatnosc',
     ...indexedWords.map(wordPath),
+    ...indexedPolish.map((entry) => polishPath(entry.pl)),
   ];
 }
 
@@ -50,18 +71,38 @@ export function isNoindexPath(pathname: string): boolean {
   return privatePaths.some((path) => pathname === path || pathname.startsWith(`${path}/`));
 }
 
-/** Znane adresy dla serwera (Fliq.Server/SpaRoutes): słowa (numer → słowo, do przekierowań) i talie. */
-export function spaRoutes(words: readonly Word[]): { words: Record<string, string>; decks: string[] } {
+/**
+ * Znane adresy dla serwera (Fliq.Server/SpaRoutes): słowa (numer → słowo, do przekierowań), talie i polskie słowa
+ * (z zapisem bez polskich znaków, też do przekierowań).
+ */
+export function spaRoutes(words: readonly Word[]): {
+  words: Record<string, string>;
+  decks: string[];
+  polish: string[];
+  polishAscii: Record<string, string>;
+} {
+  const polish = polishRoutes(words);
   return {
     words: Object.fromEntries(words.map((word) => [word.id, wordPath(word).slice('/slowka/'.length)])),
     decks: deckDefinitions.map((deck) => deck.id),
+    polish: polish.slugs,
+    polishAscii: polish.ascii,
   };
+}
+
+/** Ścieżka z polskimi znakami zakodowanymi jak w adresie (/po-angielsku/pok%C3%B3j); już zakodowana zostaje bez zmian. */
+function encodePath(path: string): string {
+  try {
+    return encodeURI(decodeURI(path));
+  } catch {
+    return encodeURI(path);
+  }
 }
 
 /** Adres kanoniczny: zawsze https://fliq.fun, bez parametrów i końcowego ukośnika. */
 export function canonicalUrl(pathname: string): string {
   const path = pathname.length > 1 ? pathname.replace(/\/+$/, '') : '/';
-  return SITE_URL + (path === '' ? '/' : path);
+  return SITE_URL + encodePath(path === '' ? '/' : path);
 }
 
 const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -120,6 +161,35 @@ export function wordMeta(word: Word, details: WordDetails): PageMeta {
   return {
     title: `${word.en} po polsku — ${word.plAll.slice(0, 2).join(', ')}: tłumaczenie, wymowa · Fliq`,
     description: intro + ipa + ending,
+  };
+}
+
+/** „pokój” → „Pokój” (na początek tytułu). */
+const capitalize = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+
+/** „room, peace albo chamber”. */
+function alternatives(items: readonly string[]): string {
+  return items.length > 1 ? `${items.slice(0, -1).join(', ')} albo ${items.at(-1)}` : (items[0] ?? '');
+}
+
+/**
+ * Strona polskiego słowa: pod zapytania „pokój po angielsku”, „jak jest pokój po angielsku”. Opis wymienia
+ * angielskie słowa z wymową i znaczeniami, ile się zmieści.
+ */
+export function polishMeta(entry: PolishEntry, details: readonly WordDetails[]): PageMeta {
+  const shown = entry.words.slice(0, POLISH_WORDS_SHOWN);
+  const intro = `„${entry.pl}” po angielsku to ${alternatives(shown.slice(0, 4).map((word) => word.en))}.`;
+  let description = intro;
+  for (const [i, word] of shown.entries()) {
+    const ipa = details[i]?.ipa ? ` ${details[i].ipa}` : '';
+    const part = ` ${word.en}${ipa}: ${word.plAll.join(', ')}.`;
+    if ((description + part).length > DESCRIPTION_LIMIT) break;
+    description += part;
+  }
+  if (description === intro) description += ' Wymowa, przykłady i inne znaczenia każdego słowa.';
+  return {
+    title: `${capitalize(entry.pl)} po angielsku — ${shown.slice(0, 3).map((word) => word.en).join(', ')}: tłumaczenie, wymowa · Fliq`,
+    description,
   };
 }
 

@@ -4,9 +4,11 @@ import './styles/fonts.css';
 import './styles/theme.css';
 import './styles/global.css';
 import { App } from './App';
-import { loadWordDetails } from './data/wordDetails';
+import { loadManyDetails, loadWordDetails } from './data/wordDetails';
 import { loadWords } from './data/words';
-import { findWordBySlug } from './lib/words';
+import { POLISH_WORDS_SHOWN } from './lib/seo';
+import { findPolish, findWordBySlug } from './lib/words';
+import type { Word } from './types/models';
 
 const root = document.getElementById('root');
 if (!root) {
@@ -29,15 +31,24 @@ function start(container: HTMLElement) {
   );
 }
 
-// Strona statyczna zostaje na ekranie, aż wczyta się słownik (a na stronie słowa — też jego wymowa i przykłady),
+/** Wymowa i przykłady, których strona potrzebuje od razu: słowa (/slowka/good) albo słów z tłumaczeniem (/po-angielsku/pokój). */
+function pageDetails(words: readonly Word[], pathname: string): Promise<unknown> | undefined {
+  const [, section, slug] = /^\/(slowka|po-angielsku)\/([^/]+)\/?$/.exec(pathname) ?? [];
+  if (!slug) return undefined;
+  const decoded = decodeURIComponent(slug);
+  if (section === 'slowka') {
+    const word = findWordBySlug(words, decoded);
+    return word && loadWordDetails(word.id);
+  }
+  const entry = findPolish(words, decoded);
+  return entry && loadManyDetails(entry.words.slice(0, POLISH_WORDS_SHOWN).map((word) => word.id));
+}
+
+// Strona statyczna zostaje na ekranie, aż wczyta się słownik (a na stronie słowa — też wymowa i przykłady),
 // bez mignięcia „Ładuję słówka…” między nią a aplikacją. Błąd wczytywania pokaże już aplikacja.
 if (root.childElementCount > 0) {
-  const slug = /^\/slowka\/([^/]+)\/?$/.exec(location.pathname)?.[1];
   loadWords()
-    .then((words) => {
-      const word = slug === undefined ? undefined : findWordBySlug(words, decodeURIComponent(slug));
-      return word && loadWordDetails(word.id);
-    })
+    .then((words) => pageDetails(words, location.pathname))
     .then(
       () => start(root),
       () => start(root),

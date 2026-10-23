@@ -1,4 +1,18 @@
+import type { WordExample } from '@/data/wordDetails';
+import { normalizeAnswer } from '@/lib/normalize';
 import type { PartOfSpeech } from '@/types/models';
+
+/**
+ * Przykład, w którym polskie zdanie ma dane polskie słowo (w dowolnej odmianie: pokój → pokoju, pokoje) — na stronie
+ * „pokój po angielsku” pokazuje, że room i peace to różne znaczenia. Odmianę łapie z grubsza: po początku słowa
+ * bez końcówki. Bez takiego zdania — pierwszy przykład.
+ */
+export function exampleWith(examples: readonly WordExample[], pl: string): WordExample | undefined {
+  const first = normalizeAnswer(pl).split(/\s+/)[0] ?? '';
+  const stem = first.slice(0, Math.max(3, first.length - (first.length >= 7 ? 2 : 1)));
+  const pattern = new RegExp(`(^|[^a-z])${stem.replace(/[^a-z]/g, '')}`);
+  return examples.find((example) => pattern.test(normalizeAnswer(example.pl))) ?? examples[0];
+}
 
 /** Hasło i regularne odmiany (runs, walked, studying…) — jak przy doborze przykładów w tools/word_details.py. */
 export function wordForms(word: string, pos: PartOfSpeech): Set<string> {

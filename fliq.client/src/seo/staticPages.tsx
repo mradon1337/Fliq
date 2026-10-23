@@ -12,17 +12,33 @@ import {
   decksMeta,
   homeMeta,
   INDEXED_WORD_RANK,
+  isIndexedPolish,
   isIndexedWord,
+  POLISH_WORDS_SHOWN,
+  polishMeta,
   privacyMeta,
   wordMeta,
   wordsMeta,
   SITE_URL,
   type PageMeta,
 } from '@/lib/seo';
-import { cefrLevel, neighborWords, partOfSpeechLabel, relatedWords, translationGroups, wordPath } from '@/lib/words';
-import { detailsFile, loadWordDetails, type WordDetails } from '@/data/wordDetails';
+import {
+  cefrLevel,
+  neighborWords,
+  partOfSpeechLabel,
+  polishEntries,
+  polishPath,
+  polishSlug,
+  relatedWords,
+  translationGroups,
+  wordPath,
+  type PolishEntry,
+} from '@/lib/words';
+import { exampleWith } from '@/lib/examples';
+import { detailsFile, loadManyDetails, loadWordDetails, type WordDetails } from '@/data/wordDetails';
 import { XP_REWARD } from '@/lib/xp';
 import { DeckGuide } from '@/components/DeckGuide';
+import { PolishSummary } from '@/components/PolishSummary';
 import { deckGuides } from '@/data/deckGuides';
 import { AboutPage } from '@/pages/AboutPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
@@ -318,7 +334,13 @@ function wordPage(word: Word, details: WordDetails, words: readonly Word[]): Sta
         {word.en}
       </h1>
       <p>
-        <strong>Po polsku:</strong> {word.plAll.join(', ')}
+        <strong>Po polsku:</strong>{' '}
+        {word.plAll.map((pl, i) => (
+          <span key={pl}>
+            {i > 0 && ', '}
+            <a href={polishPath(pl)}>{pl}</a>
+          </span>
+        ))}
       </p>
       <p>
         {partOfSpeechLabel(word)} · poziom {cefrLevel(word)} · {formatNumber(word.rank)}. miejsce na liście częstości
@@ -343,6 +365,9 @@ function wordPage(word: Word, details: WordDetails, words: readonly Word[]): Sta
         <section key={group.pl}>
           <h2>Inne słowa z tłumaczeniem „{group.pl}”</h2>
           <WordLinks words={group.words} />
+          <p>
+            <a href={polishPath(group.pl)}>{group.pl} po angielsku — porównanie słów</a>
+          </p>
         </section>
       ))}
       {related.length > 0 && (
@@ -411,6 +436,86 @@ function wordPage(word: Word, details: WordDetails, words: readonly Word[]): Sta
   };
 }
 
+function polishPage(entry: PolishEntry, details: readonly WordDetails[]): StaticPage {
+  const path = polishPath(entry.pl);
+  const shown = entry.words.slice(0, POLISH_WORDS_SHOWN);
+  const main = shown.filter((word) => polishSlug(word.pl) === entry.slug);
+  const html = (
+    <Layout>
+      <p>
+        <a href="/slowka">← Wszystkie słówka</a>
+      </p>
+      <h1>
+        <span lang="pl" className="seo-word" style={fitText(entry.pl)}>
+          {entry.pl}
+        </span>{' '}
+        po angielsku
+      </h1>
+      <p>
+        <PolishSummary pl={entry.pl} main={main} others={shown.filter((word) => !main.includes(word))} /> Które wybrać,
+        zależy od znaczenia — porównaj inne tłumaczenia i przykłady każdego słowa.
+      </p>
+      {shown.map((word, i) => {
+        const example = exampleWith(details[i]?.examples ?? [], entry.pl);
+        return (
+          <section key={word.id}>
+            <h2 lang="en">
+              <a href={wordPath(word)}>{word.en}</a>
+            </h2>
+            <p>
+              {partOfSpeechLabel(word)} · poziom {cefrLevel(word)}
+              {details[i]?.ipa && <> · wymowa (US): {details[i].ipa}</>}
+            </p>
+            <p>Znaczenia: {word.plAll.join(', ')}</p>
+            {example && (
+              <p>
+                Przykład: <span lang="en">{example.en}</span> — {example.pl}
+              </p>
+            )}
+          </section>
+        );
+      })}
+      {details.some((d) => d.examples.length > 0) && (
+        <p>
+          Zdania z <a href="https://tatoeba.org/pl">Tatoeba</a> (licencja CC BY 2.0 FR).
+        </p>
+      )}
+      <p>
+        <a href="/quiz" className="seo-cta">
+          Ucz się słówek za darmo
+        </a>
+      </p>
+    </Layout>
+  );
+  return {
+    path,
+    ...polishMeta(entry, details),
+    html: renderToStaticMarkup(html),
+    preload: [...new Set(shown.map((word) => detailsFile(word.rank)))],
+    jsonLd: [
+      breadcrumbs([
+        { name: 'Fliq', path: '/' },
+        { name: 'Słówka', path: '/slowka' },
+        { name: `${entry.pl} po angielsku`, path },
+      ]),
+    ],
+  };
+}
+
+/** Polskie słowa w indeksie (isIndexedPolish) ze szczegółami pokazanych angielskich słów. */
+export async function indexedPolish(words: readonly Word[]): Promise<Array<{ entry: PolishEntry; details: WordDetails[] }>> {
+  // Najpierw tanie warunki: co najmniej dwa słowa, w tym słowo z indeksu z tym głównym tłumaczeniem
+  const candidates = polishEntries(words)
+    .filter(
+      (entry) =>
+        entry.words.length >= 2 &&
+        entry.words.slice(0, POLISH_WORDS_SHOWN).some((word) => word.rank <= INDEXED_WORD_RANK && polishSlug(word.pl) === entry.slug),
+    )
+    .sort((a, b) => a.words[0]!.rank - b.words[0]!.rank);
+  const details = await Promise.all(candidates.map((entry) => loadManyDetails(entry.words.slice(0, POLISH_WORDS_SHOWN).map((w) => w.id))));
+  return candidates.map((entry, i) => ({ entry, details: details[i]! })).filter((item) => isIndexedPolish(item.entry, item.details));
+}
+
 /** Słowa w indeksie (isIndexedWord) z wymową i przykładami, od najczęstszego. */
 export async function indexedWords(words: readonly Word[]): Promise<Array<{ word: Word; details: WordDetails }>> {
   const candidates = byRank(words).filter((word) => word.rank <= INDEXED_WORD_RANK);
@@ -420,6 +525,7 @@ export async function indexedWords(words: readonly Word[]): Promise<Array<{ word
 
 export async function staticPages(words: readonly Word[]): Promise<StaticPage[]> {
   const indexed = await indexedWords(words);
+  const polish = await indexedPolish(words);
   return [
     homePage(words),
     wordsPage(words),
@@ -428,5 +534,6 @@ export async function staticPages(words: readonly Word[]): Promise<StaticPage[]>
     appPage('/o-fliq', aboutMeta, <AboutPage />),
     appPage('/prywatnosc', privacyMeta, <PrivacyPage />),
     ...indexed.map(({ word, details }) => wordPage(word, details, words)),
+    ...polish.map(({ entry, details }) => polishPage(entry, details)),
   ];
 }

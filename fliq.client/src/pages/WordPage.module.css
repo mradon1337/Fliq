@@ -68,8 +68,28 @@
 }
 
 .translation {
+  align-self: flex-start;
   font-weight: 900;
   font-size: 30px;
+  color: inherit;
+}
+
+/* Tłumaczenia to linki do stron „firma po angielsku” — kropkowane podkreślenie, żeby było widać, że da się kliknąć */
+.translation,
+.plLink {
+  text-decoration: underline dotted;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.plLink {
+  color: inherit;
+}
+
+.translation:hover,
+.plLink:hover {
+  color: inherit;
+  text-decoration-style: solid;
 }
 
 .others {
@@ -168,8 +188,14 @@
 }
 
 .groupLabel {
+  align-self: flex-start;
   font-weight: 800;
   color: var(--mu);
+  text-decoration: none;
+}
+
+.groupLabel:hover {
+  color: var(--acc);
 }
 
 .chips {
@@ -231,6 +257,56 @@
 
 .neighborNext {
   margin-left: auto;
+}
+
+/* Strona „pokój po angielsku” (PolishPage) */
+.polishTitle {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.candidates {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.candidate {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.candidateHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.candidateWord {
+  font-weight: 900;
+  font-size: 24px;
+  color: var(--tx);
+}
+
+.candidateWord:hover {
+  color: var(--acc);
+}
+
+.candidateHead .exampleSpeak {
+  width: 44px;
+  height: 44px;
+}
+
+.candidateHead .exampleSpeak svg {
+  width: 18px;
+  height: 18px;
+}
+
+.candidate .ipa {
+  font-size: 17px;
 }
 
 .external {

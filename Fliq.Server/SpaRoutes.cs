@@ -11,7 +11,8 @@ namespace Fliq.Server
     /// nieznanym — powłokę aplikacji (pokaże „Nie znaleziono”) z kodem 404, żeby wyszukiwarki nie indeksowały
     /// przypadkowych adresów jako stron. Słowa i talie zna z spa-routes.json, który zapisuje build klienta
     /// (build/seoFiles.ts): adres słowa z numerem z listy częstości (/slowka/40) przekierowuje na /slowka/good.
-    /// Bez tego pliku (np. przed pierwszym buildem klienta) każde słowo i talia uchodzą za znane.
+    /// Strony „pokój po angielsku” (/po-angielsku/pokój) też — adres bez polskich znaków (pokoj) przekierowuje na właściwy.
+    /// Bez tego pliku (np. przed pierwszym buildem klienta) każde słowo, talia i polskie słowo uchodzą za znane.
     /// </summary>
     public sealed class SpaRoutes
     {
@@ -24,6 +25,9 @@ namespace Fliq.Server
         private readonly Dictionary<string, string>? wordsById;
         private readonly HashSet<string>? words;
         private readonly HashSet<string>? decks;
+        private readonly HashSet<string>? polish;
+        /// <summary>Polskie słowo bez polskich znaków → adres z nimi (pokoj → pokój).</summary>
+        private readonly Dictionary<string, string>? polishAscii;
 
         public SpaRoutes(IWebHostEnvironment environment) : this(environment.WebRootFileProvider.GetFileInfo("spa-routes.json"))
         {
@@ -38,9 +42,13 @@ namespace Fliq.Server
             wordsById = data.Words;
             words = new HashSet<string>(data.Words.Values, StringComparer.Ordinal);
             decks = new HashSet<string>(data.Decks, StringComparer.Ordinal);
+            // Starszy plik bez polskich słów: każde polskie słowo uchodzi za znane
+            if (data.Polish is not null) polish = new HashSet<string>(data.Polish, StringComparer.Ordinal);
+            polishAscii = data.PolishAscii;
         }
 
-        private sealed record RoutesFile(Dictionary<string, string> Words, string[] Decks);
+        private sealed record RoutesFile(
+            Dictionary<string, string> Words, string[] Decks, string[]? Polish = null, Dictionary<string, string>? PolishAscii = null);
 
         public SpaRoute Match(PathString path)
         {
@@ -50,11 +58,20 @@ namespace Fliq.Server
 
             var (section, item) = (segments[0], segments[1]);
             if (section.Equals("talie", StringComparison.OrdinalIgnoreCase)) return new(decks?.Contains(item) ?? true);
+            if (section.Equals("po-angielsku", StringComparison.OrdinalIgnoreCase)) return MatchPolish(item);
             if (!section.Equals("slowka", StringComparison.OrdinalIgnoreCase)) return new(false);
             if (words is null || words.Contains(item)) return new(true);
             if (wordsById!.TryGetValue(item, out var slug)) return new(true, $"/slowka/{slug}");
             var lower = item.ToLowerInvariant();
             return words.Contains(lower) ? new(true, $"/slowka/{lower}") : new(false);
+        }
+
+        private SpaRoute MatchPolish(string item)
+        {
+            if (polish is null || polish.Contains(item)) return new(true);
+            var lower = item.ToLowerInvariant();
+            if (polish.Contains(lower)) return new(true, $"/po-angielsku/{lower}");
+            return polishAscii?.TryGetValue(lower, out var slug) == true ? new(true, $"/po-angielsku/{slug}") : new(false);
         }
     }
 }

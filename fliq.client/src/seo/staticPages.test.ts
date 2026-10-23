@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { loadWords } from '@/data/words';
 import { publicPaths } from '@/lib/seo';
-import { indexedWords, staticPages } from '@/seo/staticPages';
+import { indexedPolish, indexedWords, staticPages } from '@/seo/staticPages';
 
 describe('strony statyczne', async () => {
   const words = await loadWords();
@@ -9,7 +9,8 @@ describe('strony statyczne', async () => {
 
   it('są dla każdej strony z mapy strony i tylko dla nich', async () => {
     const indexed = (await indexedWords(words)).map((entry) => entry.word);
-    expect(pages.map((page) => page.path).sort()).toEqual(publicPaths(indexed).sort());
+    const polish = (await indexedPolish(words)).map((item) => item.entry);
+    expect(pages.map((page) => page.path).sort()).toEqual(publicPaths(indexed, polish).sort());
   });
 
   it('każda ma własny tytuł, opis i jeden nagłówek h1', () => {
@@ -35,5 +36,17 @@ describe('strony statyczne', async () => {
     expect(page?.html).toContain('<h2>Przykłady</h2>');
     expect(page?.html).toContain('tatoeba.org');
     expect(page?.jsonLd.some((item) => (item as { '@type': string })['@type'] === 'DefinedTerm')).toBe(true);
+    // Tłumaczenia prowadzą do stron „mieć po angielsku”
+    expect(page?.html).toContain('<a href="/po-angielsku/mieć">mieć</a>');
+  });
+
+  it('strona polskiego słowa porównuje angielskie słowa z wymową i przykładami', () => {
+    const page = pages.find((p) => p.path === '/po-angielsku/pokój');
+    expect(page?.title).toMatch(/^Pokój po angielsku — room/);
+    expect(page?.html).toMatch(/<h1><span lang="pl"[^>]*>pokój<\/span> po angielsku<\/h1>/);
+    expect(page?.html).toContain('<a href="/slowka/room">room</a>');
+    expect(page?.html).toContain('<a href="/slowka/peace">peace</a>');
+    expect(page?.html).toContain('tatoeba.org');
+    expect(page?.preload?.length).toBeGreaterThan(0);
   });
 });

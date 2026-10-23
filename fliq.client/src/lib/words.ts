@@ -56,6 +56,10 @@ interface WordIndex {
   position: Map<string, number>;
   /** Angielskie hasła małymi literami (słowa złożone: room → roommate). */
   english: Set<string>;
+  /** Polskie słowo (adres strony „po angielsku”) → hasła z tym tłumaczeniem; tworzone dopiero przy pierwszym użyciu. */
+  polish?: Map<string, PolishEntry>;
+  /** Polskie słowo bez polskich znaków → właściwy adres (tylko gdy jednoznaczny: nie „moc”, bo też „móc”). */
+  polishAscii?: Map<string, string>;
 }
 
 const indexes = new WeakMap<readonly Word[], WordIndex>();
@@ -121,6 +125,71 @@ export function findWordBySlug(words: readonly Word[], slug: string): Word | und
 }
 
 const byRank = (a: Word, b: Word) => a.rank - b.rank;
+
+export interface PolishEntry {
+  /** Polskie słowo jak w słowniku, np. „pokój”. */
+  pl: string;
+  slug: string;
+  /** Angielskie hasła z tym tłumaczeniem: najpierw te, dla których to tłumaczenie główne, dalej wg częstości. */
+  words: Word[];
+}
+
+/**
+ * Część adresu strony „pokój po angielsku”: słowo małymi literami, z polskimi znakami (/po-angielsku/pokój) —
+ * bez nich zlałyby się różne słowa (moc i móc, los i łoś). Adres bez polskich znaków przekierowuje na właściwy.
+ */
+export function polishSlug(pl: string): string {
+  return pl.trim().toLowerCase().replace(/\s+/g, '-');
+}
+
+export function polishPath(pl: string): string {
+  return `/po-angielsku/${polishSlug(pl)}`;
+}
+
+function polishIndex(words: readonly Word[]): { polish: Map<string, PolishEntry>; polishAscii: Map<string, string> } {
+  const index = indexOf(words);
+  if (!index.polish || !index.polishAscii) {
+    const polish = new Map<string, PolishEntry>();
+    for (const word of words) {
+      for (const slug of new Set(word.plAll.map(polishSlug))) {
+        const entry = polish.get(slug);
+        if (entry) entry.words.push(word);
+        else polish.set(slug, { pl: '', slug, words: [word] });
+      }
+    }
+    const ascii = new Map<string, string | null>();
+    for (const entry of polish.values()) {
+      const isMain = (word: Word) => polishSlug(word.pl) === entry.slug;
+      entry.words.sort((a, b) => Number(isMain(b)) - Number(isMain(a)) || byRank(a, b));
+      entry.pl = entry.words[0]!.plAll.find((pl) => polishSlug(pl) === entry.slug)!.trim();
+      const plain = normalizeAnswer(entry.slug);
+      if (plain !== entry.slug) ascii.set(plain, ascii.has(plain) ? null : entry.slug);
+    }
+    index.polish = polish;
+    index.polishAscii = new Map([...ascii].filter((pair): pair is [string, string] => pair[1] !== null && !polish.has(pair[0])));
+  }
+  return { polish: index.polish, polishAscii: index.polishAscii };
+}
+
+/** Wszystkie polskie słowa ze słownika z angielskimi odpowiednikami. */
+export function polishEntries(words: readonly Word[]): PolishEntry[] {
+  return [...polishIndex(words).polish.values()];
+}
+
+export function findPolish(words: readonly Word[], slug: string): PolishEntry | undefined {
+  return polishIndex(words).polish.get(slug.toLowerCase());
+}
+
+/** Polskie słowo wpisane bez polskich znaków (/po-angielsku/pokoj) → właściwy adres (pokój), gdy jednoznaczny. */
+export function polishSlugWithoutDiacritics(words: readonly Word[], slug: string): string | undefined {
+  return polishIndex(words).polishAscii.get(normalizeAnswer(slug));
+}
+
+/** Tłumaczenia słowa w adresach serwera: polskie słowa i ich zapis bez polskich znaków. */
+export function polishRoutes(words: readonly Word[]): { slugs: string[]; ascii: Record<string, string> } {
+  const { polish, polishAscii } = polishIndex(words);
+  return { slugs: [...polish.keys()], ascii: Object.fromEntries(polishAscii) };
+}
 
 export interface TranslationGroup {
   pl: string;

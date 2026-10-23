@@ -89,3 +89,17 @@ export function loadWordDetails(id: string): Promise<WordDetails> {
   }
   return promise;
 }
+
+const manyCache = new Map<string, Promise<WordDetails[]>>();
+
+/** Szczegóły kilku słów (strona „pokój po angielsku”), w tej samej kolejności — dla `use()` też zawsze ta sama obietnica. */
+export function loadManyDetails(ids: readonly string[]): Promise<WordDetails[]> {
+  const key = ids.join(',');
+  let promise = manyCache.get(key);
+  if (!promise) {
+    promise = trackForUse(Promise.all(ids.map(loadWordDetails)));
+    promise.catch(() => manyCache.delete(key));
+    manyCache.set(key, promise);
+  }
+  return promise;
+}

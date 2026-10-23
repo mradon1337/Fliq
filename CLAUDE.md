@@ -22,6 +22,9 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
   Ogólne meta i JSON-LD w `index.html`; `main.tsx` usuwa statyczne `<title>`/opis/canonical, React podmienia treść `#root`.
   `public/robots.txt`. Serwer podaje stronę statyczną, gdy jest, inaczej `app.html` z `X-Robots-Tag: noindex` (nieznana trasa: 404).
   Adres słowa to samo słowo (`wordPath`: /slowka/good); stary z numerem przekierowuje 301.
+  Strony „pokój po angielsku” (`PolishPage`, `polishPath`: /po-angielsku/pokój, z polskimi znakami; bez nich — 301):
+  angielskie słowa z danym tłumaczeniem; w indeksie, gdy są co najmniej dwa i to główne tłumaczenie słowa z indeksu
+  (`isIndexedPolish`). Tłumaczenia na stronie słowa prowadzą do nich.
   `build/preloadAssets.ts` dopisuje do HTML-a preload fontów i słownika; `main.tsx` czeka ze startem na słownik, gdy
   w `#root` jest strona statyczna (bez mignięcia). Font zastępczy dopasowany do Nunito w `styles/fonts.css` (mniej CLS).
 - `src/lib/` — logika bez Reacta: `words` (pytania, kolejność nauki), `mastery` (postęp, zaliczanie 3× z rzędu, `mergeProgress`),
@@ -32,7 +35,7 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
   Wzorzec: `xContext.ts` + `XProvider.tsx` + `useX.ts`.
 - `Fliq.Server`: `Auth/GoogleLogin.cs` (ciasteczko + Google), `Controllers/AccountController` (`/api/auth`),
   `ProgressController` (`/api/progress`), `LeagueController` (`/api/league`). `Data/`: `FliqDatabase` (SQLite `fliq.db`), `ProgressStore`,
-  `SpaRoutes` (znane trasy Reacta — nieznane dostają 404; dopisz tu nową trasę z `App.tsx`; słowa i talie z `spa-routes.json`
+  `SpaRoutes` (znane trasy Reacta — nieznane dostają 404; dopisz tu nową trasę z `App.tsx`; słowa, talie i polskie słowa z `spa-routes.json`
   z builda klienta), przekierowanie na `Seo:CanonicalHost`, bez końcowego `/` i `/index.html` (301).
   `LeagueStore` + `LeagueRules` (tydzień pn–nd czasu PL, grupy po 30, awanse/spadki rozliczane leniwie; XP liczone z `xp` w postępie).
   Klucze Google: user-secrets `Google:ClientId/ClientSecret`.

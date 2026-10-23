@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { highlightWord, wordForms } from '@/lib/examples';
+import { exampleWith, highlightWord, wordForms } from '@/lib/examples';
 
 const matches = (sentence: string, word: string, pos: Parameters<typeof wordForms>[1]) =>
   highlightWord(sentence, word, pos)
@@ -16,6 +16,14 @@ describe('przykłady', () => {
 
   it('nie wyróżnia innych słów o tym samym początku', () => {
     expect(matches('Begin to be brave.', 'be', 'verb')).toEqual(['be']);
+  });
+
+  it('wybiera przykład z polskim słowem w dowolnej odmianie', () => {
+    const example = (pl: string) => ({ en: '', pl, tatoebaEn: 1, tatoebaPl: 2 });
+    const examples = [example('Mamy dużo miejsca.'), example('Wejdź do pokoju.')];
+    expect(exampleWith(examples, 'pokój')?.pl).toBe('Wejdź do pokoju.');
+    expect(exampleWith(examples, 'spokój')?.pl).toBe('Mamy dużo miejsca.');
+    expect(exampleWith([], 'pokój')).toBeUndefined();
   });
 
   it('składa zdanie z kawałków bez zmian', () => {

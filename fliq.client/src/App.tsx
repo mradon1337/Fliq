@@ -12,6 +12,7 @@ import { HomePage } from '@/pages/HomePage';
 import { LeaguePage } from '@/pages/LeaguePage';
 import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { PolishPage } from '@/pages/PolishPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
 import { QuizPage } from '@/pages/QuizPage';
 import { StatsPage } from '@/pages/StatsPage';
@@ -33,6 +34,7 @@ const router = createBrowserRouter([
       { path: 'fiszki', element: <FlashcardsPage /> },
       { path: 'slowka', element: <WordsPage /> },
       { path: 'slowka/:slug', element: <WordPage /> },
+      { path: 'po-angielsku/:slug', element: <PolishPage /> },
       { path: 'trudne', element: <HardWordsPage /> },
       { path: 'talie', element: <DecksPage /> },
       { path: 'talie/:id', element: <DeckPage /> },
