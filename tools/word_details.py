@@ -28,6 +28,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORDS_CSV = ROOT / 'fliq.client' / 'src' / 'data' / 'words.csv'
 OUT_DIR = ROOT / 'fliq.client' / 'src' / 'data' / 'details'
 MAX_EXAMPLES = 3
+# Nasze przykłady dla słów, których Tatoeba nie ma (źródło, edytowalne): linia „id, zdanie EN, zdanie PL”,
+# pliki po 250 miejsc listy częstości jak details/. Trafiają do słowa po zdaniach z Tatoeby, do MAX_EXAMPLES.
+FLIQ_DIR = ROOT / 'tools' / 'examples'
 # Tyle miejsc listy częstości w jednym pliku — tak samo w fliq.client/src/data/wordDetails.ts (detailsFile)
 FILE_SIZE = 250
 
@@ -148,7 +151,39 @@ def stems(translations: list[str]) -> list[str]:
     for t in re.findall(r'\w+', ' '.join(translations).lower()):
         if len(t) >= 3:
             out.append(t[:max(3, len(t) - 2 if len(t) > 5 else len(t) - 1)])
+        # Czasownik niedokonany → dokonany: otrzymywać → otrzymał, opisywać → opisała, dostawać → dostał
+        aspect = re.match(r'(\w{3,}?)(?:ywa|iwa|wa)ć$', t)
+        if aspect and len(aspect.group(1)) >= 4:
+            out.append(aspect.group(1))
     return out
+
+
+def load_fliq_examples() -> dict[str, list[tuple[str, str]]]:
+    examples = collections.defaultdict(list)
+    for path in sorted(FLIQ_DIR.glob('*.tsv')):
+        for n, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
+            if not line.strip():
+                continue
+            parts = line.split('\t')
+            if len(parts) != 3 or not all(parts):
+                sys.exit(f'{path.name}:{n}: oczekuję „id, zdanie EN, zdanie PL”, a jest: {line!r}')
+            examples[parts[0]].append((parts[1].strip(), parts[2].strip()))
+    return examples
+
+
+def fliq_problem(word: dict, s_en: str, s_pl: str) -> str | None:
+    """Ta sama kontrola co zdań z Tatoeby: hasło w zdaniu EN, nasze tłumaczenie w zdaniu PL, długość i interpunkcja."""
+    en = word['en'].lower()
+    toks = tokens(s_en)
+    if not forms(en, word['pos']) & set(toks):
+        return 'brak hasła (albo jego regularnej odmiany) w zdaniu EN'
+    if not any(re.search(r'\b' + re.escape(s), s_pl.lower()) for s in stems(word['pl_all'].split('|'))):
+        return 'brak tłumaczenia ze słownika w zdaniu PL'
+    if not 3 <= len(toks) <= 16 or len(s_en) > 100 or len(s_pl) > 110:
+        return 'za długie albo za krótkie'
+    if not (s_en[:1].isupper() and s_pl[:1].isupper() and s_en[-1] in '.!?' and s_pl[-1] in '.!?'):
+        return 'zdanie bez wielkiej litery albo kropki'
+    return None
 
 
 def main(data: pathlib.Path) -> None:
@@ -174,6 +209,11 @@ def main(data: pathlib.Path) -> None:
             cmu[parts[0].split('(')[0]].append(parts[1:])
 
     words = list(csv.DictReader(open(WORDS_CSV, encoding='utf-8')))
+    fliq = load_fliq_examples()
+    unknown = set(fliq) - {w['id'] for w in words}
+    if unknown:
+        sys.exit(f'tools/examples: nieznane id słów: {", ".join(sorted(unknown))}')
+    problems = []
     used = collections.Counter()
     rows = collections.defaultdict(list)
     stats = collections.Counter()
@@ -208,6 +248,13 @@ def main(data: pathlib.Path) -> None:
                 used[en_id] += 1
                 if len(examples) == MAX_EXAMPLES:
                     break
+        for s_en, s_pl in fliq.get(word['id'], []):
+            problem = fliq_problem(word, s_en, s_pl)
+            if problem:
+                problems.append(f'{word["id"]} {word["en"]}: {problem} — {s_en} | {s_pl}')
+            elif len(examples) < MAX_EXAMPLES and s_en not in {e[0] for e in examples}:
+                examples.append((s_en, s_pl, 'fliq'))
+                stats['przykładów Fliq'] += 1
         stats['słów'] += 1
         stats['z wymową'] += bool(ipa)
         stats['z przykładem'] += bool(examples)
@@ -221,6 +268,8 @@ def main(data: pathlib.Path) -> None:
     for bucket, lines in sorted(rows.items()):
         (OUT_DIR / f'{bucket:02}.tsv').write_text('\n'.join(lines) + '\n', encoding='utf-8', newline='\n')
     print(dict(stats))
+    if problems:
+        print(f'Pominięte przykłady Fliq ({len(problems)}):', *problems, sep='\n  ')
 
 
 if __name__ == '__main__':

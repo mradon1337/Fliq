@@ -39,6 +39,7 @@ import { exampleWith } from '@/lib/examples';
 import { detailsFile, loadManyDetails, loadWordDetails, type WordDetails } from '@/data/wordDetails';
 import { XP_REWARD } from '@/lib/xp';
 import { DeckGuide } from '@/components/DeckGuide';
+import { ExampleSource, FliqMark } from '@/components/ExampleSource';
 import { PolishSummary } from '@/components/PolishSummary';
 import { aboutFaq } from '@/data/aboutFaq';
 import { deckGuides } from '@/data/deckGuides';
@@ -355,14 +356,13 @@ function wordPage(word: Word, details: WordDetails, words: readonly Word[]): Sta
           <h2>Przykłady</h2>
           <ul>
             {details.examples.map((example) => (
-              <li key={example.tatoebaEn}>
+              <li key={example.en}>
                 <span lang="en">{example.en}</span> — {example.pl}
+                <FliqMark example={example} among={details.examples} />
               </li>
             ))}
           </ul>
-          <p>
-            Zdania z <a href="https://tatoeba.org/pl">Tatoeba</a> (licencja CC BY 2.0 FR).
-          </p>
+          <ExampleSource examples={details.examples} />
         </>
       )}
       {groups.map((group) => (
@@ -444,6 +444,7 @@ function polishPage(entry: PolishEntry, details: readonly WordDetails[]): Static
   const path = polishPath(entry.pl);
   const shown = entry.words.slice(0, POLISH_WORDS_SHOWN);
   const main = shown.filter((word) => polishSlug(word.pl) === entry.slug);
+  const examples = shown.map((_, i) => exampleWith(details[i]?.examples ?? [], entry.pl));
   const html = (
     <Layout>
       <p>
@@ -460,7 +461,7 @@ function polishPage(entry: PolishEntry, details: readonly WordDetails[]): Static
         zależy od znaczenia — porównaj inne tłumaczenia i przykłady każdego słowa.
       </p>
       {shown.map((word, i) => {
-        const example = exampleWith(details[i]?.examples ?? [], entry.pl);
+        const example = examples[i];
         return (
           <section key={word.id}>
             <h2 lang="en">
@@ -474,16 +475,13 @@ function polishPage(entry: PolishEntry, details: readonly WordDetails[]): Static
             {example && (
               <p>
                 Przykład: <span lang="en">{example.en}</span> — {example.pl}
+                <FliqMark example={example} among={examples.filter((other) => other !== undefined)} />
               </p>
             )}
           </section>
         );
       })}
-      {details.some((d) => d.examples.length > 0) && (
-        <p>
-          Zdania z <a href="https://tatoeba.org/pl">Tatoeba</a> (licencja CC BY 2.0 FR).
-        </p>
-      )}
+      <ExampleSource examples={examples.filter((example) => example !== undefined)} />
       <p>
         <a href="/quiz" className="seo-cta">
           Ucz się słówek za darmo
@@ -540,7 +538,7 @@ export function llmsTxt(words: readonly Word[]): string {
     '',
     '## Źródła danych',
     '',
-    '- Przykładowe zdania: Tatoeba (https://tatoeba.org), licencja CC BY 2.0 FR.',
+    '- Przykładowe zdania: Tatoeba (https://tatoeba.org), licencja CC BY 2.0 FR; dla słów, których Tatoeba nie ma — przygotowane przez Fliq.',
     '- Wymowa: CMU Pronouncing Dictionary (https://github.com/cmusphinx/cmudict).',
     '',
     '## Optional',

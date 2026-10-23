@@ -10,7 +10,7 @@
 3012	/ˌsɪɡəˈret/	He paused to have a cigarette.	Miał przerwę na papierosa.	291748:1863911	He smokes twenty cigarettes per day.	Wypala dwadzieścia papierosów dziennie.	1359535:1358357	Living without cigarettes; this was my new goal.	Życie bez papierosów - to był mój nowy cel.	4764927:7960734
 3013	/kənˈsʌlt/	Please consult with your parents about the trip.	Poradź się rodziców w sprawie wycieczki.	325541:362066	You should have consulted me first.	Powinieneś był najpierw się ze mną skonsultować.	2402233:7164976	We consulted plenty of people.	Skonsultowaliśmy się z wieloma osobami.	2953586:3706543
 3014	/ˌɪntɚˈvenʃən/
-3015	/dreɪn/	The dirty water from the pool was drained, and replaced with clean water.	Brudna woda została odprowadzona z basenu i zastąpiona czystą wodą.	5215237:5215239
+3015	/dreɪn/	I'm emotionally drained.	Jestem emocjonalnie wyczerpana.	2768928:4990639	The dirty water from the pool was drained, and replaced with clean water.	Brudna woda została odprowadzona z basenu i zastąpiona czystą wodą.	5215237:5215239
 3016	/ˈtʃɑːrtɚ/
 3017	/ˈhʌni/	The bee produces honey. And the wasp?	Pszczoła produkuje miód. A osa?	7292067:10469368	The bee is an insect and it eats honey.	Pszczoła jest owadem i zjada miód.	11664497:11664499	Do dogs like honey?	Czy psy lubią miód?	12898761:12904989
 3018	/ˈdædi/
@@ -53,15 +53,15 @@
 3055	/doʊs/
 3056	/rɪˈmuːvəl/
 3057	/ˈfɑːloʊɚ/
-3058	/ˈpoʊət/	They say a great poet lived here.	Mówi się, że mieszkał tu wielki poeta.	9476305:12188796	Not everybody can be a poet.	Nie każdy może być poetą.	40370:948190	The poet compared death to sleep.	Poeta porównał śmierć do snu.	47315:2202349
+3058	/ˈpoʊət/	They say a great poet lived here.	Mówi się, że mieszkał tu wielki poeta.	9476305:12188796	Not everybody can be a poet.	Nie każdy może być poetą.	40370:948190	This poem was written by a nameless poet.	Ten wiersz został napisany przez anonimowego poetę.	59041:3313300
 3059	/ˌækwəˈzɪʃən/	The library has many new acquisitions.	Biblioteka ma wiele nowych nabytków.	270704:3935048	GE announced the acquisition of the Lake company for $30 million.	GE ogłosiło przejęcie firmy Lake za 30 mln dolarów.	932995:933322
 3060	/ˌɪnəˈlektʃuːəl/	He likes to posture as an intellectual.	On lubi udawać intelektualistę.	301456:768785	I enjoy intellectual conversations.	Lubię intelektualne rozmowy.	277055:5224935
 3061	/sɪˈnerioʊ/
 3062	/ˌɔːtəˈmætɪk/	Please use automatic speech recognition!	Proszę używać automatycznego rozpoznawania mowy!	3100167:1229305	The computer stopped working after an automatic system update.	Komputer przestał działać po automatycznej aktualizacji systemu.	4435486:4437698
 3063	/slaɪt/	He has a slight edge on you.	On ma nad tobą drobną przewagę.	287532:8166309	We had a slight difference of opinion.	Mieliśmy drobną różnicę zdań.	23489:4790155
-3064	/ˈherətədʒ/	We must preserve this heritage.	Musimy zachować te dziedzictwo.	12198152:12401018	A great number of these buildings are World Heritage Sites.	Znaczna część tych budynków jest na liście światowego dziedzictwa Unesco.	720336:720337	We have a rich historical heritage.	Mamy bogate dziedzictwo historyczne.	23483:12401019
+3064	/ˈherətədʒ/	A great number of these buildings are World Heritage Sites.	Znaczna część tych budynków jest na liście światowego dziedzictwa Unesco.	720336:720337	We have a rich historical heritage.	Mamy bogate dziedzictwo historyczne.	23483:12401019	We must preserve this heritage.	Musimy zachować te dziedzictwo.	12198152:12401018
 3065	/ˈperəˌlel/	The road runs parallel to the river.	Droga biegnie równolegle do rzeki.	1216275:3884225	Two parallel lines are equidistant.	Dwie równoległe linie są równoodległe.	7056353:9686938
-3066	/ˈrekəɡˌnaɪz/
+3066	/ˈrekəɡˌnaɪz/	Can you recognise the person in this picture?	Czy rozpoznaje Pan osobę na zdjęciu?	1077657:1453680	He is a recognised authority in this field.	Jest uznanym specjalistą w tej dziedzinie.	8920134:581336	I recognised your voice immediately.	Od razu rozpoznałem Twój głos.	10708118:1462942
 3067	/hʌɡ/	Hugs for the children from all of us.	Uściskaj od nas dzieci.	436271:730400
 3068	/ˈpænɪk/	There's no need to panic yet.	Na razie nie ma potrzeby, aby panikować.	5008893:12058177	I was starting to panic.	Zacząłem panikować.	5746682:12453646	Sami was having panic attacks.	Sami miała ataki paniki.	7307244:10574770
 3069	/æʃ/	Please remove the ashes from the stove.	Proszę, usuń popiół z pieca.	51891:669697	The schoolhouse was burnt to ashes.	Szkoła spaliła się na popiół.	240895:2246857	He picked up the ash-tray.	Podniósł popielniczkę.	294693:12450233
@@ -175,7 +175,7 @@
 3178	/ˈrendɚ/
 3179	/ˈraɪət/	The riot was suppressed without difficulty.	Zamieszki zostały stłumione bez trudu.	43975:12227261	The worst riot was in Chicago.	Najgorsze zamieszki były w Chicago.	807081:2680669	The riot spread across the city.	Zamieszki rozniosły się po mieście.	807129:12227262
 3180	/dʒæm/	She made jam from the apples.	Zrobiła dżem jabłkowy.	311145:525365	This accident caused a traffic jam.	Ten wypadek spowodował korek.	10772997:959020	The traffic jam lasted an hour.	Korek trwał godzinę.	10772999:7868549
-3181	/əˈkwaɪɚ/
+3181	/əˈkwaɪɚ/	I acquired it.	Zdobyłem to.	2245595:3850203
 3182	/ˈaʊtˌlaɪn/	First, I'm going to do an outline of my new website.	Najpierw przygotuję zarys mojej nowej strony.	1549:12351015	Create an outline.	Stwórz zarys.	11543374:12450217	He sketches the outline of the machine.	On szkicuje zarys maszyny.	290668:1360015
 3183	/ʃɑːrk/	The shark attacked a seventeen-year-old.	Rekin zaatakował siedemnastolatkę.	8159728:6156295	Suddenly we saw a shark swimming our way.	Nagle zobaczyłyśmy, że w naszym kierunku płynie rekin.	6029597:5652985	According to the news, he was eaten by sharks.	Jak wieść niesie, zjadły go rekiny.	953080:957037
 3184	/vɝːs/	How do you interpret this verse?	Jak można zinterpretować ten wiersz?	11966005:831730	The sonnet has fourteen verses.	Sonet ma czternaście wersów.	11611684:11611885	Give me chapter and verse.	Podaj rozdział i wiersz.	27228:357633
@@ -186,7 +186,7 @@
 3189	/ˌkɑːmpənˈseɪʃən/
 3190	/biːm/	Light behaves either as a wave, or as a beam of particles.	Światło zachowuje się albo jak fala, albo jak wiązka cząsteczek.	8170454:9137227
 3191	/ˈlaɪfˌstaɪl/	Their lifestyle is different to ours.	Ich styl życia różni się od naszego.	305239:676730	He lives an ascetic lifestyle.	Prowadzi ascetyczny tryb życia.	6029285:5966760	I can't lead this lifestyle.	Nie mogę prowadzić takiego trybu życia.	6029310:5926704
-3192	/kənˈvɪkt/	Tom was convicted and sentenced to death.	Tom został uznany za winnego i skazany na karę śmierci.	1023994:3857389
+3192	/kənˈvɪkt/	I was unjustly convicted.	Zostałem niesprawiedliwie skazany.	8161292:2279726	Tom was convicted and sentenced to death.	Tom został uznany za winnego i skazany na karę śmierci.	1023994:3857389	Tom is a convicted bank robber.	Tom jest skazany za napad na bank.	2541700:3502821
 3193	/ˈpjuːpəl/	I'll try to be a model pupil.	Spróbuję być wzorcową uczennicą.	5831572:10782531	The pupils did the work themselves.	Uczennice same sobie ze wszystkim poradziły.	271865:6534422	She was a promising pupil.	Ona była obiecującą uczennicą.	5922069:8809792
 3194	/pɑːrˌtɪsəˈpeɪʃən/
 3195	/sɔːs/	I never dip my sushi in soy sauce.	Nigdy nie maczam sushi w sosie sojowym.	8993189:12040999	Serve with soy sauce, rice vinegar, or sherry.	Podawać z sosem sojowym, octem ryżowym lub sherry.	10472204:361190	The sauce is delicious!	Sos jest pyszny!	11184630:12193773

@@ -73,7 +73,9 @@ export function AboutPage() {
           <a href="https://creativecommons.org/licenses/by/2.0/fr/deed.pl" target="_blank" rel="noreferrer">
             CC BY 2.0 FR
           </a>
-          ). Przy każdym słowie pokazujemy tylko zdania, w których polskie tłumaczenie zawiera to samo znaczenie. Zapis
+          ). Przy każdym słowie pokazujemy tylko zdania, w których polskie tłumaczenie zawiera to samo znaczenie. Dla
+          słów, których Tatoeba nie ma, przykłady piszemy sami — w znaczeniu z naszego słownika; obok zdań z Tatoeby
+          oznaczamy je „Fliq”. Zapis
           wymowy (IPA, wymowa amerykańska) przygotowaliśmy na podstawie{' '}
           <a href="https://github.com/cmusphinx/cmudict" target="_blank" rel="noreferrer">
             CMU Pronouncing Dictionary

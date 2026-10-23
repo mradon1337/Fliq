@@ -1,6 +1,7 @@
 import { use } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router';
 import { MasteryDots } from '@/components/MasteryDots';
+import { ExampleSource, FliqMark } from '@/components/ExampleSource';
 import { SeoMeta } from '@/components/SeoMeta';
 import { SpeakButton } from '@/components/SpeakButton';
 import { loadWordDetails } from '@/data/wordDetails';
@@ -169,7 +170,7 @@ export function WordPage() {
           </h2>
           <ul className={styles.examples}>
             {details.examples.map((example) => (
-              <li key={example.tatoebaEn} className={styles.example}>
+              <li key={example.en} className={styles.example}>
                 <span className={styles.exampleEn} lang="en">
                   {highlightWord(example.en, word.en, word.pos).map((part, i) =>
                     part.match ? <b key={i}>{part.text}</b> : part.text,
@@ -178,21 +179,12 @@ export function WordPage() {
                 </span>
                 <span className={styles.examplePl} lang="pl">
                   {example.pl}
+                  <FliqMark example={example} among={details.examples} className={styles.fliqMark} />
                 </span>
               </li>
             ))}
           </ul>
-          <p className={styles.source}>
-            Zdania z{' '}
-            <a href="https://tatoeba.org/pl" target="_blank" rel="noreferrer">
-              Tatoeba
-            </a>{' '}
-            (licencja{' '}
-            <a href="https://creativecommons.org/licenses/by/2.0/fr/deed.pl" target="_blank" rel="noreferrer">
-              CC BY 2.0 FR
-            </a>
-            ).
-          </p>
+          <ExampleSource examples={details.examples} className={styles.source} />
         </Card>
       )}
 

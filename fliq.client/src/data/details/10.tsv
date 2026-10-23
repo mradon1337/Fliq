@@ -66,12 +66,12 @@
 2317	/əˈsesmənt/	I think that the assessment is unfair.	Myślę, że ocena jest niesprawiedliwa.	7110949:12450190	I don't agree with this assessment.	Nie zgadzam się z tą oceną.	7116843:12450192	This isn't a subjective assessment.	To nie jest subiektywna ocena.	5725727:12450189
 2318	/ˈæbsəˌluːt/	Absolute zero is the lowest possible temperature.	Zero absolutne jest najniższą możliwą temperaturą.	5367115:2379978
 2319	/ˈtʃerɪti/	Private charity is only a drop in the bucket.	Prywatna dobroczynność to kropla w morzu.	239819:352160	Do you give to charity?	Czy udzielasz cię charytatywnie?	953188:959556
-2320	/ækˈnɑːlɪdʒ/
+2320	/ækˈnɑːlɪdʒ/	I acknowledge it to be true.	Przyznaję, to prawda.	254833:358948	The boy acknowledged having lied.	Chłopiec przyznał się do kłamstwa.	267969:480000	She acknowledged her mistake.	Przyznała się do błędu.	2415949:2679759
 2321	/briːd/
-2322	/skruː/	Tighten this screw.	Dokreć tę śrubę.	2259737:7679553	Tom put the screws in a small plastic bag.	Tom wrzucił śrubki do reklamówki.	2957793:4130095	Loosen the screws and remove the lamp cover.	Odkręć śruby i zdejmij pokrywę lampy.	504659:526940
+2322	/skruː/	Loosen the screws and remove the lamp cover.	Odkręć śruby i zdejmij pokrywę lampy.	504659:526940	Tighten this screw.	Dokreć tę śrubę.	2259737:7679553	Tom put the screws in a small plastic bag.	Tom wrzucił śrubki do reklamówki.	2957793:4130095
 2323	/əbˈdʒektɪv/
 2324	/liːk/	It's a leak.	To wyciek.	12156717:12157033	The basement of his house is constantly inundated with inexplicable water leaks.	Piwnica w jego domu jest regularnie zalewana przez niewytłumaczalne wycieki wody.	876012:2981954	Every time it rains, the roof leaks.	Zawsze gdy pada, dach przecieka.	26858:980216
-2325	/prəˈzɝːv/
+2325	/prəˈzɝːv/	We must preserve our natural resources.	Musimy zachować nasze zasoby naturalne.	7732881:12681805	We must preserve this heritage.	Musimy zachować te dziedzictwo.	12198152:12401018	Preserved in his laboratory were more than a thousand notebooks.	W jego labolatorium było zachowanych ponad tysiąc notatników.	286006:676716
 2326	/ˈæŋɡəl/	You must view the matter from different angles.	Musisz spojrzeć na tę sprawę z różnych stron.	69998:3041399	A rectangle has four right angles.	Prostokąt ma cztery kąty proste.	5223247:5223248	Triangles don't have four angles.	Trójkąty nie mają czterech kątów.	2631976:2631977
 2327	/pleɪn/	We have a very small, plain house.	Mamy zwykły, bardzo mały dom.	2890350:3285519	Explain it in plain language.	Wyjaśnij to prostymi słowami.	323481:363552
 2328	/ənˈnoʊn/	The cause of the fire was unknown.	Przyczyna pożaru była nieznana.	757941:600894	A known mistake is better than an unknown truth.	Znany błąd jest lepszy niż nieznana prawda.	2274:14021680	At present, the cause of the disease is unknown.	Obecnie przyczyna choroby pozostaje nieznana.	239547:677996
@@ -111,7 +111,7 @@
 2362	/səˈdʒestʃən/	I think that's a bad suggestion.	Myślę, że to zła sugestia.	2361722:3902500	Sentence changed according to the suggestion.	Zdanie zmienione zgodnie z sugestią.	4454150:4454599	I agree with his suggestion.	Zgadzam się z jego propozycją.	983009:526853
 2363	/sʌm/	The sum of two and ten is twelve.	Suma dwóch i dziesięciu równa się dwanaście.	11562713:11562730	Every even number is the sum of two primes.	Każda liczba parzysta jest sumą dwóch liczb pierwszych.	940950:2981959	The whole is greater than the sum of the parts.	Całość to więcej niż suma jej składników.	1791:526748
 2364	/ˈboʊnəs/	I got a bonus.	Dostałem premię.	918599:734329	Is management really going to consider our bonus, or was that just lip service?	Czy zarząd naprawdę weźmie pod uwagę przyznanie nam premii, czy to były tylko puste obietnice?	237972:3400774
-2365	/ˌɪnˈtentʃən/	I have no intention of staying here in Boston.	Nie mam zamiaru zostawać tu w Bostonie.	3735050:3828585	But I assure you, that is not my intention.	Zapewniam cię, że nie jest to moim zamiarem.	4321316:4327981	That wasn't my intention.	Nie miałem takiego zamiaru.	1402:1112138
+2365	/ˌɪnˈtentʃən/	I have no intention of selling it.	Nie mam zamiaru tego sprzedawać.	8900478:543529	I have no intention of staying here in Boston.	Nie mam zamiaru zostawać tu w Bostonie.	3735050:3828585	But I assure you, that is not my intention.	Zapewniam cię, że nie jest to moim zamiarem.	4321316:4327981
 2366	/reɪl/
 2367	/dɪsˈpjuːt/
 2368	/ˈsekənˌderi/
@@ -226,22 +226,22 @@
 2477	/kɪt/
 2478	/dʒet/	The jet landed at Tokyo.	Odrzutowiec wylądował w Tokio.	53697:1176619
 2479	/ˈlʌvɚ/	Before the Internet, friends and lovers had to correspond.	Przed Internetem, przyjaciele i kochankowie musieli korespondować.	1977842:3084442	He's an opera lover.	Jest miłośnikiem opery.	2264863:2265046	Layla wanted both the arms of her lover and the wealth of her husband.	Layla pragnęła zarówno ramion kochanka, jak i bogactwa męża.	6043455:10203112
-2480	/ˈdʒʊri/	Could you describe to the jury what happened?	Proszę wyjaśnić sądowi, co zaszło.	953163:959247	I want her on my jury.	Chcę, żeby była w mojej ławie przysięgłych.	2252252:12058165	The jury brought in a verdict of guilty.	Sąd wydał werdykt "winny".	7334878:7334880
+2480	/ˈdʒʊri/	I want her on my jury.	Chcę, żeby była w mojej ławie przysięgłych.	2252252:12058165	Could you describe to the jury what happened?	Proszę wyjaśnić sądowi, co zaszło.	953163:959247	The jury brought in a verdict of guilty.	Sąd wydał werdykt "winny".	7334878:7334880
 2481	/pɑːt/	There is a lid for every pot.	Na każdy garnek jest pokrywa.	2485131:12249077	That's the pot calling the kettle black.	Przyganiał kocioł garnkowi.	7120487:675459	Put a lid on the pot.	Połóż pokrywę na garnku.	9477197:12249073
 2482	/ˈsækrəˌfaɪs/	Your sacrifice was not in vain.	Twoja ofiara nie poszła na marne.	1255147:10581250
 2483	/ˌɪmˈpres/	I'm very impressed by your work.	Jestem pod wrażeniem twojej pracy.	257109:588429	I was impressed by his music.	Byłem pod wrażeniem jego muzyki.	260551:3712732	I was impressed by the new MP3 player.	Ten nowy odtwarzacz zrobił na mnie duże wrażenie.	716767:716765
 2484	/rɪˈzɔːrt/	Hawaii is a popular tourist resort.	Hawaje to popularny kurort turystyczny.	34964:12040917	Seaside resorts, such as Newport, are very crowded in summer.	Nadmorskie kurorty, takie jak Newport, są latem bardzo tłoczne.	22176:3549171	Have you seen the website for the ski resort we went to last week?	Widziałeś stronę tego kurortu narciarskiego, w którym byliśmy tydzień temu?	2716048:13337211
-2485	/ˈeksəˌkjuːt/	Twenty six soldiers were executed for desertion.	Dwudziestu sześciu żołnierzy zostało straconych za dezercję.	3856844:12044083	The king was executed.	Król został stracony.	25637:10584415	Tom was executed.	Tom został stracony.	1023987:3857379
+2485	/ˈeksəˌkjuːt/	Twenty six soldiers were executed for desertion.	Dwudziestu sześciu żołnierzy zostało straconych za dezercję.	3856844:12044083	He could not execute his plan.	Nie mógł wykonać swojego planu.	1185574:6690770	The king was executed.	Król został stracony.	25637:10584415
 2486	/hɑːp/
 2487	/ˈhʌntɚ/	The hunter shot at a deer.	Myśliwy strzelił do jelenia.	34955:1351718	Two hunters meet: both are dead.	Spotykają się dwaj myśliwi: obaj martwi.	1490753:10604532	The hunter aimed a shotgun at the flock of birds.	Myśliwy wycelował strzelbę w kierunku stada ptaków.	34953:365209
 2488	/brest/	I have a lump in my breast.	Mam guzek w piersi.	281894:8178647	I'd like to have a test for breast cancer.	Chciałbym zrobić test na raka piersi.	281886:8178657	I'm breast-feeding my baby.	Karmię dziecko piersią.	320948:349353
 2489	/teɪl/	It is a very sad tale.	To bardzo smutna opowieść.	684772:10651485
 2490	/kəˈmɪt/	Bill did not commit the crime.	Bill nie popełnił tego przestępstwa.	34546:367837	This crime was probably committed by a woman.	To przestępstwo zostało popełnione prawdopodobnie przez kobietę.	2069521:3686894	What crime have I committed?	Jakie przestępstwo popełniłem?	812522:7679638
-2491	/prɪˈdɪkt/	Predicting the future is impossible.	Przewidywanie przyszłości jest niemożliwe.	6995689:10618918
+2491	/prɪˈdɪkt/	I can't predict what might happen.	Nie mogę przewidzieć, co się może stać.	1954685:3851829	I couldn't have predicted this happening.	Nie mogłem przewidzieć tego zdarzenia.	2308238:3764740	No one could have predicted that.	Nikt nie mógł tego przewidzieć.	6870230:7558741
 2492	/ɡroʊs/
 2493	/praɪd/	His pride would not brook such insults.	Jego duma nie była w stanie znieść tych zniewag.	264472:366217	His pride stood in the way of success.	Duma przeszkadza mu w drodze do sukcesu.	286322:598847	She takes pride in her son.	Jest dumna ze swojego syna.	314705:3429688
 2494	/ˈdezɚt/	Camels are the ships of the deserts.	Wielbłądy są statkami pustyni.	1545101:3428105	A vulture is circling above the desert.	Nad pustynią krąży sęp.	6029154:5959970	Those tribes inhabit the desert all year round.	Tamte plemiona zamieszkują pustynię przez cały rok.	44182:12260873
-2495	/riˈzɑːlv/
+2495	/riˈzɑːlv/	I give you five minutes to resolve this issue.	Masz pięć minut na rozwiązanie problemu.	1996971:12712045
 2496	/koʊl/	The coal was glowing in the fire.	Węgiel płonął czerwonym ogniem.	272233:369255	The raven is as black as coal.	Kruk jest czarny jak węgiel.	1332897:403100	We have used up the coal.	Zużyliśmy cały węgiel.	248962:357413
 2497	/ˌrekəmənˈdeɪʃən/
 2498	/ˈɪmˌpɔːrt/	We import tea from India.	Importujemy herbatę z Indii.	29179:2194286	Japan's rice market is closed to imports.	Japoński rynek ryżu jest zamknięty na import.	281452:719693	Imports exceeded exports last year.	Import był większy od eksportu w poprzednim roku.	244709:598272

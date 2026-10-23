@@ -19,7 +19,7 @@ describe('przykłady', () => {
   });
 
   it('wybiera przykład z polskim słowem w dowolnej odmianie', () => {
-    const example = (pl: string) => ({ en: '', pl, tatoebaEn: 1, tatoebaPl: 2 });
+    const example = (pl: string) => ({ en: '', pl, source: 'tatoeba' as const, tatoebaEn: 1, tatoebaPl: 2 });
     const examples = [example('Mamy dużo miejsca.'), example('Wejdź do pokoju.')];
     expect(exampleWith(examples, 'pokój')?.pl).toBe('Wejdź do pokoju.');
     expect(exampleWith(examples, 'spokój')?.pl).toBe('Mamy dużo miejsca.');

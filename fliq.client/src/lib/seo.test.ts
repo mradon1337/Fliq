@@ -44,7 +44,7 @@ describe('seo', () => {
   });
 
   it('słowo w indeksie: z pierwszej partii i z przykładami', () => {
-    const example = { en: 'Good job.', pl: 'Dobra robota.', tatoebaEn: 1, tatoebaPl: 2 };
+    const example = { en: 'Good job.', pl: 'Dobra robota.', source: 'tatoeba' as const, tatoebaEn: 1, tatoebaPl: 2 };
     expect(isIndexedWord(word('40', 'good', 'dobry', 'adj', 1), { ipa: '', examples: [example] })).toBe(true);
     expect(isIndexedWord(word('40', 'good', 'dobry', 'adj', 1), emptyDetails)).toBe(false);
     expect(isIndexedWord(word(String(INDEXED_WORD_RANK + 1), 'rare', 'rzadki', 'adj', 2), { ipa: '', examples: [example] })).toBe(false);
@@ -71,7 +71,7 @@ describe('seo', () => {
   });
 
   it('polskie słowo w indeksie: co najmniej dwa angielskie słowa i główne tłumaczenie słowa z indeksu', () => {
-    const example = { en: 'My room is small.', pl: 'Mój pokój jest mały.', tatoebaEn: 1, tatoebaPl: 2 };
+    const example = { en: 'My room is small.', pl: 'Mój pokój jest mały.', source: 'tatoeba' as const, tatoebaEn: 1, tatoebaPl: 2 };
     const room = word('101', 'room', 'pokój|miejsce');
     const peace = word('102', 'peace', 'pokój|spokój');
     const entry = findPolish([room, peace], 'pokój')!;

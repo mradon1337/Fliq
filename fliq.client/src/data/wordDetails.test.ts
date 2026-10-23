@@ -5,7 +5,14 @@ import { loadWords } from '@/data/words';
 describe('szczegóły słów', () => {
   it('czyta wymowę i przykłady z linii pliku', () => {
     const details = parseWordDetails('9\t/hæv/\tWe have time.\tMamy czas.\t10:20\n5\t\n7\t/x/\r\n');
-    expect(details.get('9')).toEqual({ ipa: '/hæv/', examples: [{ en: 'We have time.', pl: 'Mamy czas.', tatoebaEn: 10, tatoebaPl: 20 }] });
+    expect(details.get('9')).toEqual({
+      ipa: '/hæv/',
+      examples: [{ en: 'We have time.', pl: 'Mamy czas.', source: 'tatoeba', tatoebaEn: 10, tatoebaPl: 20 }],
+    });
+    // Przykład przygotowany przez Fliq: zamiast numerów zdań „fliq”
+    expect(parseWordDetails('9\t\tI have a dog.\tMam psa.\tfliq').get('9')?.examples).toEqual([
+      { en: 'I have a dog.', pl: 'Mam psa.', source: 'fliq' },
+    ]);
     expect(details.get('5')).toEqual({ ipa: '', examples: [] });
     expect(details.get('7')?.ipa).toBe('/x/');
     expect(() => parseWordDetails('9\t/hæv/\tWe have time.')).toThrow();

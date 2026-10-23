@@ -1,6 +1,7 @@
 import { use } from 'react';
 import { Link, Navigate, useLocation, useParams } from 'react-router';
 import { PolishSummary } from '@/components/PolishSummary';
+import { ExampleSource, FliqMark } from '@/components/ExampleSource';
 import { SeoMeta } from '@/components/SeoMeta';
 import { SpeakButton } from '@/components/SpeakButton';
 import { Card } from '@/components/ui';
@@ -47,7 +48,8 @@ export function PolishPage() {
   }
 
   const main = shown.filter((word) => polishSlug(word.pl) === entry.slug);
-  const hasExamples = details.some((d) => d.examples.length > 0);
+  const examples = shown.map((_, i) => exampleWith(details[i]?.examples ?? [], entry.pl));
+  const shownExamples = examples.filter((example) => example !== undefined);
 
   return (
     <div className={styles.page}>
@@ -73,7 +75,7 @@ export function PolishPage() {
         </h2>
         <ul className={styles.candidates}>
           {shown.map((word, i) => {
-            const example = exampleWith(details[i]?.examples ?? [], entry.pl);
+            const example = examples[i];
             return (
               <li key={word.id} className={styles.candidate}>
                 <div className={styles.candidateHead}>
@@ -95,6 +97,7 @@ export function PolishPage() {
                     </span>
                     <span className={styles.examplePl} lang="pl">
                       {example.pl}
+                      <FliqMark example={example} among={shownExamples} className={styles.fliqMark} />
                     </span>
                   </span>
                 )}
@@ -102,19 +105,7 @@ export function PolishPage() {
             );
           })}
         </ul>
-        {hasExamples && (
-          <p className={styles.source}>
-            Zdania z{' '}
-            <a href="https://tatoeba.org/pl" target="_blank" rel="noreferrer">
-              Tatoeba
-            </a>{' '}
-            (licencja{' '}
-            <a href="https://creativecommons.org/licenses/by/2.0/fr/deed.pl" target="_blank" rel="noreferrer">
-              CC BY 2.0 FR
-            </a>
-            ).
-          </p>
-        )}
+        <ExampleSource examples={shownExamples} className={styles.source} />
       </Card>
 
       <p className={styles.external}>

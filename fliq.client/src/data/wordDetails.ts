@@ -1,18 +1,17 @@
 import { fulfilled, trackForUse } from '@/lib/trackPromise';
 
 /*
- * Szczegóły haseł na stronę słowa: wymowa (IPA, amerykańska — z CMUdict) i przykładowe zdania EN–PL z Tatoeby.
- * Pliki details/NN.tsv generuje tools/word_details.py, po 250 miejsc listy częstości w pliku (01 = 1–250…),
- * żeby strona słowa pobierała tylko swój kawałek. Linia: id, ipa, potem trójki: zdanie EN, zdanie PL, „idEN:idPL”.
+ * Szczegóły haseł na stronę słowa: wymowa (IPA, amerykańska — z CMUdict) i przykładowe zdania EN–PL z Tatoeby,
+ * a dla słów, których Tatoeba nie ma, także nasze (tools/examples). Pliki details/NN.tsv generuje tools/word_details.py,
+ * po 250 miejsc listy częstości w pliku (01 = 1–250…), żeby strona słowa pobierała tylko swój kawałek.
+ * Linia: id, ipa, potem trójki: zdanie EN, zdanie PL, źródło — „idEN:idPL” z Tatoeby albo „fliq”.
  */
 
-export interface WordExample {
-  en: string;
-  pl: string;
-  /** Numery zdań w Tatoebie — źródło przykładu. */
-  tatoebaEn: number;
-  tatoebaPl: number;
-}
+export type WordExample =
+  /** Numery zdań w Tatoebie — źródło przykładu (licencja CC BY, podajemy przy przykładach). */
+  | { en: string; pl: string; source: 'tatoeba'; tatoebaEn: number; tatoebaPl: number }
+  /** Przykład przygotowany przez Fliq. */
+  | { en: string; pl: string; source: 'fliq' };
 
 export interface WordDetails {
   /** Np. „/ˈkɪtʃən/”; pusty, gdy CMUdict nie zna słowa. */
@@ -42,9 +41,13 @@ export function parseWordDetails(text: string): Map<string, WordDetails> {
     const examples: WordExample[] = [];
     for (let i = 0; i < rest.length; i += 3) {
       const [en = '', pl = '', ids = ''] = rest.slice(i, i + 3);
+      if (en && pl && ids === 'fliq') {
+        examples.push({ en, pl, source: 'fliq' });
+        continue;
+      }
       const [tatoebaEn, tatoebaPl] = ids.split(':').map(Number);
       if (!en || !pl || !tatoebaEn || !tatoebaPl) throw new Error(`details: niepoprawny przykład w „${line}”.`);
-      examples.push({ en, pl, tatoebaEn, tatoebaPl });
+      examples.push({ en, pl, source: 'tatoeba', tatoebaEn, tatoebaPl });
     }
     details.set(id, { ipa, examples });
   }

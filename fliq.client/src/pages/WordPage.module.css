@@ -134,6 +134,13 @@
   color: var(--mu);
 }
 
+.fliqMark {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  opacity: .7;
+}
+
 .source {
   font-size: 13px;
   color: var(--mu);
