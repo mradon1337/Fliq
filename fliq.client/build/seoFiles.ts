@@ -155,8 +155,9 @@ export function seoFiles(): Plugin {
       try {
         const seo = (await server.ssrLoadModule('/src/lib/seo.ts')) as SeoModule;
         const { loadWords } = (await server.ssrLoadModule('/src/data/words.ts')) as { loadWords: () => Promise<unknown> };
-        const { staticPages, indexedWords, indexedPolish } = (await server.ssrLoadModule('/src/seo/staticPages.tsx')) as {
+        const { staticPages, indexedWords, indexedPolish, llmsTxt } = (await server.ssrLoadModule('/src/seo/staticPages.tsx')) as {
           staticPages: (words: unknown) => Promise<StaticPage[]>;
+          llmsTxt: (words: unknown) => string;
           indexedWords: (words: unknown) => Promise<Array<{ word: unknown }>>;
           indexedPolish: (words: unknown) => Promise<Array<{ entry: unknown }>>;
         };
@@ -168,6 +169,7 @@ export function seoFiles(): Plugin {
         );
         // Dla serwera: nieznane słowo albo talia to 404, a stary adres z numerem słowa — przekierowanie
         writeFileSync(path.join(outDir, 'spa-routes.json'), JSON.stringify(seo.spaRoutes(words)));
+        writeFileSync(path.join(outDir, 'llms.txt'), llmsTxt(words));
         const indexFile = path.join(outDir, 'index.html');
         const template = readFileSync(indexFile, 'utf8');
         copyFileSync(indexFile, path.join(outDir, 'app.html'));

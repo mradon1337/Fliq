@@ -4,10 +4,11 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { fitText } from '@/lib/fitText';
 import { emptyProgress } from '@/lib/mastery';
 import { deckDefinitions, deckGroups, deckWords, decksWith } from '@/lib/decks';
-import { formatNumber } from '@/lib/format';
+import { formatNumber, plural } from '@/lib/format';
 import {
   aboutMeta,
   canonicalUrl,
+  CONTACT_EMAIL,
   deckMeta,
   decksMeta,
   homeMeta,
@@ -149,7 +150,8 @@ function DeckLinks({ words }: { words: readonly Word[] }) {
               .filter((deck) => deck.group === group.id)
               .map((deck) => (
                 <li key={deck.id}>
-                  <a href={`/talie/${deck.id}`}>{deck.name}</a> ({deck.levelLabel}, {formatNumber(deckCount(deck, words))} słów) —{' '}
+                  <a href={`/talie/${deck.id}`}>{deck.name}</a> ({deck.levelLabel}, {formatNumber(deckCount(deck, words))}{' '}
+                  {plural(deckCount(deck, words), 'słowo', 'słowa', 'słów')}) —{' '}
                   {deck.description}
                 </li>
               ))}
@@ -250,7 +252,8 @@ function deckPage(deck: (typeof deckDefinitions)[number], words: readonly Word[]
       <h1>{deck.name}</h1>
       <p>{deck.description}</p>
       <p>
-        Talia ma {formatNumber(list.length)} angielskich słów ({deck.levelLabel}). Ćwiczysz je w quizie, wpisując
+        Talia ma {formatNumber(list.length)} {plural(list.length, 'angielskie słowo', 'angielskie słowa', 'angielskich słów')} (
+        {deck.levelLabel}). Ćwiczysz je w quizie, wpisując
         tłumaczenie albo na fiszkach — słowo jest zaliczone po trzech dobrych odpowiedziach z rzędu.{' '}
         <a href={`/quiz?talia=${deck.id}`}>Ucz się tej talii</a>
       </p>
@@ -500,6 +503,50 @@ function polishPage(entry: PolishEntry, details: readonly WordDetails[]): Static
       ]),
     ],
   };
+}
+
+/**
+ * llms.txt (https://llmstxt.org): krótki opis serwisu i najważniejsze adresy dla asystentów AI (ChatGPT, Perplexity,
+ * Claude), w Markdownie. Te same dane co strony statyczne, więc lista talii i liczby same się aktualizują.
+ */
+export function llmsTxt(words: readonly Word[]): string {
+  const count = formatNumber(words.length);
+  const link = (name: string, path: string, description: string) => `- [${name}](${canonicalUrl(path)}): ${description}`;
+  return [
+    '# Fliq',
+    '',
+    `> Darmowa aplikacja po polsku do nauki ${count} najczęstszych angielskich słów — w krótkich rundach: quiz, fiszki i wpisywanie tłumaczeń. Bez rejestracji, w przeglądarce na komputerze i telefonie.`,
+    '',
+    `Słowa są ułożone według częstości użycia i podzielone na poziomy A2–C1. Każde ma polskie tłumaczenia, część mowy i poziom, większość także wymowę (IPA) i przykładowe zdania z tłumaczeniem. Słowo jest zaliczone po trzech dobrych odpowiedziach z rzędu. Kontakt: ${CONTACT_EMAIL}.`,
+    '',
+    '## Najważniejsze strony',
+    '',
+    link('Słownik', '/slowka', `${count} najczęstszych angielskich słów z polskim tłumaczeniem, częścią mowy i poziomem.`),
+    link('Talie', '/talie', 'wycinki słownika według poziomu, części mowy i tematu.'),
+    link('O Fliq', '/o-fliq', 'skąd jest lista słów, jak działa nauka, źródła wymowy i przykładów.'),
+    '',
+    '## Strony słów',
+    '',
+    `- Angielskie słowo: ${SITE_URL}/slowka/<słowo>, np. ${link('good', '/slowka/good', 'tłumaczenia, wymowa, przykłady, słowa o tym samym znaczeniu i z tej samej rodziny.').slice(2)}`,
+    `- Polskie słowo: ${SITE_URL}/po-angielsku/<słowo>, np. ${link('pokój po angielsku', '/po-angielsku/pokój', 'angielskie odpowiedniki (room, peace) z wymową, znaczeniami i przykładem — które wybrać.').slice(2)}`,
+    '',
+    '## Talie',
+    '',
+    ...deckDefinitions.map((deck) => {
+      const n = deckCount(deck, words);
+      return link(deck.name, `/talie/${deck.id}`, `${deck.description} ${deck.levelLabel}, ${formatNumber(n)} ${plural(n, 'słowo', 'słowa', 'słów')}.`);
+    }),
+    '',
+    '## Źródła danych',
+    '',
+    '- Przykładowe zdania: Tatoeba (https://tatoeba.org), licencja CC BY 2.0 FR.',
+    '- Wymowa: CMU Pronouncing Dictionary (https://github.com/cmusphinx/cmudict).',
+    '',
+    '## Optional',
+    '',
+    link('Polityka prywatności', '/prywatnosc', 'jakie dane zapisuje Fliq i jak je usunąć.'),
+    '',
+  ].join('\n');
 }
 
 /** Polskie słowa w indeksie (isIndexedPolish) ze szczegółami pokazanych angielskich słów. */

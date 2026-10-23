@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { loadWords } from '@/data/words';
 import { publicPaths } from '@/lib/seo';
-import { indexedPolish, indexedWords, staticPages } from '@/seo/staticPages';
+import { deckDefinitions } from '@/lib/decks';
+import { indexedPolish, indexedWords, llmsTxt, staticPages } from '@/seo/staticPages';
 
 describe('strony statyczne', async () => {
   const words = await loadWords();
@@ -38,6 +39,14 @@ describe('strony statyczne', async () => {
     expect(page?.jsonLd.some((item) => (item as { '@type': string })['@type'] === 'DefinedTerm')).toBe(true);
     // Tłumaczenia prowadzą do stron „mieć po angielsku”
     expect(page?.html).toContain('<a href="/po-angielsku/mieć">mieć</a>');
+  });
+
+  it('llms.txt opisuje serwis i linkuje najważniejsze strony i każdą talię', () => {
+    const text = llmsTxt(words);
+    expect(text.startsWith('# Fliq\n\n> ')).toBe(true);
+    expect(text).toContain('(https://fliq.fun/slowka)');
+    expect(text).toContain('(https://fliq.fun/po-angielsku/pok%C3%B3j)');
+    for (const deck of deckDefinitions) expect(text).toContain(`(https://fliq.fun/talie/${deck.id})`);
   });
 
   it('strona polskiego słowa porównuje angielskie słowa z wymową i przykładami', () => {

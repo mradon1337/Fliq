@@ -1,4 +1,4 @@
-import { formatNumber } from '@/lib/format';
+import { formatNumber, plural } from '@/lib/format';
 import { deckGuides } from '@/data/deckGuides';
 import type { WordDetails } from '@/data/wordDetails';
 import { deckDefinitions } from '@/lib/decks';
@@ -201,8 +201,9 @@ const DESCRIPTION_LIMIT = 170;
 
 export function deckMeta(deck: { id: string; name: string; description: string }, wordCount: number): PageMeta {
   const count = formatNumber(wordCount);
+  const words = plural(wordCount, 'angielskie słówko', 'angielskie słówka', 'angielskich słówek');
   return {
-    title: deckGuides[deck.id]?.seoTitle ?? `${deck.name}: ${count} angielskich słówek z tłumaczeniem · Fliq`,
-    description: `${deck.description} ${count} słów z polskim tłumaczeniem — ucz się ich za darmo w quizie, na fiszkach i wpisując.`,
+    title: deckGuides[deck.id]?.seoTitle ?? `${deck.name}: ${count} ${words} z tłumaczeniem · Fliq`,
+    description: `${deck.description} ${count} ${plural(wordCount, 'słowo', 'słowa', 'słów')} z polskim tłumaczeniem — ucz się ich za darmo w quizie, na fiszkach i wpisując.`,
   };
 }
