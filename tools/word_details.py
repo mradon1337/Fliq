@@ -177,7 +177,11 @@ def fliq_problem(word: dict, s_en: str, s_pl: str) -> str | None:
     toks = tokens(s_en)
     if not forms(en, word['pos']) & set(toks):
         return 'brak hasła (albo jego regularnej odmiany) w zdaniu EN'
-    if not any(re.search(r'\b' + re.escape(s), s_pl.lower()) for s in stems(word['pl_all'].split('|'))):
+    # Luźniej niż przy Tatoebie (te zdania piszemy w znaczeniu ze słownika, kontrola łapie tylko pomyłki): rdzeń
+    # w dowolnym miejscu wyrazu i krótszy — przechodzą przedrostki i oboczności (reagować → zareagowała, czuły → czule)
+    words_pl = [t for t in re.findall(r'\w+', word['pl_all'].lower()) if len(t) >= 3]
+    roots = [t[:max(3, len(t) - (4 if len(t) >= 7 else 2))] for t in words_pl] + stems(words_pl)
+    if not any(r in s_pl.lower() for r in roots):
         return 'brak tłumaczenia ze słownika w zdaniu PL'
     if not 3 <= len(toks) <= 16 or len(s_en) > 100 or len(s_pl) > 110:
         return 'za długie albo za krótkie'
