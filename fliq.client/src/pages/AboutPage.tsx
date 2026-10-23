@@ -1,5 +1,6 @@
 import { SeoMeta } from '@/components/SeoMeta';
 import { Card } from '@/components/ui';
+import { aboutFaq } from '@/data/aboutFaq';
 import { aboutMeta, CONTACT_EMAIL } from '@/lib/seo';
 import { XP_REWARD } from '@/lib/xp';
 import styles from './PrivacyPage.module.css';
@@ -27,6 +28,24 @@ export function AboutPage() {
           podzielone na poziomy od A2 do C1. Pominęliśmy słowa funkcyjne (the, and, of, to…), bo poznaje się je w pierwszych
           lekcjach, a pojedynczo nie da się ich sensownie przetłumaczyć. Każde słowo ma polskie tłumaczenia; przeglądamy je
           i poprawiamy na bieżąco.
+        </p>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Poziomy od A2 do C1</h2>
+        <p>
+          Poziom słowa wynika z jego miejsca na liście częstości — to przybliżenie skali CEFR, a nie wynik egzaminu:
+        </p>
+        <ul className={styles.list}>
+          <li>A2 (podstawy) — pierwszy tysiąc najczęstszych słów,</li>
+          <li>B1 (średni) — miejsca 1001–3000,</li>
+          <li>B2 (wyższy średni) — miejsca 3001–6000,</li>
+          <li>C1 (zaawansowany) — dalsze, rzadsze słowa.</li>
+        </ul>
+        <p>
+          Przy każdym słowie podajemy też część mowy (rzeczownik, czasownik, przymiotnik albo przysłówek), główne
+          tłumaczenie i pozostałe znaczenia. Przy wpisywaniu zaliczamy każde z nich, a przy kierunku z polskiego na
+          angielski — każde angielskie słowo o tym znaczeniu.
         </p>
       </section>
 
@@ -61,6 +80,16 @@ export function AboutPage() {
           </a>
           .
         </p>
+      </section>
+
+      <section className={styles.section}>
+        <h2>Najczęstsze pytania</h2>
+        {aboutFaq.map((item) => (
+          <div key={item.question} className={styles.faq}>
+            <h3>{item.question}</h3>
+            <p>{item.answer}</p>
+          </div>
+        ))}
       </section>
 
       <section className={styles.section}>

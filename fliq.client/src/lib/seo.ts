@@ -142,7 +142,7 @@ export const decksMeta: PageMeta = {
 
 export const aboutMeta: PageMeta = {
   title: 'O Fliq — darmowa nauka angielskich słówek · Fliq',
-  description: 'Czym jest Fliq, skąd pochodzi lista 10 000 słów, jak działa nauka i jak się z nami skontaktować.',
+  description: 'Czym jest Fliq, skąd pochodzi lista 10 000 słów, jak liczymy poziomy A2–C1, jak działa nauka i odpowiedzi na najczęstsze pytania.',
 };
 
 export const privacyMeta: PageMeta = {

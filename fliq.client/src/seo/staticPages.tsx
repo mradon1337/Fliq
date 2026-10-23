@@ -40,6 +40,7 @@ import { detailsFile, loadManyDetails, loadWordDetails, type WordDetails } from 
 import { XP_REWARD } from '@/lib/xp';
 import { DeckGuide } from '@/components/DeckGuide';
 import { PolishSummary } from '@/components/PolishSummary';
+import { aboutFaq } from '@/data/aboutFaq';
 import { deckGuides } from '@/data/deckGuides';
 import { AboutPage } from '@/pages/AboutPage';
 import { PrivacyPage } from '@/pages/PrivacyPage';
@@ -298,11 +299,11 @@ function deckPage(deck: (typeof deckDefinitions)[number], words: readonly Word[]
 }
 
 /** Ta sama strona co w aplikacji; jej tytuł i opis trafiają do <head> osobno. */
-function appPage(path: string, meta: PageMeta, page: ReactNode): StaticPage {
+function appPage(path: string, meta: PageMeta, page: ReactNode, jsonLd: object[] = []): StaticPage {
   const html = renderToStaticMarkup(<Layout>{page}</Layout>)
     .replace(/<title>.*?<\/title>/, '')
     .replace(/<meta name="description"[^>]*>/, '');
-  return { path, ...meta, html, jsonLd: [] };
+  return { path, ...meta, html, jsonLd };
 }
 
 /** Wszystkie strony statyczne — te same adresy co w sitemap.xml. */
@@ -578,7 +579,17 @@ export async function staticPages(words: readonly Word[]): Promise<StaticPage[]>
     wordsPage(words),
     decksPage(words),
     ...deckDefinitions.map((deck) => deckPage(deck, words)),
-    appPage('/o-fliq', aboutMeta, <AboutPage />),
+    appPage('/o-fliq', aboutMeta, <AboutPage />, [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: aboutFaq.map((item) => ({
+          '@type': 'Question',
+          name: item.question,
+          acceptedAnswer: { '@type': 'Answer', text: item.answer },
+        })),
+      },
+    ]),
     appPage('/prywatnosc', privacyMeta, <PrivacyPage />),
     ...indexed.map(({ word, details }) => wordPage(word, details, words)),
     ...polish.map(({ entry, details }) => polishPage(entry, details)),

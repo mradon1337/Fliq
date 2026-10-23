@@ -28,6 +28,11 @@
   font-size: 20px;
 }
 
+.faq h3 {
+  font-weight: 800;
+  font-size: 17px;
+}
+
 .list {
   list-style: disc;
   padding-left: 22px;
