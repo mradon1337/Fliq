@@ -28,8 +28,9 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 WORDS_CSV = ROOT / 'fliq.client' / 'src' / 'data' / 'words.csv'
 OUT_DIR = ROOT / 'fliq.client' / 'src' / 'data' / 'details'
 MAX_EXAMPLES = 3
-# Nasze przykłady dla słów, których Tatoeba nie ma (źródło, edytowalne): linia „id, zdanie EN, zdanie PL”,
-# pliki po 250 miejsc listy częstości jak details/. Trafiają do słowa po zdaniach z Tatoeby, do MAX_EXAMPLES.
+# Nasze przykłady dla słów, których Tatoeba nie ma (źródło, edytowalne): linia „id, zdanie EN, zdanie PL”, pliki
+# po 250 miejsc listy częstości jak details/. Trafiają do słowa po zdaniach z Tatoeby, do MAX_EXAMPLES. Czwarta kolumna
+# „ok” — tłumaczenie w zdaniu PL sprawdzone ręcznie (forma, której kontrola nie rozpozna: kupiec → kupcy, oś → osi).
 FLIQ_DIR = ROOT / 'tools' / 'examples'
 # Tyle miejsc listy częstości w jednym pliku — tak samo w fliq.client/src/data/wordDetails.ts (detailsFile)
 FILE_SIZE = 250
@@ -158,20 +159,20 @@ def stems(translations: list[str]) -> list[str]:
     return out
 
 
-def load_fliq_examples() -> dict[str, list[tuple[str, str]]]:
+def load_fliq_examples() -> dict[str, list[tuple[str, str, bool]]]:
     examples = collections.defaultdict(list)
     for path in sorted(FLIQ_DIR.glob('*.tsv')):
         for n, line in enumerate(path.read_text(encoding='utf-8').splitlines(), 1):
             if not line.strip():
                 continue
             parts = line.split('\t')
-            if len(parts) != 3 or not all(parts):
-                sys.exit(f'{path.name}:{n}: oczekuję „id, zdanie EN, zdanie PL”, a jest: {line!r}')
-            examples[parts[0]].append((parts[1].strip(), parts[2].strip()))
+            if len(parts) not in (3, 4) or not all(parts) or parts[3:] not in ([], ['ok']):
+                sys.exit(f'{path.name}:{n}: oczekuję „id, zdanie EN, zdanie PL[, ok]”, a jest: {line!r}')
+            examples[parts[0]].append((parts[1].strip(), parts[2].strip(), parts[3:] == ['ok']))
     return examples
 
 
-def fliq_problem(word: dict, s_en: str, s_pl: str) -> str | None:
+def fliq_problem(word: dict, s_en: str, s_pl: str, checked: bool = False) -> str | None:
     """Ta sama kontrola co zdań z Tatoeby: hasło w zdaniu EN, nasze tłumaczenie w zdaniu PL, długość i interpunkcja."""
     en = word['en'].lower()
     toks = tokens(s_en)
@@ -183,7 +184,7 @@ def fliq_problem(word: dict, s_en: str, s_pl: str) -> str | None:
     roots = [t[:max(3, len(t) - (4 if len(t) >= 7 else 2))] for t in words_pl] + stems(words_pl)
     # Oboczności: zastępować → zastąpić, dąb → dębu, wóz → wozu
     fold = str.maketrans('ąęó', 'eeo')
-    if not any(r.translate(fold) in s_pl.lower().translate(fold) for r in roots):
+    if not checked and not any(r.translate(fold) in s_pl.lower().translate(fold) for r in roots):
         return 'brak tłumaczenia ze słownika w zdaniu PL'
     if not 3 <= len(toks) <= 16 or len(s_en) > 100 or len(s_pl) > 110:
         return 'za długie albo za krótkie'
@@ -254,8 +255,8 @@ def main(data: pathlib.Path) -> None:
                 used[en_id] += 1
                 if len(examples) == MAX_EXAMPLES:
                     break
-        for s_en, s_pl in fliq.get(word['id'], []):
-            problem = fliq_problem(word, s_en, s_pl)
+        for s_en, s_pl, checked in fliq.get(word['id'], []):
+            problem = fliq_problem(word, s_en, s_pl, checked)
             if problem:
                 problems.append(f'{word["id"]} {word["en"]}: {problem} — {s_en} | {s_pl}')
             elif len(examples) < MAX_EXAMPLES and s_en not in {e[0] for e in examples}:
