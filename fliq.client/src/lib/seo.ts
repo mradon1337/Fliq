@@ -107,8 +107,11 @@ export function canonicalUrl(pathname: string): string {
 
 const escapeXml = (text: string) => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-export function sitemapXml(paths: readonly string[], lastModified: string): string {
-  const urls = paths.map((path) => `  <url>\n    <loc>${escapeXml(canonicalUrl(path))}</loc>\n    <lastmod>${lastModified}</lastmod>\n  </url>`);
+/** `lastModified` — dzień ostatniej zmiany treści strony (RRRR-MM-DD), nie dzień budowania. */
+export function sitemapXml(pages: ReadonlyArray<{ path: string; lastModified: string }>): string {
+  const urls = pages.map(
+    (page) => `  <url>\n    <loc>${escapeXml(canonicalUrl(page.path))}</loc>\n    <lastmod>${page.lastModified}</lastmod>\n  </url>`,
+  );
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`;
 }
 

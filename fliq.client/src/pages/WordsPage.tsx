@@ -35,7 +35,9 @@ export function WordsPage() {
     <div className={styles.page}>
       <SeoMeta meta={wordsMeta} />
 
-      <h1 className={cx(styles.title, anim.rise)}>Słówka</h1>
+      <h1 className={cx(styles.title, anim.rise)}>
+        Słówka <span className={styles.subtitle}>{formatNumber(words.length)} najczęstszych angielskich słów z tłumaczeniem</span>
+      </h1>
 
       <div role="search" className={styles.search}>
         <label htmlFor={inputId} className="sr-only">

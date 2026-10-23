@@ -84,7 +84,11 @@ describe('seo', () => {
   });
 
   it('zapisuje poprawny XML', () => {
-    const xml = sitemapXml(['/', '/talie/a&b'], '2026-10-20');
+    const xml = sitemapXml([
+      { path: '/', lastModified: '2026-10-20' },
+      { path: '/talie/a&b', lastModified: '2026-10-21' },
+    ]);
+    expect(xml).toContain('<lastmod>2026-10-21</lastmod>');
     expect(xml).toContain('<loc>https://fliq.fun/talie/a&amp;b</loc>');
     expect(xml.match(/<url>/g)).toHaveLength(2);
   });

@@ -16,7 +16,9 @@ export function DecksPage() {
     <div className={styles.page}>
       <SeoMeta meta={decksMeta} />
 
-      <h1 className={cx(styles.title, anim.rise)}>Talie</h1>
+      <h1 className={cx(styles.title, anim.rise)}>
+        Talie <span className={styles.subtitle}>Angielskie słówka według poziomu, części mowy i tematu</span>
+      </h1>
       {deckGroups.map((group, g) => {
         const decks = deckDefinitions.filter((deck) => deck.group === group.id);
         return (

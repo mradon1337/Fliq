@@ -1,3 +1,4 @@
+import { execFileSync } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import plugin from '@vitejs/plugin-react';
@@ -18,8 +19,39 @@ interface StaticPage {
 interface SeoModule {
   publicPaths: (indexedWords: unknown[], indexedPolish: unknown[]) => string[];
   spaRoutes: (words: unknown) => object;
-  sitemapXml: (paths: readonly string[], lastModified: string) => string;
+  sitemapXml: (pages: ReadonlyArray<{ path: string; lastModified: string }>) => string;
   canonicalUrl: (pathname: string) => string;
+}
+
+/**
+ * Pliki, z których powstaje treść każdej strony statycznej (szablon, słownik, talie). Do tego strona słowa ma swój
+ * plik z wymową i przykładami (`preload`).
+ */
+const SHARED_SOURCES = ['index.html', 'src/seo', 'src/lib', 'src/components', 'src/data/words.csv', 'src/data/categories.ts', 'src/data/deckGuides.ts'];
+
+/**
+ * Data ostatniej zmiany treści strony do <lastmod> w sitemap.xml: dzień ostatniego commita w jej plikach źródłowych.
+ * Data budowania zmieniałaby się przy każdym wdrożeniu na wszystkich stronach, a takie daty Google pomija.
+ * Bez historii gita (np. katalog bez repozytorium) — dzisiejsza data.
+ */
+function lastCommitDays(root: string): (dataFiles: readonly string[]) => string {
+  const today = new Date().toISOString().slice(0, 10);
+  const cache = new Map<string, string>();
+  const dayOf = (files: readonly string[]) => {
+    const key = files.join('|');
+    let day = cache.get(key);
+    if (day === undefined) {
+      try {
+        day = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8' }).trim() || today;
+      } catch {
+        day = today;
+      }
+      cache.set(key, day);
+    }
+    return day;
+  };
+  // Najpóźniejsza z dat wspólnych plików i plików danych strony (każdy plik osobno — mało wywołań gita)
+  return (dataFiles) => [dayOf(SHARED_SOURCES), ...dataFiles.map((file) => dayOf([file]))].sort().at(-1)!;
 }
 
 /** Wygląd treści statycznej, zanim aplikacja ją podmieni (zmienne z theme.css są już w arkuszu aplikacji). */
@@ -136,15 +168,20 @@ export function seoFiles(): Plugin {
         );
         // Dla serwera: nieznane słowo albo talia to 404, a stary adres z numerem słowa — przekierowanie
         writeFileSync(path.join(outDir, 'spa-routes.json'), JSON.stringify(seo.spaRoutes(words)));
-        const today = new Date().toISOString().slice(0, 10);
-        writeFileSync(path.join(outDir, 'sitemap.xml'), seo.sitemapXml(publicPaths, today));
-
         const indexFile = path.join(outDir, 'index.html');
         const template = readFileSync(indexFile, 'utf8');
         copyFileSync(indexFile, path.join(outDir, 'app.html'));
         const pages = await staticPages(words);
         const missing = publicPaths.filter((p) => !pages.some((page) => page.path === p));
         if (missing.length > 0) throw new Error(`seoFiles: brak statycznej strony dla ${missing.join(', ')}.`);
+        const lastModified = lastCommitDays(root);
+        const pageDays = new Map(
+          pages.map((page) => [page.path, lastModified((page.preload ?? []).map((module) => path.posix.join('src/data', module)))]),
+        );
+        writeFileSync(
+          path.join(outDir, 'sitemap.xml'),
+          seo.sitemapXml(publicPaths.map((p) => ({ path: p, lastModified: pageDays.get(p)! }))),
+        );
         for (const page of pages) {
           const dir = path.join(outDir, page.path);
           mkdirSync(dir, { recursive: true });

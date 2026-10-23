@@ -202,7 +202,7 @@ function wordsPage(words: readonly Word[]): StaticPage {
   const top = byRank(words).filter((word) => word.rank <= INDEXED_WORD_RANK);
   const html = (
     <Layout>
-      <h1>Słówka</h1>
+      <h1>Słówka — {formatNumber(words.length)} najczęstszych angielskich słów z tłumaczeniem</h1>
       <p>
         {formatNumber(words.length)} najczęstszych angielskich słów z polskim tłumaczeniem, częścią mowy i poziomem. W
         aplikacji wyszukasz każde z nich po angielsku albo po polsku i dodasz do nauki.
@@ -221,7 +221,7 @@ function wordsPage(words: readonly Word[]): StaticPage {
 function decksPage(words: readonly Word[]): StaticPage {
   const html = (
     <Layout>
-      <h1>Talie</h1>
+      <h1>Talie — angielskie słówka według poziomu, części mowy i tematu</h1>
       <p>
         Talia to wycinek słownika: poziom trudności, część mowy albo temat. Każdą możesz ćwiczyć osobno w quizie, na
         fiszkach i wpisując tłumaczenia.

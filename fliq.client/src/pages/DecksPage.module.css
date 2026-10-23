@@ -11,6 +11,16 @@
   letter-spacing: -1px;
 }
 
+/* Druga linia nagłówka: krótki tytuł zostaje duży, a h1 mówi wyszukiwarce, o czym jest strona */
+.subtitle {
+  display: block;
+  margin-top: 4px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0;
+  color: var(--mu);
+}
+
 .group {
   display: flex;
   flex-direction: column;
