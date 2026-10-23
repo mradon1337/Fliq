@@ -65,6 +65,9 @@ jobs:
     environment: production
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Tagi i historia: data poprzedniego wydania dla IndexNow
+          fetch-depth: 0
 
       - uses: actions/download-artifact@v4
         with:
@@ -88,3 +91,11 @@ jobs:
           chmod +x publish/Fliq.Server
           rsync -az --delete -e "ssh -p $PORT" publish/ "$TARGET:/opt/fliq/releases/$RELEASE/"
           ssh -p "$PORT" "$TARGET" "bash -s -- $RELEASE" < deploy/activate.sh
+
+      # Zmienione strony od poprzedniego wydania → IndexNow (Bing i inne). Błąd nie cofa wdrożenia.
+      - name: Zgłoszenie zmian do IndexNow
+        continue-on-error: true
+        run: |
+          PREVIOUS="$(git describe --tags --abbrev=0 --match 'v*' "${GITHUB_SHA}^" 2>/dev/null || true)"
+          SINCE="$( [ -n "$PREVIOUS" ] && git log -1 --format=%cs "$PREVIOUS" || echo 2000-01-01)"
+          python3 deploy/indexnow.py publish/wwwroot/sitemap.xml "$SINCE"

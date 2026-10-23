@@ -20,7 +20,8 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
   `src/seo/staticPages.tsx` — statyczny HTML stron z mapy (strona główna, słownik, talie, słowa, polityka): `build/seoFiles.ts` zapisuje go
   przy buildzie jako `dist/<trasa>/index.html` razem z `sitemap.xml`, a pustą powłokę dla reszty tras jako `dist/app.html`.
   Ogólne meta i JSON-LD w `index.html`; `main.tsx` usuwa statyczne `<title>`/opis/canonical, React podmienia treść `#root`.
-  `public/robots.txt`. Serwer podaje stronę statyczną, gdy jest, inaczej `app.html` z `X-Robots-Tag: noindex` (nieznana trasa: 404).
+  `public/robots.txt`; `llms.txt` (opis dla asystentów AI) generuje build z `llmsTxt` w `staticPages.tsx`.
+  IndexNow: klucz w `public/<klucz>.txt`, po wdrożeniu CI zgłasza strony zmienione od poprzedniego tagu (`deploy/indexnow.py`). Serwer podaje stronę statyczną, gdy jest, inaczej `app.html` z `X-Robots-Tag: noindex` (nieznana trasa: 404).
   Adres słowa to samo słowo (`wordPath`: /slowka/good); stary z numerem przekierowuje 301.
   Strony „pokój po angielsku” (`PolishPage`, `polishPath`: /po-angielsku/pokój, z polskimi znakami; bez nich — 301):
   angielskie słowa z danym tłumaczeniem; w indeksie, gdy są co najmniej dwa i to główne tłumaczenie słowa z indeksu

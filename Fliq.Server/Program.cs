@@ -101,6 +101,9 @@ app.Use(async (context, next) =>
             response.Headers.CacheControl = "public, max-age=31536000, immutable";
         else if (response.ContentType?.StartsWith("text/html", StringComparison.Ordinal) == true)
             response.Headers.CacheControl = "no-cache";
+        // llms.txt i sitemap.xml mają polskie znaki — bez charset część programów czyta je w innym kodowaniu
+        if (response.ContentType is "text/plain" or "text/xml")
+            response.ContentType += "; charset=utf-8";
         return Task.CompletedTask;
     });
     await next();
