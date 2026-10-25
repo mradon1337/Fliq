@@ -5697,7 +5697,7 @@ id,rank,level,en,pos,pl_main,pl_all
 5877,5877,3,fin,noun,płetwa,płetwa
 5878,5878,3,flock,noun,stado,stado|trzoda
 5879,5879,3,grenade,noun,granat,granat
-5880,5880,3,parody,noun,odbicie,odbicie|zbiórka|ożywienie
+5880,5880,3,parody,noun,parodia,parodia|pastisz
 5881,5881,3,rebound,noun,odbicie,odbicie|zbiórka
 5882,5882,3,aide,noun,asystent,asystent|doradca|adiutant
 5883,5883,3,widen,verb,poszerzać się,poszerzać się|poszerzać|rozszerzać się
@@ -5951,7 +5951,7 @@ id,rank,level,en,pos,pl_main,pl_all
 6134,6134,4,doe,noun,łania,łania|sarna|samica
 6135,6135,4,enthusiastic,adj,entuzjastyczny,entuzjastyczny
 6136,6136,4,exploitation,noun,wykorzystywanie,wykorzystywanie|wyzysk|eksploatacja
-6137,6137,4,jell,noun,żel,żel
+6137,6137,4,jell,verb,tężeć,tężeć|krzepnąć|nabierać kształtu
 6138,6138,4,genetics,noun,genetyka,genetyka
 6139,6139,4,grounded,adj,uziemiony,uziemiony|mający szlaban|ugruntowany
 6140,6140,4,heroic,adj,bohaterski,bohaterski|heroiczny
