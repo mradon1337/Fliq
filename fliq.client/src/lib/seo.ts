@@ -19,7 +19,7 @@ export const CONTACT_EMAIL = 'mradon1337@gmail.com';
  * Strony słów w indeksie: na razie najczęstsze i tylko z przykładami (samo tłumaczenie to za mało treści).
  * Reszta zostaje z `noindex`, dopóki nie zobaczymy w Search Console, jak Google przyjmuje pierwszą partię.
  */
-export const INDEXED_WORD_RANK = 1000;
+export const INDEXED_WORD_RANK = 2000;
 
 export function isIndexedWord(word: Word, details: WordDetails): boolean {
   return word.rank <= INDEXED_WORD_RANK && details.examples.length > 0;

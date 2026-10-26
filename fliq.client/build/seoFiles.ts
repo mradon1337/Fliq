@@ -14,6 +14,7 @@ interface StaticPage {
   html: string;
   jsonLd: object[];
   preload?: string[];
+  wordIds?: string[];
 }
 
 interface SeoModule {
@@ -23,35 +24,75 @@ interface SeoModule {
   canonicalUrl: (pathname: string) => string;
 }
 
-/**
- * Pliki, z których powstaje treść każdej strony statycznej (szablon, słownik, talie). Do tego strona słowa ma swój
- * plik z wymową i przykładami (`preload`).
- */
-const SHARED_SOURCES = ['index.html', 'src/seo', 'src/lib', 'src/components', 'src/data/words.csv', 'src/data/categories.ts', 'src/data/deckGuides.ts'];
+/** Szablon stron statycznych — jego zmiana zmienia wygląd i treść wszystkich stron. */
+const TEMPLATE_SOURCES = [
+  'index.html',
+  'src/seo',
+  'src/lib/seo.ts',
+  'src/lib/examples.ts',
+  'src/lib/format.ts',
+  'src/components/ExampleSource.tsx',
+  'src/components/PolishSummary.tsx',
+];
+/** Dane stron bez `wordIds` (listy słów, talie, strona główna) — liczą się całe pliki. */
+const DATA_SOURCES = ['src/data/words.csv', 'src/data/categories.ts', 'src/data/deckGuides.ts', 'src/lib/decks.ts'];
 
 /**
- * Data ostatniej zmiany treści strony do <lastmod> w sitemap.xml: dzień ostatniego commita w jej plikach źródłowych.
- * Data budowania zmieniałaby się przy każdym wdrożeniu na wszystkich stronach, a takie daty Google pomija.
+ * Data ostatniej zmiany treści strony do <lastmod> w sitemap.xml: dzień ostatniego commita w jej źródłach.
+ * Strona słowa (i polska) bierze daty tylko swoich wierszy w słowniku i pliku szczegółów (`git blame`) — inaczej
+ * poprawka jednego tłumaczenia „zmieniałaby” wszystkie strony naraz, a takie daty Google pomija.
  * Bez historii gita (np. katalog bez repozytorium) — dzisiejsza data.
  */
-function lastCommitDays(root: string): (dataFiles: readonly string[]) => string {
+function lastCommitDays(root: string): (page: { preload?: string[]; wordIds?: string[] }) => string {
   const today = new Date().toISOString().slice(0, 10);
-  const cache = new Map<string, string>();
+  const git = (args: string[]) => {
+    try {
+      return execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+    } catch {
+      return '';
+    }
+  };
+  const fileDays = new Map<string, string>();
   const dayOf = (files: readonly string[]) => {
     const key = files.join('|');
-    let day = cache.get(key);
+    let day = fileDays.get(key);
     if (day === undefined) {
-      try {
-        day = execFileSync('git', ['log', '-1', '--format=%cs', '--', ...files], { cwd: root, encoding: 'utf8' }).trim() || today;
-      } catch {
-        day = today;
-      }
-      cache.set(key, day);
+      day = git(['log', '-1', '--format=%cs', '--', ...files]).trim() || today;
+      fileDays.set(key, day);
     }
     return day;
   };
-  // Najpóźniejsza z dat wspólnych plików i plików danych strony (każdy plik osobno — mało wywołań gita)
-  return (dataFiles) => [dayOf(SHARED_SOURCES), ...dataFiles.map((file) => dayOf([file]))].sort().at(-1)!;
+  // Dzień ostatniej zmiany każdego wiersza pliku, po id z pierwszej kolumny (CSV albo TSV)
+  const rowDays = new Map<string, Map<string, string>>();
+  const rowsOf = (file: string) => {
+    let rows = rowDays.get(file);
+    if (!rows) {
+      rows = new Map();
+      let time = 0;
+      let zone = '+0000';
+      for (const line of git(['blame', '--line-porcelain', '--', file]).split('\n')) {
+        if (line.startsWith('committer-time ')) time = Number(line.slice(15));
+        else if (line.startsWith('committer-tz ')) zone = line.slice(13);
+        else if (line.startsWith('\t')) {
+          const offset = (zone.startsWith('-') ? -1 : 1) * (Number(zone.slice(1, 3)) * 60 + Number(zone.slice(3, 5))) * 60;
+          rows.set(line.slice(1).split(/[,\t]/, 1)[0], new Date((time + offset) * 1000).toISOString().slice(0, 10));
+        }
+      }
+      rowDays.set(file, rows);
+    }
+    return rows;
+  };
+  const latest = (days: string[]) => days.sort().at(-1)!;
+  return (page) => {
+    const dataFiles = (page.preload ?? []).map((module) => path.posix.join('src/data', module));
+    if (!page.wordIds) return latest([dayOf(TEMPLATE_SOURCES), dayOf(DATA_SOURCES), ...dataFiles.map((file) => dayOf([file]))]);
+    const days = [dayOf(TEMPLATE_SOURCES)];
+    for (const file of ['src/data/words.csv', ...dataFiles]) {
+      const rows = rowsOf(file);
+      for (const id of page.wordIds) days.push(rows.get(id) ?? today);
+    }
+    return latest(days);
+  };
 }
 
 /** Wygląd treści statycznej, zanim aplikacja ją podmieni (zmienne z theme.css są już w arkuszu aplikacji). */
@@ -177,9 +218,7 @@ export function seoFiles(): Plugin {
         const missing = publicPaths.filter((p) => !pages.some((page) => page.path === p));
         if (missing.length > 0) throw new Error(`seoFiles: brak statycznej strony dla ${missing.join(', ')}.`);
         const lastModified = lastCommitDays(root);
-        const pageDays = new Map(
-          pages.map((page) => [page.path, lastModified((page.preload ?? []).map((module) => path.posix.join('src/data', module)))]),
-        );
+        const pageDays = new Map(pages.map((page) => [page.path, lastModified(page)]));
         writeFileSync(
           path.join(outDir, 'sitemap.xml'),
           seo.sitemapXml(publicPaths.map((p) => ({ path: p, lastModified: pageDays.get(p)! }))),

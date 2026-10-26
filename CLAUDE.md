@@ -20,6 +20,8 @@ Nauka 10 000 angielskich słówek (UI po polsku). `fliq.client`: React 19 + Vite
   strony słów w indeksie do miejsca `INDEXED_WORD_RANK`, dalsze z `noindex` — próg podnosimy partiami);
   `src/seo/staticPages.tsx` — statyczny HTML stron z mapy (strona główna, słownik, talie, słowa, polityka): `build/seoFiles.ts` zapisuje go
   przy buildzie jako `dist/<trasa>/index.html` razem z `sitemap.xml`, a pustą powłokę dla reszty tras jako `dist/app.html`.
+  `<lastmod>` to dzień ostatniego commita w źródłach strony; strony słów i polskie (`wordIds`) — z `git blame` swoich wierszy
+  w słowniku i plikach szczegółów, nie z całych plików.
   Ogólne meta i JSON-LD w `index.html`; `main.tsx` usuwa statyczne `<title>`/opis/canonical, React podmienia treść `#root`.
   `public/robots.txt`; `llms.txt` (opis dla asystentów AI) generuje build z `llmsTxt` w `staticPages.tsx`.
   IndexNow: klucz w `public/<klucz>.txt`, po wdrożeniu CI zgłasza strony zmienione od poprzedniego tagu (`deploy/indexnow.py`). Serwer podaje stronę statyczną, gdy jest, inaczej `app.html` z `X-Robots-Tag: noindex` (nieznana trasa: 404).

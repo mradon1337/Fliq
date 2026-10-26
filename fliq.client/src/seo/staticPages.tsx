@@ -61,6 +61,11 @@ export interface StaticPage extends PageMeta {
   jsonLd: object[];
   /** Moduły z src/data, które strona wczyta od razu (np. „./details/01.tsv”) — w HTML-u jako modulepreload. */
   preload?: string[];
+  /**
+   * Słowa (id), z których danych powstaje treść strony — datę zmiany do sitemap.xml liczymy z ich wierszy
+   * w słowniku i plikach szczegółów, nie z całych plików. Bez tego pola: z całych plików danych.
+   */
+  wordIds?: string[];
 }
 
 /** Tyle słów pokazujemy w tabeli talii — resztę zobaczy w aplikacji. */
@@ -416,6 +421,7 @@ function wordPage(word: Word, details: WordDetails, words: readonly Word[]): Sta
     ...wordMeta(word, details),
     html: renderToStaticMarkup(html),
     preload: [detailsFile(word.rank)],
+    wordIds: [word, previous, next].flatMap((item) => (item ? [item.id] : [])),
     jsonLd: [
       breadcrumbs([
         { name: 'Fliq', path: '/' },
@@ -494,6 +500,7 @@ function polishPage(entry: PolishEntry, details: readonly WordDetails[]): Static
     ...polishMeta(entry, details),
     html: renderToStaticMarkup(html),
     preload: [...new Set(shown.map((word) => detailsFile(word.rank)))],
+    wordIds: shown.map((word) => word.id),
     jsonLd: [
       breadcrumbs([
         { name: 'Fliq', path: '/' },
