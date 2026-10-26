@@ -3825,7 +3825,7 @@ id,rank,level,en,pos,pl_main,pl_all
 3988,3988,3,tomato,noun,pomidor,pomidor
 3989,3989,3,shy,adj,nieśmiały,nieśmiały
 3990,3990,3,banana,noun,banan,banan
-3991,3991,3,preliminary,noun,wstępne czynności,wstępne czynności
+3991,3991,3,preliminary,adj,wstępny,wstępny|przygotowawczy|eliminacyjny
 3992,3992,3,skate,verb,jeździć na łyżwach,jeździć na łyżwach|jeździć|prześlizgiwać się
 3993,3993,3,parish,noun,parafia,parafia
 3994,3994,3,wander,verb,wędrować,wędrować|błądzić|błąkać się
@@ -8136,7 +8136,7 @@ id,rank,level,en,pos,pl_main,pl_all
 8332,8332,4,deserving,adj,zasługujący,zasługujący|zasłużony
 8333,8333,4,disgusted,adj,zniesmaczony,zniesmaczony|zdegustowany
 8334,8334,4,entrepreneurship,noun,przedsiębiorczość,przedsiębiorczość
-8335,8335,4,fiery,adj,rozpalony,rozpalony|rozogniony|rozpłomieniony
+8335,8335,4,fiery,adj,ognisty,ognisty|płomienny|porywczy|rozpalony
 8336,8336,4,goofy,adj,głupkowaty,głupkowaty|zabawny
 8337,8337,4,handwriting,noun,pismo odręczne,pismo odręczne
 8338,8338,4,heartbreaking,adj,rozdzierający serce,rozdzierający serce|wzruszający|przejmujący
