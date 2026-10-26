@@ -37,7 +37,11 @@ export function PrivacyPage() {
         <p>
           Nie mamy dostępu do Twojego hasła, poczty, Dysku ani innych danych w Google — logowanie prosi tylko o podstawowe
           informacje o profilu. Dane służą wyłącznie do działania aplikacji: nie sprzedajemy ich, nie wyświetlamy reklam
-          i nie używamy narzędzi analitycznych ani śledzących.
+          i nie używamy narzędzi śledzących.
+        </p>
+        <p>
+          Ruch na stronie liczymy przez Cloudflare Web Analytics: zbiorcze statystyki odwiedzin (które strony, skąd wejście,
+          kraj, rodzaj urządzenia, szybkość ładowania) bez ciasteczek i bez rozpoznawania konkretnych osób.
         </p>
       </section>
 
