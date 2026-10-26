@@ -8528,8 +8528,8 @@ id,rank,level,en,pos,pl_main,pl_all
 8728,8728,4,Arabian,adj,arabski,arabski
 8729,8729,4,asphalt,noun,asfalt,asfalt
 8730,8730,4,backbone,noun,kręgosłup,kręgosłup|kościec
-8731,8731,4,celestial,adj,odwrotnie,odwrotnie|na odwrót|z kolei
-8732,8732,4,conversely,adv,na odwrót,na odwrót
+8731,8731,4,celestial,adj,niebiański,niebiański|niebieski|astronomiczny
+8732,8732,4,conversely,adv,na odwrót,na odwrót|odwrotnie|z kolei
 8733,8733,4,countess,noun,hrabina,hrabina
 8734,8734,4,customary,adj,zwyczajowy,zwyczajowy
 8735,8735,4,distinctly,adv,wyraźnie,wyraźnie
@@ -8623,9 +8623,9 @@ id,rank,level,en,pos,pl_main,pl_all
 8823,8823,4,ordain,verb,wyświęcać,wyświęcać|zarządzać|postanawiać
 8824,8824,4,confederation,noun,konfederacja,konfederacja|sprzymierzenie
 8825,8825,4,pendant,noun,wisiorek,wisiorek
-8826,8826,4,orchid,noun,strój,strój|odzież|ubiór
-8827,8827,4,attire,noun,wnioskować,wnioskować|wywnioskować|wysnuwać wnioski
-8828,8828,4,infer,verb,sugerować,sugerować|wnioskować|wysnuć wnioski
+8826,8826,4,orchid,noun,storczyk,storczyk|orchidea
+8827,8827,4,attire,noun,strój,strój|odzież|ubiór
+8828,8828,4,infer,verb,wnioskować,wnioskować|wywnioskować|wysnuwać wnioski|sugerować
 8829,8829,4,skyline,noun,panorama miasta,panorama miasta|linia horyzontu
 8830,8830,4,burglary,noun,włamanie,włamanie
 8831,8831,4,canary,noun,kanarek,kanarek
@@ -9140,30 +9140,30 @@ id,rank,level,en,pos,pl_main,pl_all
 9343,9343,4,grudge,noun,uraza,uraza|żal|pretensja
 9344,9344,4,cookbook,noun,książka kucharska,książka kucharska
 9345,9345,4,sunflower,noun,słonecznik,słonecznik
-9346,9346,4,biodiversity,noun,zgoda,zgoda|harmonia|zgodność
-9347,9347,4,biomedical,adj,powstrzymywanie,powstrzymywanie|ograniczanie|opanowanie
+9346,9346,4,biodiversity,noun,bioróżnorodność,bioróżnorodność|różnorodność biologiczna
+9347,9347,4,biomedical,adj,biomedyczny,biomedyczny
 9348,9348,4,blinded,adj,oślepiony,oślepiony|zaślepiony
 9349,9349,4,breadth,noun,szerokość,szerokość|rozmach
-9350,9350,4,concord,noun,nieuchwytny,nieuchwytny|trudny do uchwycenia|zwodniczy
-9351,9351,4,containment,noun,ograniczanie,ograniczanie|powstrzymywanie
+9350,9350,4,concord,noun,zgoda,zgoda|harmonia|zgodność
+9351,9351,4,containment,noun,ograniczanie,ograniczanie|powstrzymywanie|opanowanie
 9352,9352,4,Dane,noun,Duńczyk,Duńczyk
 9353,9353,4,dangerously,adv,niebezpiecznie,niebezpiecznie
-9354,9354,4,elusive,adj,zrzędliwy,zrzędliwy|marudny|gderliwy
+9354,9354,4,elusive,adj,nieuchwytny,nieuchwytny|trudny do uchwycenia|zwodniczy
 9355,9355,4,espionage,noun,szpiegostwo,szpiegostwo
 9356,9356,4,existential,adj,egzystencjalny,egzystencjalny
-9357,9357,4,experimentation,noun,wewnętrzny,wewnętrzny|nieodłączny|istotny
-9358,9358,4,grumpy,adj,nieodparty,nieodparty|nie do odparcia|nieprzeparty
+9357,9357,4,experimentation,noun,eksperymentowanie,eksperymentowanie|eksperymenty|doświadczenia
+9358,9358,4,grumpy,adj,zrzędliwy,zrzędliwy|marudny|gderliwy
 9359,9359,4,immersion,noun,zanurzenie,zanurzenie
 9360,9360,4,inconvenient,adj,niewygodny,niewygodny|niedogodny
-9361,9361,4,intrinsic,adj,podstawowy,podstawowy|zasadniczy
-9362,9362,4,irresistible,adj,szlachta,szlachta|szlachetność|arystokracja
+9361,9361,4,intrinsic,adj,wewnętrzny,wewnętrzny|nieodłączny|istotny|zasadniczy
+9362,9362,4,irresistible,adj,nieodparty,nieodparty|nie do odparcia|nieprzeparty
 9363,9363,4,makeover,noun,metamorfoza,metamorfoza|odnowienie
 9364,9364,4,moderation,noun,umiarkowanie,umiarkowanie|umiar
 9365,9365,4,Moroccan,adj,marokański,marokański
-9366,9366,4,nobility,noun,wyższe warstwy,wyższe warstwy|szlachta|szlachetność
+9366,9366,4,nobility,noun,szlachta,szlachta|szlachetność|arystokracja
 9367,9367,4,onstage,adv,na scenie,na scenie
 9368,9368,4,ox,noun,wół,wół
-9369,9369,4,painfully,adv,prowokujący,prowokujący|skłaniający do myślenia|irytujący
+9369,9369,4,painfully,adv,boleśnie,boleśnie|dotkliwie|okropnie
 9370,9370,4,paranormal,adj,paranormalny,paranormalny
 9371,9371,4,politely,adv,grzecznie,grzecznie|uprzejmie
 9372,9372,4,pollen,noun,pyłek kwiatowy,pyłek kwiatowy|pyłek
