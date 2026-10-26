@@ -11,7 +11,7 @@
 9511	/hoʊ/	He loosened the soil with a hoe.	Spulchnił ziemię motyką.	fliq
 9512	/ˌæfəˈdeɪvət/	She signed an affidavit.	Podpisała oświadczenie pod przysięgą.	fliq
 9513	/ɪˈnɔːɡjərɪt/	The president will be inaugurated in January.	Prezydent zostanie zaprzysiężony w styczniu.	fliq	The mayor inaugurated the new library.	Burmistrz otworzył nową bibliotekę.	fliq
-9514	/ˈbeɪbiˌsɪt/
+9514	/ˈdɔːdəl/	Do not dawdle, we are late.	Nie guzdraj się, jesteśmy spóźnieni.	fliq	The children dawdled on the way to school.	Dzieci ociągały się w drodze do szkoły.	fliq
 9515	/ɪˈlɔːŋɡeɪt/	Pilates helps elongate the muscles.	Pilates pomaga wydłużać mięśnie.	fliq
 9516	/riˈwɝːk/	I had to rework the whole chapter.	Musiałem przerobić cały rozdział.	fliq
 9517	/pruːn/	She ate a handful of prunes.	Zjadła garść suszonych śliwek.	fliq
@@ -49,7 +49,7 @@
 9549	/ˈdɔːrsəl/	The shark has a large dorsal fin.	Rekin ma dużą płetwę grzbietową.	fliq
 9550	/dərəˈbɪlɪti/	The durability of the material is impressive.	Trwałość materiału robi wrażenie.	fliq
 9551	/ˈempres/	The empress ruled for forty years.	Cesarzowa rządziła przez czterdzieści lat.	fliq
-9552	/ˈdʒenətəl/
+9552	/ˈɡrʌmbəl/	She's just grumbling.	Ona tylko narzeka.	11797250:1090703	He always grumbles about the weather.	Zawsze narzeka na pogodę.	fliq	My stomach is grumbling.	Burczy mi w brzuchu.	fliq
 9553	/ˈɡriːsi/	The food at that restaurant is too greasy for me.	Jedzenie w tej restauracji jest dla mnie za tłuste.	4091289:6306834
 9554	/ˈhɪdiəs/	A hideous monster used to live there.	Kiedyś mieszkał tu ohydny potwór.	28320:7999008
 9555	/ˈhoʊmˌpeɪdʒ/	Go back to the homepage.	Wróć do strony głównej.	fliq
@@ -136,9 +136,9 @@
 9636	/ˈkɔːrnɚˌstoʊn/	Trust is the cornerstone of friendship.	Zaufanie to kamień węgielny przyjaźni.	fliq
 9637	/weɪn/	The eruption seems to be waning.	Zdaje się, że erupcja słabnie.	908356:12046680
 9638	/kəˈlɑːʒ/	The children made a collage.	Dzieci zrobiły kolaż.	fliq
-9639	/suːˈpreməsɪst/
+9639	/ˈsliːˌpoʊvɚ/	My daughter is going to a sleepover at her friend's house.	Moja córka idzie na nocowanie do koleżanki.	fliq	The kids had a sleepover on Friday.	W piątek dzieci miały piżama party.	fliq
 9640	/ʃraʊd/	The town was covered in a shroud of fog.	Miasto spowijała zasłona mgły.	fliq
-9641	/ˌhetəroʊˈsekʃəwəl/
+9641	/ˈhaʊˌswɑːmɪŋ/	We are having a housewarming party on Saturday.	W sobotę robimy parapetówkę.	fliq	They brought a plant as a housewarming gift.	Na parapetówkę przynieśli roślinę.	fliq
 9642	/ˈflɪkɚ/	I saw a flicker of light.	Zobaczyłem migotanie światła.	fliq	There was a flicker of hope in her eyes.	W jej oczach pojawił się przebłysk nadziei.	fliq
 9643	/ˈædmərəlti/	He worked for the British Admiralty.	Pracował dla brytyjskiej admiralicji.	fliq
 9644		Exercise slows down ageing.	Ruch spowalnia starzenie się.	fliq
@@ -190,7 +190,7 @@
 9690	/ˈrʌbəl/	They searched the rubble for survivors.	W gruzach szukali ocalałych.	fliq
 9691	/ˈsɑːljəbəl/	Sugar is soluble in water.	Cukier jest rozpuszczalny w wodzie.	2225415:5178977
 9692	/ənˈdɑːkjəmentɪd/	Many undocumented workers live in the city.	W mieście mieszka wielu pracowników bez dokumentów.	fliq
-9693	/vəˈdʒaɪnəl/
+9693	/ˈrʌkˌsæk/	What do you have in your rucksack?	Co masz w plecaku?	8777502:8798701	Someone stole my rucksack.	Ktoś ukradł mój plecak.	5872643:8798700	He packed his rucksack for the trip.	Spakował plecak na wycieczkę.	fliq
 9694	/vaɪəˈbɪləti/	We are checking the viability of the plan.	Sprawdzamy wykonalność planu.	fliq
 9695	/wɪŋd/	The statue shows a winged horse.	Posąg przedstawia skrzydlatego konia.	fliq
 9696	/ˌwʊlvəˈriːn/	The wolverine lives in the far north.	Rosomak żyje na dalekiej północy.	fliq
@@ -217,7 +217,7 @@
 9717	/ˈhændˌʃeɪk/	They sealed the deal with a handshake.	Przypieczętowali umowę uściskiem dłoni.	fliq	He has a firm handshake.	Ma mocny uścisk dłoni.	fliq
 9718	/ˈleɪbərɚ/	He worked as a farm laborer.	Pracował jako robotnik rolny.	fliq
 9719	/dəˈrektərət/	The directorate approved the plan.	Dyrekcja zatwierdziła plan.	fliq
-9720	/məˈlest/
+9720	/ˈweliz/	Put your wellies on, it is muddy outside.	Załóż kalosze, na dworze jest błoto.	fliq	The children jumped in puddles in their wellies.	Dzieci skakały po kałużach w kaloszach.	fliq
 9721	/ˈɡraɪndɚ/	Put the beans in the coffee grinder.	Wsyp ziarna do młynka do kawy.	fliq
 9722	/mɪˈskerədʒ/	She had a miscarriage last year.	W zeszłym roku poroniła.	fliq
 9723	/ˌæmbɪɡˈjuːəti/	Sometimes translations do create ambiguity.	Niekiedy tłumaczenia naprawdę wprowadzają dwuznaczności.	2181558:2181663
